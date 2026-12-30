@@ -4,8 +4,10 @@
 
 An illustrated book for beginners about the 30 American universities with the most modern AI GPUs, two professors from each, and two top papers of each professor: 120 papers, one picture page each, in plain words.
 
-- **Read the book:** [PDF, 214 pages](docs/a-sky-full-of-gpus.pdf)
-- **Web edition:** the folder [`docs`](docs) is a complete static site with a map, a ranking and a paper search. Serve it with `python3 -m http.server -d docs`, or turn on GitHub Pages for the `docs` folder.
+- **Read it online:** https://ehzawad.github.io/a-sky-full-of-gpus/
+- **Print edition:** [PDF, 214 pages](docs/a-sky-full-of-gpus.pdf)
+
+The folder [`docs`](docs) holds the whole site. To run it yourself: `python3 -m http.server -d docs`.
 
 Every picture is a vector drawing, so it stays sharp at any size. In the picture that opens each chapter, one star is one GPU.
 
