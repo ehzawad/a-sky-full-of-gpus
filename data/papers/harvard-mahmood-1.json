@@ -1,0 +1,90 @@
+{
+ "key": "harvard-mahmood-1",
+ "headline": "Nobody told the AI where to look, yet it found cancer",
+ "title": "Data-efficient and weakly supervised computational pathology on whole-slide images",
+ "authors_html": "Ming Y. Lu, Drew F. K. Williamson, Tiffany Y. Chen, Richard J. Chen, Matteo Barbieri and **Faisal Mahmood**",
+ "venue": "Nature Biomedical Engineering",
+ "year": 2021,
+ "citations": 3352,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8711640/",
+ "problem": "Doctors called pathologists hunt for cancer in thin slices of tissue. A scan of one slice is huge: it can be cut into over 10,000 pieces. Most AIs learned from outlines of the cancer drawn by hand, a slow job. One needed no outlines, but took thousands of scans to do well.",
+ "idea": "Tell the AI only the answer for the whole scan, such as the type of cancer. It must work out which pieces matter. It scores every piece, and high scores count more. The new twist: it also studies how high and low scorers differ.",
+ "steps": [
+  "Cut each scan into square pieces, and describe each piece with 1,024 numbers.",
+  "Score every piece, then blend them into one answer.",
+  "Practice telling the high scorers from the low ones."
+ ],
+ "found": [
+  {
+   "big": "0.991",
+   "text": "was its test grade for telling 3 types of kidney cancer apart. 1 is perfect, 0.5 is guessing."
+  },
+  {
+   "big": "170",
+   "text": "or so training scans, a quarter of the full set, were enough for a grade above 0.94."
+  },
+  {
+   "big": "0.921",
+   "text": "was its grade on phone photos taken through a microscope, after training only on scans."
+  }
+ ],
+ "assume": "An AI must first be shown where the cancer is.",
+ "actually": "This AI got only the answer for the whole scan. Yet the pieces it scored highest were mostly tumor, and its map of scores often traced the tumor's edge.",
+ "unknown": "how pieces fit together, since each is scored alone. The map is also a hint, not an exact outline.",
+ "compute": "Ten desktop NVIDIA 2080 Ti GPUs, plus cloud P100 GPUs for step 1. Training one AI then took a few hours.",
+ "word": {
+  "term": "attention",
+  "def": "a score for how much each piece counts in the final answer."
+ },
+ "caption": "The floor is one giant scan, cut into pieces, with one label for all of it. Chip scores each piece: red, raised ones count most. The marker pen sleeps: nobody outlined the cancer.",
+ "alt": "A red hall whose whole floor is a giant blue jigsaw puzzle of tissue. One patch of pieces has risen and glows red. Chip, in a detective cap, holds up a red piece and a blue piece. One paper tag is tied to a corner of the puzzle, a marker pen sleeps on the floor, and three doctors watch in surprise.",
+ "topic": "health and biology",
+ "scene": "Jigsaw puzzle floor, seen from a high corner of a big room. The ONE big thing is the floor: a giant pink and purple picture of tissue, cut into hundreds of square puzzle pieces that all lie in place. A tint on each piece shows its score. One patch glows warm red, the pieces around it fade to pale, and most of the floor is cool blue. Chip kneels by the red patch with a flashlight and holds up one red piece. A single paper tag that says \"Kidney cancer, clear cell type\" is tied to a corner of the whole puzzle. Must be true: only one tag, and no line drawn around the red patch. Labels: One label for the whole scan. High score. Low score. No outline given.",
+ "evidence": [
+  {
+   "claim": "A scan can be cut into over 10,000 pieces (kidney set: 13,907 on average; the same number is in the published version). Every piece becomes 1,024 numbers (page 24: '256 × 256 patch into a 1024-dimensional feature vector')",
+   "quote": "The mean number of patches extracted per slide at 20× magnification is 13907.",
+   "page": 23
+  },
+  {
+   "claim": "One earlier method without outlines took thousands of scans to do well. Outlining by hand is slow: 'overcomes the barrier of time-costly annotation' (published version, Discussion). Most earlier AIs did learn from outlines or labeled spots: 'most approaches have relied on pixel, patch, or region of interest-level (ROI-level) annotations made by pathologists' (same page)",
+   "quote": "This methodology, however, required thousands of WSIs to achieve performance comparable with patch-based classifiers.",
+   "page": 3
+  },
+  {
+   "claim": "idea and step 3: the new part is learning from the highest and lowest scored pieces. Scoring pieces came from an earlier study (reference 33; page 6: 'we adopt the attention-based pooling aggregation rule'). Step 2, the blend: 'the average of all patches in the slide weighted by their respective attention score' (page 4)",
+   "quote": "pseudo-labels for both highly attended and weakly attended patches as a novel means to increase the supervisory signals",
+   "page": 6
+  },
+  {
+   "claim": "0.991 for telling three types of kidney cancer apart (AUC: 1 is perfect, 0.5 is chance)",
+   "quote": "at 20× magnification we achieved a 10-fold macro-averaged one-vs-rest mean test AUC of 0.991",
+   "page": 7
+  },
+  {
+   "claim": "About 170 scans, a quarter of the kidney training set, gave a score above 0.94",
+   "quote": "merely 25% of the total available training cases (which represents on average around 170 slides in each cross-validated fold) is sufficient to achieve an average test AUC of > 0.94 on RCC subtyping",
+   "page": 7
+  },
+  {
+   "claim": "0.921 on phone photos of kidney slides, the same three-type test. Models had trained only on scans (page 13: 'which are trained exclusively on WSIs'). The caption of Figure 5 in the preprint misprints 0.912; its plot, the text and the published version all say 0.921",
+   "quote": "achieved an average one-vs-rest macro-averaged AUC 0.921 with the best model scoring an AUC of 0.958",
+   "page": 15
+  },
+  {
+   "claim": "headline and actually: told only the answer for the whole scan, yet its map often followed the tumor edge. Page 16 adds: 'the regions most strongly attended by the model consistently correspond to tumor tissue'. Doctors did outline tumors on some test scans, but only to check the AI (page 12: 'Pathologist annotations are only for comparative analysis, no pixel level annotations were used for training')",
+   "quote": "through weakly-supervised learning using slide-level labels only, trained CLAM models are generally capable of identifying the boundary between tumor and normal tissue",
+   "page": 11
+  },
+  {
+   "claim": "unknown: each piece is scored alone. Page 13 adds the limit on the map: 'caution should be taken not to overly rely on the attention heatmaps with the expectation that they can serve as pixel-perfect segmentation masks'",
+   "quote": "they typically treat different locations in the slide as independent regions and do not learn potential nonlinear interactions between instances",
+   "page": "Discussion of the published version (PMC8711640, at the end of paper.txt)"
+  },
+  {
+   "claim": "compute: ten 2080 Ti GPUs; P100 GPUs on Google Cloud for the numbers ('across multiple NVIDIA P100 GPUs', same page). The time is for one model, not for the whole study: 'train a deep learning model on thousands of WSIs in a matter of couple hours once the features have been extracted' (page 24; 'a few hours' in the published version)",
+   "quote": "All weakly-supervised deep learning models are trained with a total of 10 local, consumer workstation-grade NVIDIA 2080 Ti GPUs",
+   "page": 22
+  }
+ ]
+}

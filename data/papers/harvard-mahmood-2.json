@@ -1,0 +1,90 @@
+{
+ "key": "harvard-mahmood-2",
+ "headline": "Look at 100 million pictures first, learn names later",
+ "title": "Towards a general-purpose foundation model for computational pathology",
+ "authors_html": "Richard J. Chen, Tong Ding, Ming Y. Lu, **Faisal Mahmood** and 16 others",
+ "venue": "Nature Medicine",
+ "year": 2024,
+ "citations": 3134,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11403354/",
+ "problem": "Thousands of different illnesses can show up on a slide, a thin slice of tissue on glass. Training a new AI for each one is not practical: many are rare, and expert labels cost a lot. Earlier all-purpose models had mostly seen one public set of about 29,000 slides.",
+ "idea": "Let one AI model, called UNI, look first and learn names later. It taught itself with guessing games on over 100 million small pictures of tissue with no labels. After that, the same model was put to work on many different jobs.",
+ "steps": [
+  "Cut small pictures from 100,426 scanned slides.",
+  "Play two games: guess hidden parts of a picture, and give two altered copies the same description.",
+  "For each job, train an add-on with labeled examples."
+ ],
+ "found": [
+  {
+   "big": "77.4%",
+   "text": "average score on 15 slide tests. The best of 3 earlier models got 69.1%."
+  },
+  {
+   "big": "53.8%",
+   "text": "of first guesses among 108 cancer types were right. The best rival got 41.2%."
+  },
+  {
+   "big": "4 vs 32",
+   "text": "labeled slides per brain tumor type: UNI used 4, and a rival needed 32 to match it."
+  }
+ ],
+ "assume": "An AI needs a doctor's label on every picture.",
+ "actually": "UNI itself learned from pictures with no labels at all. Labels came later, one job at a time, and it usually needed fewer than earlier models.",
+ "unknown": "if a bigger version would do even better. The team skipped it, as it needs far more computing.",
+ "compute": "Four machines with eight NVIDIA A100 GPUs each, plus 3090 GPUs for tests. No training time given.",
+ "word": {
+  "term": "foundation model",
+  "def": "an AI trained once on huge amounts of data, then reused for many jobs."
+ },
+ "caption": "The reef stands for millions of tissue pictures with no name tags. Chip covers parts of the view and guesses what is hidden. Later, a few name tags go a long way.",
+ "alt": "Chip, in a diving mask and flippers, lays the last of four blank tiles on a square grid held in front of a huge, crowded coral reef. A thought bubble shows the striped fish that Chip guesses is hidden under them. In a sandy corner, four small corals of one kind carry name tags.",
+ "topic": "health and biology",
+ "scene": "Coral reef in clear, sunny water, a wide view. The ONE big thing is a huge, crowded reef with corals, sponges and fish of every shape, in pinks, purples and oranges. Some corals have round, cell-like patterns. Nothing on it has a name tag. Chip floats in front in a diving mask and holds up a square frame divided into a grid. A few squares are blank, and a thought bubble shows the coral that Chip thinks is hidden there. In one lower corner sit four corals of the same kind, each with a small name tag. Must be true: the reef without tags is far bigger than the tagged corner. Labels: 1. Look: no names. Guess the hidden part. 2. Later: a few name tags.",
+ "evidence": [
+  {
+   "claim": "Over 100 million small pictures from 100,426 slides, 20 main tissue types (healthy and sick: 'including normal tissue, cancerous tissue, and other pathologies', page 18)",
+   "quote": "consists of over 100 million tissue patches from 100,426 diagnostic H&E whole-slide images (WSIs) across",
+   "page": 2
+  },
+  {
+   "claim": "problem: there are thousands of illnesses to tell apart ('with thousands of possible diagnoses', same page), and a new AI for each one is not practical ('due to the rarity of the underlying diseases or the need for expensive manual annotations by pathologists', same page). Earlier all-purpose models had mostly seen one public set ('TCGA, ∼29,000 FFPE and Frozen H&E WSIs'), which 'similarly serves as the basis for most self-supervised models' (same page). The two tissue models that UNI is compared with learned from 29,753 and 29,018 of its slides (page 22)",
+   "quote": "training a single deep learning model from scratch for every possible task is impractical",
+   "page": 2
+  },
+  {
+   "claim": "step 2: guess hidden parts, and give the same answer for altered copies of one picture (same page: 'two augmented views of the same image')",
+   "quote": "involves strategically masking specific regions within an input image and training the model to predict the masked regions based on the remaining contextual information",
+   "page": 21
+  },
+  {
+   "claim": "77.4% against 69.1%, average over 15 whole-slide tasks. Recomputed from Extended Data Tables 10 to 26: 12 tasks in balanced accuracy, OT-43 and OT-108 in first-guess accuracy, and one in an agreement score, so the page says 'score'. The three earlier models are ResNet-50, CTransPath and REMEDIS. The published version gives the same gaps: +26.4%, +8.3%, +10.0%",
+   "quote": "UNI achieves the highest average supervised performance across all tasks 77.4%, with average performance increases of +26.4%, +8.3%, and +10.0% respective to ResNet-50 (51.0%), CTransPath (69.1%) and REMEDIS (67.4%)",
+   "page": 7
+  },
+  {
+   "claim": "53.8% of first guesses right among 108 cancer types, best earlier model (REMEDIS) 41.2%: Extended Data Table 12, column Top-1 ACC, rows UNI and REMEDIS with sampled patches. REMEDIS cell: '0.412 (0.387-0.435)'. Page 5 states the gap as +12.6%",
+   "quote": "0.538 (0.514-0.562)",
+   "page": 58
+  },
+  {
+   "claim": "4 labeled slides per brain tumor type for UNI, 32 for the rival REMEDIS. This is the paper's own reading, repeated in the published version. In the plot for 30 tumor types (Extended Data Figure 1, panel l, page 39) REMEDIS came very close with 16 slides, about 0.56 for both. For 12 broader types (panel k) 16 slides were not enough, about 0.67 against 0.70",
+   "quote": "the 4-shot performance of UNI outperforms other models by a large margin, only matched by the 32-shot performance of REMEDIS",
+   "page": 8
+  },
+  {
+   "claim": "actually: UNI learned without labels ('we directly employ a self-supervised learning approach', page 3) and then usually needed fewer labels",
+   "quote": "UNI generally outperforms all other baselines when trained and evaluated with the same number of training examples per class within each task, consistently demonstrating superior label efficiency",
+   "page": 8
+  },
+  {
+   "claim": "unknown: an even bigger version (ViT-Giant) was not tested. The published version says it 'demands more computational resources for pretraining' (Discussion). It did compare two smaller sizes, and the larger one did better: 'Increasing model scale (ViT-B to ViT-L) and data scale (Mass-1K and Mass-100K) does reflect performance increase'",
+   "quote": "an even larger model that would likely translate well in CPath but remains out of scope due to the enormous computational resources needed for pretraining",
+   "page": 19
+  },
+  {
+   "claim": "compute: 4 nodes of 8 A100 GPUs, single 3090 GPUs for the rest ('conducted on single 24GB NVIDIA 3090 GPUs', same page). The published version repeats '4 × 8'. The caption of Extended Data Table 8 says only '4 × 80GB NVIDIA A100 GPUs'. No hours or days appear in either version. Outside the paper, the team's model page (huggingface.co/MahmoodLab/UNI) says '4x8 Nvidia A100 80GB' and about 32 hours, which confirms 32 GPUs",
+   "quote": "which utilized 4×8 80GB NVIDIA A100 GPU nodes configured for multi-GPU, multi-node",
+   "page": 36
+  }
+ ]
+}

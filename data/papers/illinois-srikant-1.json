@@ -1,0 +1,86 @@
+{
+ "key": "illinois-srikant-1",
+ "headline": "Spot the stranger with a tiny nudge",
+ "title": "Enhancing The Reliability of Out-of-distribution Image Detection in Neural Networks",
+ "authors_html": "Shiyu Liang, Yixuan Li and **R. Srikant**",
+ "venue": "ICLR",
+ "year": 2018,
+ "citations": 1974,
+ "url": "https://arxiv.org/abs/1706.02690",
+ "problem": "Teach an AI to name ten things, such as dogs and trucks. Now show it a bedroom. It cannot say *none of these*. It picks one of its ten names, often sounding very sure. You cannot train it on every odd thing, as the list never ends.",
+ "idea": "Leave the trained AI alone and use two small tricks. A tiny nudge to each picture lifts the AI's confidence, usually more for familiar pictures than for strange ones. The other trick shrinks the points that the AI gives each name.",
+ "steps": [
+  "Nudge each dot's color to make the AI more sure.",
+  "Divide the points for each name by 1,000. Now what counts is how far the top name leads.",
+  "Compare the confidence with a cutoff. Above it is familiar, below it is strange."
+ ],
+ "found": [
+  {
+   "big": "34.7%",
+   "text": "of strange pictures got past an older check in one test."
+  },
+  {
+   "big": "4.3%",
+   "text": "got past in the same test with both tricks. Each check let in 95% of familiar pictures."
+  }
+ ],
+ "assume": "If an AI sounds very sure, it knows what it sees.",
+ "actually": "Strange pictures can score as high as familiar ones. But the familiar ones tended to react more to a tiny nudge, and that helped to give the strangers away.",
+ "unknown": "whether it works for sound or text. It also had a blind spot. When the AI knew 100 kinds of things, 100% of random-dot pictures still passed as familiar.",
+ "compute": "The paper names no hardware. Its two AI designs took 300 and 200 passes over the training pictures.",
+ "word": {
+  "term": "out-of-distribution",
+  "def": "of a new kind, different from the examples that an AI learned from."
+ },
+ "caption": "The castle is the AI, and its flags show how sure it is. Chip gives both pictures the same tiny tickle. The dog's flag leaps over the red line: come in! The bedroom's rises only a bit: stay out!",
+ "alt": "At the gate of a castle with eyes and an AI badge, Chip tickles two walking picture frames with matching pink feathers. The dog picture's flag has jumped from a dotted outline to above a red cutoff line, while the bedroom picture's flag, which started at the same height, stays below it.",
+ "topic": "safety and fairness",
+ "scene": "Place: a storybook castle with a moat and an open drawbridge on a bright morning. The ONE big thing: the castle gate, with a thick red cutoff line painted right across its wall. Two visitors stand at the bridge. Each is a big picture frame on little legs, holding a tall flagpole. One frame shows a dog, the other a bedroom. Chip, the gatekeeper, stands between them and tickles both equally lightly with a long feather. Must be true: dotted outlines show that both flags started at the same height, below the red line. Both flags have risen. The dog's flag now flies above the line. The bedroom's flag rose only a little and is still below it. Nobody is rebuilding the castle. Labels: Familiar, Strange, Tiny nudge, Cutoff.",
+ "evidence": [
+  {
+   "claim": "34.7% with the older check (the baseline, which uses neither trick) against 4.3% with both tricks. The cutoff of each check is set so that 95% of familiar pictures pass. This is one test of six for this AI: a DenseNet that learned CIFAR-10, tested with pieces cut from Tiny ImageNet pictures. It is the example the abstract gives.",
+   "quote": "ODIN reduces the false positive rate from the baseline 34.7% to 4.3% on the DenseNet (applied to CIFAR-10 and Tiny-ImageNet) when the true positive rate is 95%.",
+   "page": 1
+  },
+  {
+   "claim": "Blind spot: with 100 kinds of things, 100% of random-dot pictures still passed. Table 2, block Dense-BC CIFAR-100, rows Uniform and Gaussian (random noise pictures), first number column, baseline/ODIN.",
+   "quote": "100.0/100.0",
+   "page": 4
+  },
+  {
+   "claim": "The AI had learned ten kinds of things, or 100 kinds in the harder test",
+   "quote": "CIFAR-10 and CIFAR-100 images are drawn from 10 and 100 classes, respectively.",
+   "page": 3
+  },
+  {
+   "claim": "Problem and assume: an AI can sound very sure about things it has never seen",
+   "quote": "neural networks tend to make high confidence predictions even for completely unrecognizable (Nguyen et al., 2015) or irrelevant inputs",
+   "page": 1
+  },
+  {
+   "claim": "Big idea, step 1 and Actually: a strange and a familiar picture can start with the same score, and the familiar one can end up much higher after the nudge. Page 3 says that the nudge is meant to raise the score of any picture.",
+   "quote": "have similar softmax scores, i.e., S(x1 ) ≈ S(x2 ). After input processing, the in-distribution image can have a much larger softmax score than the out-of-distribution image x2",
+   "page": 8
+  },
+  {
+   "claim": "Big idea and step 2: there are two tricks, and the divisor T is 1,000. Dividing helps by itself (page 8), the nudge helps by itself (Figure 3 c and d), and adding the nudge to the dividing improves most of the tests, not all (Figure 4).",
+   "quote": "the detection performance is improved by a large margin on most datasets when T = 1000, provided with an appropriate perturbation magnitude",
+   "page": 8
+  },
+  {
+   "claim": "Step 2: after dividing by a large number, the confidence depends mostly on U1. Page 6 defines U1 as the average gap between the top raw score and the other ones.",
+   "quote": "when T is sufficiently large, the distribution of softmax score is almost dominated by the distribution of U1",
+   "page": 8
+  },
+  {
+   "claim": "Left open: sound and text are named as future work, not tested",
+   "quote": "Future work involves exploring our method in other applications such as speech recognition and natural language processing.",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: 300 and 200 passes over the training pictures (epochs) for the two network designs. No hardware or training time is given anywhere in the paper.",
+   "quote": "we train Dense-BC for 300 epochs with batch size 64 and momentum 0.9; and Wide ResNet for 200 epochs with batch size 128 and momentum 0.9.",
+   "page": 3
+  }
+ ]
+}

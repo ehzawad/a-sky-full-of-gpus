@@ -1,0 +1,90 @@
+{
+ "key": "purdue-yin-1",
+ "headline": "Same guesses, better badge, more trust",
+ "title": "Understanding the Effect of Accuracy on Trust in Machine Learning Models",
+ "authors_html": "**Ming Yin**, Jennifer Wortman Vaughan and Hanna Wallach",
+ "venue": "ACM CHI Conference on Human Factors in Computing Systems (CHI)",
+ "year": 2019,
+ "citations": 868,
+ "url": "https://mingyin.org/paper/CHI-19/accuracy.pdf",
+ "problem": "Would you follow a maze guide whose badge shows a score of 95%? AI tools often have such a number: how often they were right in a test. Real use can differ. In 2019, few studies had asked how much it sways people.",
+ "idea": "Keep the guesses the same and change only the badge. The team's four AIs had test scores of 60, 70, 90 and 95%, but made the same guesses on the 40 speed dates used here. Online, 1,994 people were each told one score, or none. Who would follow the AI most?",
+ "steps": [
+  "Read about a speed date, a short first meeting. Guess: does one person want to see the other again?",
+  "See the AI's guess. Keep your answer, or switch.",
+  "Halfway, see your score and the AI's. Do 20 more."
+ ],
+ "found": [
+  {
+   "big": "60%",
+   "text": "on the badge: people who disagreed switched to the AI's guess about 1 time in 4."
+  },
+  {
+   "big": "95%",
+   "text": "on the badge: they switched nearly half the time, though the guesses were the same."
+  },
+  {
+   "big": "80%",
+   "text": "was the AI's real score, shown halfway. After that, the badge still mattered, but less."
+  }
+ ],
+ "assume": "If an AI scores below its badge, trust will drop.",
+ "actually": "Not always. One group was told 95%, saw a real 80%, then followed the AI a bit more, likely because it still beat their own scores. In a later experiment, a real 55% won less trust than a real 80%.",
+ "unknown": "whether this holds for expert work, for life-or-death choices, or over a much longer time.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "held-out data",
+  "def": "examples kept out of training. A test on them gives the AI its badge score."
+ },
+ "caption": "Two guides point to the same gold path, but their badges differ. Each visitor meets just one. More follow the 95% badge. Halfway, a board shows the real score, and that sways people too.",
+ "alt": "In a hedge maze split in two by a wall of roses, twin GPU guides hold up the same arrow sign to the same golden path, and 2 of 8 visitors follow Chip, whose badge shows a score of 60%, while 4 of 8 follow the twin, whose badge shows a score of 95%.",
+ "topic": "people and AI",
+ "scene": "PLACE: a big garden maze at sunset, seen from above at a slant. BIG THING: the maze, tall green hedges that fill the frame. One hedge with roses splits it into two equal halves with the same fork. At each fork stands a guide. Chip, on the left, wears a big badge: Score 60%. A GPU twin in another color, on the right, wears: Score 95%. Both point to the same path. MUST BE TRUE: eight visitors on each side. 2 follow Chip, 4 follow the twin, the rest go the other way. Nobody can see over the rose hedge. Deeper in, both halves have the same board: 80%. Flower beds are hearts, since the guesses were about dates. LABELS: Score 60%, Score 95%, This way, Real score: 80%.",
+ "evidence": [
+  {
+   "claim": "Problem: AI tools often come with a test score, and real use can differ. Same page: 'increasingly common for a decision-maker to be presented with a \"black-box\" model along with some measure of its performance'. Few studies: page 1 calls this 'a relatively under-explored aspect'",
+   "quote": "a model’s stated performance may not accurately reflect its performance post deployment",
+   "page": 2
+  },
+  {
+   "claim": "Idea: four AIs with real test scores of 60, 70, 90 and 95% (measured on a held-out set of 500 speed daters) that made the same guesses on the 40 dates. Page 4 lists what people were told: none, 60%, 70%, 90% or 95%, and adds that this 'was not a deception'",
+   "quote": "obtaining accuracies of 60%, 70%, 90%, and 95%. To keep the treatments as similar as possible, the models made exactly the same predictions for the forty speed dating events that were shown to subjects.",
+   "page": 5
+  },
+  {
+   "claim": "Idea: 1,994 people, online, in the first and largest of three experiments (page 7: 757 in the second; page 8: 1,042 in the third). Computer used: people took part on Amazon Mechanical Turk, a website for small paid tasks; no hardware or training time is named on any of the 12 pages",
+   "quote": "We posted our experiment as a human intelligence task (HIT) on Amazon Mechanical Turk. The experiment was only open to workers in the U.S., and each worker could participate only once. In total, 1,994 subjects completed the experiment.",
+   "page": 5
+  },
+  {
+   "claim": "Steps 1 to 3 and found 3: guess, see the AI's guess, keep or change the answer (page 4: 'they were given the option of revising their own prediction'), in two rounds of twenty dates with both scores shown in between. The AI's real score was 80%",
+   "quote": "after Phase 1, each subject was shown a feedback screen with information about their own accuracy and the model’s accuracy (80% by design) on the tasks in Phase 1",
+   "page": 5
+  },
+  {
+   "claim": "Found 1 and 2, headline and picture: how often people who disagreed switched to the AI's guess in round one (the 'switch fraction', defined on page 5). Measured from the plotted points of Figure 3(b) on this page: 60% badge 0.24 (flat pay) and 0.27 (bonus pay), 95% badge 0.44 and 0.49",
+   "quote": "they tend to follow the predictions of models with a high stated accuracy more often than those of models with a low (or no) stated accuracy, even though the models make exactly the same predictions.",
+   "page": 6
+  },
+  {
+   "claim": "Found 3: once the real score was shown, the badge still mattered, but less. For switching, its effect size fell from 0.061 (page 5) to 0.014 (page 6)",
+   "quote": "but the effect sizes are smaller than those for Phase 1",
+   "page": 6
+  },
+  {
+   "claim": "Actually, first part: all ten groups, so also both 95% groups (flat pay and bonus pay), followed the AI more after seeing its real 80% (Figure 6a: 95% groups from 0.80 to 0.83 and from 0.82 to 0.84). Same page: 'only 3.4% (68 subjects) were at least as accurate as the model during Phase 1'. Page 2 gives the likely reason, that 'people compare their own accuracy to the model's observed accuracy'",
+   "quote": "We find that subjects in all treatments significantly increase their agreement fractions between Phase 1 and Phase 2",
+   "page": 9
+  },
+  {
+   "claim": "Actually, last sentence, and caption: the real score sways people too. In the third experiment (1,042 people, pages 8 and 9, Figure 5), those who saw a real 55% followed the AI less than those who saw 80% or 100%, whether told 50% or 90%. This compares groups of people; it does not show trust falling over time",
+   "quote": "after observing a model’s accuracy in practice, people’s trust in the model is significantly affected by its observed accuracy regardless of its stated accuracy.",
+   "page": 10
+  },
+  {
+   "claim": "Left open: experts, high stakes and longer use. The next sentence calls use over 'a much longer time period' an important direction to explore",
+   "quote": "our results may not hold for settings where, for example, significant domain expertise is required or where the stakes are especially high (e.g., doctors making life-or-death decisions). In addition, subjects observe the model’s accuracy in practice during a relatively short time window.",
+   "page": 11
+  }
+ ]
+}

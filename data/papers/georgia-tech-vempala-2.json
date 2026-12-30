@@ -1,0 +1,90 @@
+{
+ "key": "georgia-tech-vempala-2",
+ "headline": "A good group is hard to cut in two",
+ "title": "On Clusterings: Good, Bad and Spectral",
+ "authors_html": "Ravi Kannan, **Santosh Vempala** and Adrian Vetta",
+ "venue": "Journal of the ACM",
+ "year": 2004,
+ "citations": 964,
+ "url": "https://faculty.cc.gatech.edu/~vempala/papers/jacm-spectral.pdf",
+ "problem": "Computers often sort things, such as documents, into groups of look-alikes. But which grouping is good? At the time, the usual ways to score one were easy to fool. And nobody had proved how far a quick, popular method called spectral clustering could go wrong.",
+ "idea": "Think of items as stars, joined by links. A strong link means that two are much alike. Now give a grouping two scores. How hard is it to cut its loosest group in two? And how much of all the link strength lies between groups? Good groups are hard to cut, with little between them.",
+ "steps": [
+  "Spectral clustering: put the stars in a row so that strong links stay short.",
+  "Cut where the links are weakest in total, compared with the size of the smaller piece.",
+  "Repeat on each piece, until all are hard to cut."
+ ],
+ "found": [
+  {
+   "big": "All 4",
+   "text": "older scores named in the paper fail on simple drawings with two clear groups."
+  },
+  {
+   "big": "Proof",
+   "text": "of how far the quick method can ever fall behind the best grouping."
+  },
+  {
+   "big": "Few",
+   "text": "mistakes by a second version, if the true groups are clear and alike in size."
+  }
+ ],
+ "assume": "In a good group, no two members are far apart.",
+ "actually": "That rule can slice a big natural group and stick the piece onto a small one. The paper draws such a case. Asking how hard groups are to cut gets it right.",
+ "unknown": "which jobs the two scores suit best. The paper admits that no score can be right for every job.",
+ "compute": "The paper does not say. It is all math, with no computer tests of its own.",
+ "word": {
+  "term": "clustering",
+  "def": "sorting items into groups of similar ones."
+ },
+ "caption": "The stars are items, and links join the ones that are alike. Chip snips two thin links, so bear and hare come apart whole. The red dashed cut would have to break many strong links.",
+ "alt": "At night, Chip stands on an observatory dome and snips two thin links between a bear and a hare made of linked stars. A red dashed line through the middle of the bear marks a bad cut.",
+ "topic": "graphs and data",
+ "scene": "PLACE: the top of a grassy hill at night, with a round observatory and a big telescope. BIG THING: a huge web of stars that fills the sky. It has two tight knots, a small one on the left and a big one on the right, each with many thick glowing links inside. Only two thin, faint links join the knots. CHIP stands on the telescope with giant scissors and snips those two thin links. A red dashed line runs down through the big knot and shows the bad cut. MUST BE TRUE: the good cut breaks two thin links only. The bad cut would break many thick ones. No star moves. LABELS: Good cut, Bad cut, Tight group, Weak links.",
+ "evidence": [
+  {
+   "claim": "Problem: spectral clustering was popular, partly for its speed, and did well in practice (page 2), but nobody had proved how it does in the worst case. The documents example is on page 3.",
+   "quote": "However, while performing quite well in practice, they had hitherto eluded a rigorous worst-case analysis.",
+   "page": 2
+  },
+  {
+   "claim": "Headline: page 5 says that a group is of low quality if a cut of small weight splits it into two pieces of similar size. Big idea: two scores. The first is the quality of the worst group. It is measured by its cheapest cut: how much link strength the cut breaks, compared with the size of the smaller part (page 5). The second is the share of all link strength that lies between groups. A link's weight says how alike two items are (page 4).",
+   "quote": "the first is the minimum quality of the clusters (called α), and the second is the fraction of the total weight of edges that are not covered by the clusters",
+   "page": 6
+  },
+  {
+   "claim": "Steps: the second eigenvector puts the items in a row. By the formula on page 13 it is the spread-out row in which strongly linked items differ least, so strong links stay short. Then make the best ratio cut (the total link strength broken, divided by the size of the smaller piece, counted in link strength) and go on inside each piece. The proof on page 8 cuts a piece only while its cheapest cut is still weak. Page 5 warns that the smallest total alone is misleading, which is why the size of the piece counts.",
+   "quote": "Normalize A and find its 2nd right eigenvector v. Find the best ratio cut wrt v. Recurse on the pieces induced by the cut.",
+   "page": 12
+  },
+  {
+   "claim": "All 4, and the usual ways to score a grouping were easy to fool. The four are named here. Figures 1 and 2 on page 4 are simple drawings with two clear groups: diameter, minimum sum and k-center fail on the first, k-median on the second.",
+   "quote": "These include minimum diameter, k-center, k-median, and minimum sum (e.g., Charikar et al. [1997, 1999], Dyer and Frieze [1985], Indyk [1999], and Jain and Vazirani [2001], and others.) All these measures, although mathematically attractive due to their simplicity, are easy to fool.",
+   "page": 3
+  },
+  {
+   "claim": "Proof: for any input, both scores of the result stay within set limits that depend on the two scores of the best grouping. The formula is Corollary 4.2 on page 13. The limits get looser as the number of items grows (with powers of its logarithm).",
+   "quote": "We show that a simple recursive variant of spectral clustering has effective worst-case approximation guarantees with respect to the bicriteria measure (Corollary 4.2).",
+   "page": 2
+  },
+  {
+   "claim": "Few: a second version of the method puts only a small number of items in the wrong group, if the true groups are tight and barely linked to each other (this is what clear means on the page) and alike in size. The section title says balanced, and Theorem 4.3 on page 16 asks that the largest group is not much bigger than the average one.",
+   "quote": "the spectral algorithm will find a clustering that is close to the optimal clustering; that is, only a small number of rows will be placed in the incorrect cluster.",
+   "page": 15
+  },
+  {
+   "claim": "Actually: asking that no two members of a group are far apart (the smallest maximum diameter) gives cut B in Figure 1. It slices the big group and puts the piece with the small one. Cut A, between the groups, is the right one. Page 6 says that the new measure picks cut A in this example. The red dashed cut in the picture also slices the big group.",
+   "quote": "What is worrisome about the example shown in Figure 1 is that the optimal solution (B) produces a cluster which contains points that should have been separated.",
+   "page": 4
+  },
+  {
+   "claim": "Left open: no score can be right for everything, and it is an important question which uses this one suits.",
+   "quote": "While it is impossible for any measure to be universally the right measure, an important question is to find the class of applications for which the proposed measure is suitable.",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: the paper reports no tests of its own and no hardware. It studies the measure and the methods with proofs only. For tests it points to another report (page 18).",
+   "quote": "The focus of the rest of this paper, however, is to consider the measure from a theoretical standpoint and to examine in detail the performance of spectral clustering algorithms.",
+   "page": 7
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "carnegie-mellon-zhu-2",
+ "headline": "Color blobs become photos if the plan stays in sight",
+ "title": "Semantic Image Synthesis with Spatially-Adaptive Normalization",
+ "authors_html": "Taesung Park, Ming-Yu Liu, Ting-Chun Wang and **Jun-Yan Zhu**",
+ "venue": "CVPR",
+ "year": 2019,
+ "citations": 3960,
+ "url": "https://arxiv.org/abs/1903.07291",
+ "problem": "Paint a rough plan: a blue blob for sky, a green one for grass. Can an AI make it look like a photo? The usual network read the plan once, at the start, and turned it into numbers. Each step then evened out the numbers, and that tended to wash the plan away.",
+ "idea": "Show the plan again at every step, right after the numbers are evened out. Then adjust each spot to fit its label: one way for sky, another for grass. The order matters. In one test the plan went in first and was evened out too. Those pictures matched the plan less well.",
+ "steps": [
+  "Learn from photos that each come with a plan.",
+  "Take a new plan and grow a picture step by step.",
+  "At every step, adjust each spot to fit the plan."
+ ],
+ "found": [
+  {
+   "big": "86.64%",
+   "text": "of the time, people chose its picture over an earlier network's, on mixed scenes."
+  },
+  {
+   "big": "53.64%",
+   "text": "of the time on German street scenes. A small lead: a tie would be 50%."
+  },
+  {
+   "big": "96M",
+   "text": "adjustable numbers, or 96 million. The earlier network has 183 million."
+  }
+ ],
+ "assume": "A network only needs to see the plan once.",
+ "actually": "Not so. The earlier network got a plan that was all sky, then one that was all grass. It made the same gray square twice. The new one made sky and grass.",
+ "unknown": "whether it works as well for big pictures. The largest here were 512 by 256 dots.",
+ "compute": "One NVIDIA DGX-1 machine with eight V100 GPUs. The paper gives no training time.",
+ "word": {
+  "term": "normalization",
+  "def": "evening out the numbers inside a network, so they stay in a common range."
+ },
+ "caption": "Each pool is one step of a network, and it rinses paint off. The gray slide shows the plan only at the top, so its picture fades. The orange one shows it after every pool, so Chip can repaint.",
+ "alt": "At a water park, a picture rides a winding orange slide. After each of three pools stands the same plan of sky, tree and grass. Chip, in a doughnut float, repaints the picture to match, and it ends as a finished photo. On a gray slide behind, another picture comes out faded.",
+ "topic": "generative",
+ "scene": "Place: a sunny water park with palm trees. The ONE big thing: a huge orange slide that winds through three round pools and fills most of the frame. A picture rides it on a raft. At the top it is small gray speckle. After each pool it is bigger and clearer, and it ends as a finished landscape. Just after every pool stands the same sign with a plan: blue sky, dark green tree, light green grass. Chip stands at the second sign and repaints the picture. Behind, a thin gray slide has a sign only at the top, and its picture fades. Must be true: pool first, then plan and paint; sky, tree and grass sit where the plan puts them. Labels: 'plan', 'plan again', 'photo', 'old way'.",
+ "evidence": [
+  {
+   "claim": "Problem: the usual network got the plan at the start, and evening out the numbers tended to wash it away. Page 13 says that a user can paint such a plan 'by painting semantic labels on a canvas'",
+   "quote": "Previous methods directly feed the semantic layout as input to the deep network, which is then processed through stacks of convolution, normalization, and nonlinearity layers. We show that this is suboptimal as the normalization layers tend to “wash away” semantic information.",
+   "page": 1
+  },
+  {
+   "claim": "Big idea, step 3 and new word: first the numbers are evened out, then each spot is adjusted. Page 3 says that the settings for this 'depend on the input segmentation mask and vary with respect to the location'. Page 4 says that the plan itself is not evened out: 'Only activations from the previous layer are normalized'",
+   "quote": "the activation is normalized in the channelwise manner and then modulated with learned scale and bias",
+   "page": 2
+  },
+  {
+   "claim": "Big idea: the order matters. Adding the plan at every step, but before the evening out, worked less well. The score for how well the pictures match the plan was 31.9, 33.6 and 61.1 that way ('decoder w/ Concat') and 35.2, 38.5 and 62.3 the new way (Table 3, columns COCO, ADE, City). Page 4 explains why: the plan is lost 'as long as a network applies convolution and then normalization to the semantic mask'. Checked on the page image",
+   "quote": "We also find that concatenating segmentation masks at all intermediate layers, a reasonable alternative to the SPADE, does not achieve the same performance as SPADE.",
+   "page": 7
+  },
+  {
+   "claim": "Steps 1 to 3: it learns from photos that each come with a plan (page 2: 'We assume the training dataset contains registered segmentation masks and images'). The picture grows in steps (blocks with upsampling), and every step uses the plan",
+   "quote": "In the SPADE generator, each normalization layer uses the segmentation mask to modulate the layer activations. (left) Structure of one residual block with the SPADE. (right) The generator contains a series of the SPADE residual blocks with upsampling layers.",
+   "page": 4
+  },
+  {
+   "claim": "Found: people chose its picture 86.64% of the time on COCO-Stuff, the mixed scenes (page 4: 'captured from diverse scenes'), and 53.64% of the time on Cityscapes (page 4: 'street scene images in German cities'). The earlier network is pix2pixHD. The caption says 'percentage of users', but page 6 adds that 'each question is answered by 5 different workers', so the page says 'of the time'. Table 2, column Ours vs. pix2pixHD; rows in order: COCO-Stuff, ADE20K, ADE20K-outdoor, Cityscapes. Checked on the page image. Each question showed two pictures, one per method (page 6: 'two synthesis outputs from different methods'), so an even split would be 50%",
+   "quote": "pix2pixHD 86.64 83.74 79.34 53.64",
+   "page": 6
+  },
+  {
+   "claim": "Found: 96 million adjustable numbers in the network used in the paper, 183 million in pix2pixHD (Table 3, column #param; the first row is 'decoder w/ SPADE (Ours)', the last row is 'pix2pixHD [48]'). Checked on the page image",
+   "quote": "96M 61M 79M 237M 195M 183M 103M 183M",
+   "page": 7
+  },
+  {
+   "claim": "Actually: Figure 3 shows an all-sky plan and an all-grass plan. pix2pixHD gives two equal gray squares, the new network gives blue sky and green grass. Page 4 explains why: the numbers become all zeros 'no matter what the input semantic label is given'",
+   "quote": "while the SPADE generator produces plausible textures, the pix2pixHD generator [48] produces two identical outputs due to the loss of the semantic information after the normalization layer",
+   "page": 3
+  },
+  {
+   "claim": "Left open: no picture was larger than 512 by 256 dots",
+   "quote": "The image sizes are 256 × 256, except the Cityscapes at 512 × 256.",
+   "page": 12
+  },
+  {
+   "claim": "Computer used: one DGX-1 with eight V100 GPUs. The paper counts training in epochs (page 12) and gives no hours or days",
+   "quote": "All the experiments are conducted on an NVIDIA DGX1 with 8 32GB V100 GPUs.",
+   "page": 4
+  }
+ ]
+}

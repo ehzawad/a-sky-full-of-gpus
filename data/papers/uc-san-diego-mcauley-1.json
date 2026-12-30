@@ -1,0 +1,90 @@
+{
+ "key": "uc-san-diego-mcauley-1",
+ "headline": "Light up the old picks that hint at your next one",
+ "title": "Self-Attentive Sequential Recommendation",
+ "authors_html": "Wang-Cheng Kang and **Julian McAuley**",
+ "venue": "IEEE International Conference on Data Mining (ICDM)",
+ "year": 2018,
+ "citations": 5564,
+ "url": "https://arxiv.org/abs/1808.09781",
+ "problem": "What will you want next? Shops and movie sites try to guess. In 2018, some programs checked only your last few picks and missed older clues. Others squeezed your whole history into one memory, step by step. That was slow and took a lot of data.",
+ "idea": "Keep the old picks in view and decide which ones matter now. SASRec, the team's program, scores each one, like a lamp that shines brightly on some and faintly on others. This trick, called attention, came from translation AI.",
+ "steps": [
+  "Line up a person's latest picks in order: up to 200 movies or 50 games.",
+  "Score each old pick. How much does it matter now?",
+  "Blend them by score. Rank new items by how they fit."
+ ],
+ "found": [
+  {
+   "big": "87%",
+   "text": "of the time, the next game a player reviewed was in SASRec's top 10 of 101. Best rival: 80%."
+  },
+  {
+   "big": "49%",
+   "text": "in the same test with beauty products, its lowest score of four. Best rival: 46%."
+  },
+  {
+   "big": "1.7",
+   "text": "seconds to go through the movie ratings once in training. Two rivals took 19.1 and 30.7."
+  }
+ ],
+ "assume": "To guess the next pick, only the last one matters.",
+ "actually": "Given only the last pick, SASRec's ranking score fell by over 10% in all four tests. With long movie histories, it looked further back than with a few beauty products.",
+ "unknown": "how to handle very long histories, and how well it would rank a whole shop, not just 101 items.",
+ "compute": "One GTX 1080 Ti GPU. It learned from the movie ratings in about 350 seconds, just under six minutes.",
+ "word": {
+  "term": "self-attention",
+  "def": "scoring how much the items in one list matter to each other."
+ },
+ "caption": "One shopper picked these things, in order. From the newest, a hiking boot, Chip lights up the old ones. The tent and canoe go with it best, so they count a lot. What could the hidden card be?",
+ "alt": "On a giant board game seen from above, Chip rides in a hiking boot on the newest square of a winding path and shines bright beams at a tent and a canoe and faint beams at a guitar, a teddy bear and a cupcake, while the next square holds a hidden card with a question mark.",
+ "topic": "graphs and data",
+ "scene": "Place: a giant board game, seen from above at a slant. The ONE big thing: a winding path of seven big, colorful squares that fills the frame. Six hold what one shopper picked, in order: a guitar, a tent, a teddy bear, a canoe, a cupcake and a hiking boot. Chip is the game piece on the boot, the newest square, and holds up a lamp. A beam runs to every old square: wide and bright to the tent and canoe, thin and faint to the rest. The seventh square holds a face-down card. Must be true: no beam passes the newest square, and there are no dice, because this is not luck. Labels: 'First pick', 'Newest pick', 'Counts a lot', 'Counts a little', 'Next pick?'.",
+ "evidence": [
+  {
+   "claim": "Problem: some programs looked only at the last pick or the last few. Page 1 also says that the others 'summarize all previous actions via a hidden state' and 'require large amounts of data'. Page 5: for them, 'computation on time step t must wait for results from time' step t-1",
+   "quote": "Markov Chains assume that a user’s next action can be predicted on the basis of just their last (or last few) actions",
+   "page": 1
+  },
+  {
+   "claim": "Idea: attention was borrowed from a translation AI, the Transformer, and gives each old pick its own weight (page 1: 'adaptively assigns weights to previous items at each time step')",
+   "quote": "Inspired by this method, we seek to apply self-attention mechanisms to sequential recommendation problems.",
+   "page": 1
+  },
+  {
+   "claim": "Steps: the latest 200 picks for movies, and the latest 50 for games and beauty products (page 7: 'and 50 for the other three datasets'). Page 3: 'If the sequence length is greater than n, we consider the most recent n actions.' Page 4: 'we can generate recommendations' 'by ranking the scores'",
+   "quote": "maximum sequence length n is set to 200 for MovieLens-1m",
+   "page": 7
+  },
+  {
+   "claim": "Picture: things of one kind get the brightest beams. The paper saw this with movies of the same type",
+   "quote": "attention mechanism can identify similar items (e.g. items sharing a common category) and tends to assign larger weights between them",
+   "page": 9
+  },
+  {
+   "claim": "Found: 87% (0.8729) for SASRec and 80% (0.8018) for the best rival, GRU4Rec+, on Steam game reviews. Table III, row Steam, Hit@10. The cells are GRU4Rec+, Caser and SASRec, each with Hit@10 first. Page 6: a pick is a review ('we treat the presence of a review'), and the test is the newest one. Page 7: Hit@10 'counts the fraction of times that the ground-truth next item is among the top 10 items', and 'we randomly sample 100 negative items, and rank these items with the ground-truth item', so 101 choices",
+   "quote": "0.8018 0.5595 0.7874 0.5381 0.8729 0.6306",
+   "page": 7
+  },
+  {
+   "claim": "Found: 49% (0.4854) for SASRec and 46% (0.4607) for the best rival, TransRec, on beauty products. Table III, row Beauty. The cells run from TransRec to SASRec, each with Hit@10 first. It is SASRec's lowest Hit@10: games 0.7410, Steam 0.8729, movies 0.8245",
+   "quote": "0.4607 0.3020 0.2125 0.1203 0.3949 0.2556 0.4264 0.2547 0.4854 0.3219",
+   "page": 7
+  },
+  {
+   "claim": "Found: 1.7 seconds to go through the movie ratings (MovieLens-1M) once in training, called an epoch, against 19.1 for Caser and 30.7 for GRU4Rec+. Figure 3: all three were cut to the latest 200 picks",
+   "quote": "SASRec only spends 1.7 seconds on model updates for one epoch, which is over 11 times faster than Caser (19.1s/epoch) and 18 times faster than GRU4Rec+ (30.7s/epoch).",
+   "page": 8
+  },
+  {
+   "claim": "Actually, first part: with no attention block the model sees only the last pick. Table IV, row '0 Block', gives the ranking score NDCG@10 on the four data sets: 0.2620, 0.4745, 0.5588 and 0.4830, against 0.3142, 0.5360, 0.6306 and 0.5905. Each is marked as a severe drop, 'more than 10%'. Page 9, second part: it looked at 'more recent items on the sparse dataset Beauty, and less recent items for the dense dataset ML-1M'. Table II, page 6: 7.6 picks a person for beauty products, 163.5 for movies",
+   "quote": "results are inferior with zero blocks, since the model would only depend on the last item.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: page 5 says 'ultimately it cannot' 'scale to very long sequences', and page 9 leaves them for the future. Only 101 choices were ranked at a time, 'To avoid heavy computation on all user-item pairs' (page 7). Computer used: 'All experiments are conducted with a single GTX-1080 Ti GPU' (page 8). 350 seconds is 5.8 minutes",
+   "quote": "SASRec converges to optimal performance within around 350 seconds on ML-1M",
+   "page": 8
+  }
+ ]
+}

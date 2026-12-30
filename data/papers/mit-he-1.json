@@ -1,0 +1,90 @@
+{
+ "key": "mit-he-1",
+ "headline": "Shortcuts let an AI dig 152 layers deep",
+ "title": "Deep Residual Learning for Image Recognition",
+ "authors_html": "**Kaiming He**, Xiangyu Zhang, Shaoqing Ren and Jian Sun",
+ "venue": "CVPR",
+ "year": 2016,
+ "citations": 299603,
+ "url": "https://arxiv.org/abs/1512.03385",
+ "problem": "An AI that says what is in a photo works in layers. Each layer hands its work to the next, like ants passing crumbs from room to room. An extra layer should do no harm: it could just copy what it gets. Yet back then, stacking too many layers made AIs worse, even on photos they had practiced on. Copying seemed hard to learn.",
+ "idea": "So do the copying for the layers. In the team's design, ResNet, a shortcut carries the input past every few layers, unchanged. The layers only work out what to change, and that is added on. If nothing needs to change, they just add zero, which should be easier to learn than copying.",
+ "steps": [
+  "Give the same input to a few layers and a shortcut.",
+  "Let the layers work out one small change.",
+  "Add it to the copy, and repeat all the way down."
+ ],
+ "found": [
+  {
+   "big": "28.54%",
+   "text": "of first guesses on new photos were wrong with 34 layers and no shortcuts."
+  },
+  {
+   "big": "25.03%",
+   "text": "were wrong with 34 layers and shortcuts."
+  },
+  {
+   "big": "21.43%",
+   "text": "were wrong with 152 layers and shortcuts. Six ResNets together won a 2015 contest."
+  }
+ ],
+ "assume": "An AI with more layers always needs more computing.",
+ "actually": "Not if its layers are slim. One look at a photo takes the 152-layer AI 11.3 billion multiply-and-add steps. An older AI with only 19 layers takes 19.6 billion.",
+ "unknown": "how deep is too deep. On a small set of tiny pictures, 1,202 layers made more mistakes than 110. That may have been too many for so few pictures.",
+ "compute": "Not given for the main photo test. Two GPUs for the tiny pictures, eight for a test on finding objects.",
+ "word": {
+  "term": "residual",
+  "def": "the change a few layers should make to what they get. It is the Res in ResNet."
+ },
+ "caption": "The nest is the AI, and each room is a few of its layers. The ants sew one small change: a pink patch. Chip slides past with the photo, untouched. Below, the two are added. Then it all repeats.",
+ "alt": "In a cutaway of a deep ant nest, three ants in a glowing room sew one small pink patch while Chip slides past down a bright tunnel with a photo of a cat. Just below, an ant adds the patch to the photo. The same room and tunnel repeat, smaller and smaller, until a tiny voice says: cat!",
+ "topic": "vision",
+ "scene": "Place: a giant ant nest, cut open, filling the whole frame, with only a thin strip of grass and sky on top. Rooms sit one below another and shrink toward the bottom, so that it feels very deep. The ONE big thing is the nearest room: three ants at a bench work on one small colored patch. A bright, smooth tunnel curves around this room. Chip, in a miner's helmet, slides down it and holds up a photo of a cat. Just below, the patch is added to the photo. Every deeper room has its own tunnel. Must be true: ants and Chip are busy at the same moment, both paths always meet, and no room is skipped. Labels: 'photo in', 'small change', 'shortcut', 'add', '152 layers', 'cat!'.",
+ "evidence": [
+  {
+   "claim": "Problem: adding too many layers made networks worse, even on the photos they practiced on",
+   "quote": "adding more layers to a suitably deep model leads to higher training error",
+   "page": 1
+  },
+  {
+   "claim": "Problem and idea: plain copying seemed hard for layers to learn, and adding zero should be easier. This is the team's reasoning (page 2 calls it a hypothesis), not a proof",
+   "quote": "The degradation problem suggests that the solvers might have difficulties in approximating identity mappings by multiple nonlinear layers. With the residual learning reformulation, if identity mappings are optimal, the solvers may simply drive the weights of the multiple nonlinear layers toward zero to approach identity mappings.",
+   "page": 3
+  },
+  {
+   "claim": "Idea, steps and new word: the shortcut passes the input on unchanged, and it is added to what a few layers work out (page 3: 'We adopt residual learning to every few stacked layers')",
+   "quote": "the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers",
+   "page": 2
+  },
+  {
+   "claim": "Found: 28.54% (plain-34), 25.03% (ResNet-34 A) and 21.43% (ResNet-152) wrong first guesses. Table 3, top-1 error on the same ImageNet validation photos, which were not used for training. The quote is the top-1 column from plain-34 down to ResNet-152",
+   "quote": "28.54 25.03 24.52 24.19 22.85 21.75 21.43",
+   "page": 6
+  },
+  {
+   "claim": "Found: six ResNets together won the 2015 ImageNet contest for naming what is in a photo (page 2: 'the ILSVRC 2015 classification competition'). The 21.43% is for one ResNet, not for the winning six",
+   "quote": "We combine six models of different depth to form an ensemble (only with two 152-layer ones at the time of submitting). This leads to 3.57% top-5 error on the test set (Table 5). This entry won the 1st place in ILSVRC 2015.",
+   "page": 7
+  },
+  {
+   "claim": "Headline and Actually: 152 layers need 11.3 billion multiply-and-add steps for one look at a photo, the 19-layer VGG-19 needs 19.6 billion. Page 3 explains FLOPs as 'multiply-adds'",
+   "quote": "the 152-layer ResNet (11.3 billion FLOPs) still has lower complexity than VGG-16/19 nets (15.3/19.6 billion FLOPs)",
+   "page": 7
+  },
+  {
+   "claim": "Left open: 1,202 layers did worse than 110 on CIFAR-10, a small set of tiny 32 by 32 pictures (Table 6: 7.93% against 6.43% errors). The team's guess at why, same page: 'The 1202-layer network may be unnecessarily large (19.4M) for this small dataset.'",
+   "quote": "The testing result of this 1202-layer network is worse than that of our 110-layer network",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: two GPUs for the tiny pictures (CIFAR-10). The paper names no hardware for its main ImageNet training and gives no training times",
+   "quote": "These models are trained with a minibatch size of 128 on two GPUs.",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: eight GPUs for the test on finding objects (COCO)",
+   "quote": "We train the COCO models with an 8-GPU implementation",
+   "page": 10
+  }
+ ]
+}

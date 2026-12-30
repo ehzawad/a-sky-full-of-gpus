@@ -1,0 +1,90 @@
+{
+ "key": "texas-am-wang-2",
+ "headline": "Turn one photo into six views, then a solid shape",
+ "title": "Wonder3D: Single Image to 3D using Cross-Domain Diffusion",
+ "authors_html": "Xiaoxiao Long, Yuan-Chen Guo, Cheng Lin, **Wenping Wang** and 7 others",
+ "venue": "CVPR",
+ "year": 2024,
+ "citations": 1111,
+ "url": "https://arxiv.org/abs/2310.15008",
+ "problem": "If you see the front of an owl statue, you can imagine its back. That is hard for a computer. In 2023, some methods took tens of minutes to hours per object, and might give the owl two faces. Faster ones lost fine details.",
+ "idea": "Draw first, build later. Given one photo, Wonder3D's drawing AI shows the object from six angles. Each angle gets a pair of matching pictures: one for the colors, and one for the bumps and dents, called a normal map.",
+ "steps": [
+  "Show a drawing AI many 3D objects, six pairs each.",
+  "Give it one new photo. It draws its best guess of all six views together, so they match.",
+  "Fit one solid shape to all the pictures, and ignore the spots that disagree most."
+ ],
+ "found": [
+  {
+   "big": "2 to 3",
+   "text": "minutes from one picture to a 3D model."
+  },
+  {
+   "big": "0.6244",
+   "text": "overlap with the true shape on 30 test objects. A perfect match is 1."
+  },
+  {
+   "big": "0.5421",
+   "text": "was the best of seven earlier methods: SyncDreamer, which Wang also worked on."
+  }
+ ],
+ "assume": "To make 3D shapes, an AI must mostly study them.",
+ "actually": "Wonder3D grew out of an AI trained on billions of flat pictures. It then studied only about 30,000 objects in 3D, yet it even handled sketches and cartoons.",
+ "unknown": "how to get very thin or hidden parts right. More views may help, but training would take more computing.",
+ "compute": "Eight NVIDIA A800 GPUs for about three days of training, with GPU support from a partner, VAST.",
+ "word": {
+  "term": "normal map",
+  "def": "a picture whose colors show which way each bit of a surface faces."
+ },
+ "caption": "From one photo come six windows. Each shows the owl from another angle, in full color and in rainbow colors that tell which way each bit faces. Chip carves one solid owl to match them all.",
+ "alt": "In a stained glass workshop, a half circle of six windows shows one owl from six angles, each time in full color and in rainbow colors. In the middle, Chip carves a solid owl out of a block of wood, next to the one photo that started it.",
+ "topic": "3D and graphics",
+ "scene": "A stained glass workshop in warm evening light. The ONE big thing is a solid owl on the workbench in the center, nearly finished. Six tall windows stand in a half circle behind it. Each shows the same owl from another angle: front, back, left, right, front-left, front-right. Each window has two panes with the same owl outline. One pane is in full color: red, gold, teal and brown. The other has smooth rainbow colors, one per direction: violet for front, pink for one side, blue-green for the other, green for back. One small photo, the only input, is clipped to the bench. Chip, in a work apron, shapes the owl and checks it against the windows. Labels: One photo, Full color, Which way it faces, One solid owl.",
+ "evidence": [
+  {
+   "claim": "Some methods took a long time (page 2: tens of minutes or even hours) and could give an object more than one face. Page 2 also says that fast methods lack geometric details",
+   "quote": "a per-shape optimization consumes tens of minutes and the optimized geometry tends to produce multiple faces",
+   "page": 3
+  },
+  {
+   "claim": "Six views each, colors and normal maps, of about 30,000 3D objects, and that was enough",
+   "quote": "which comprises approximately 30,000+ objects following a cleanup process. Surprisingly, even with fine-tuning on this relatively small-scale dataset, our method demonstrates robust generalization capabilities. To create the rendered multi-view dataset, we first normalized each object to be centered and of unit scale. Then we render normal maps and color images from six views, including the front, back, left, right, front-right, and front-left views",
+   "page": 8
+  },
+  {
+   "claim": "A normal map holds the bumps and dents of a surface",
+   "quote": "the normal map characterizes the undulations and variations present on the surface of the shape, thus encoding rich detailed geometric information.",
+   "page": 4
+  },
+  {
+   "claim": "Fit one shape to all the pictures, and ignore the spots that disagree most",
+   "quote": "sort these errors in a descending order and then discard the top largest errors according to a predefined percentage.",
+   "page": 8
+  },
+  {
+   "claim": "2 to 3 minutes from one picture to a 3D model",
+   "quote": "reconstructs highly-detailed textured meshes from a single-view image in only 2 ∼ 3 minutes.",
+   "page": 1
+  },
+  {
+   "claim": "Overlap with the true shape (Volume IoU, higher is better) on 30 test objects: 0.6244, against 0.5421 for SyncDreamer, the best of the seven others named on page 8. Reference 33 on page 12 lists Wenping Wang as an author of SyncDreamer",
+   "quote": "Table 1, column Volume IoU: SyncDreamer 0.5421, Ours 0.6244",
+   "page": 9
+  },
+  {
+   "claim": "Actually: it grew out of an AI trained on billions of flat pictures (page 10 names the sketches, cartoons and animals it was tried on)",
+   "quote": "be built upon the 2D diffusion models trained on billions of images like the Stable Diffusion model",
+   "page": 4
+  },
+  {
+   "claim": "Left open: very thin parts and hidden parts. The same paragraph says that more views would demand increased computational resources during training",
+   "quote": "This limited number of views makes it challenging for our method to accurately reconstruct objects with very thin structures and severe occlusions.",
+   "page": 11
+  },
+  {
+   "claim": "Computer used. Page 11: Thanks for the GPU support from VAST. Page 1 lists VAST among the seven affiliations",
+   "quote": "This entire training procedure typically requires approximately 3 days on a cluster of 8 Nvidia Tesla A800 GPUs.",
+   "page": 8
+  }
+ ]
+}

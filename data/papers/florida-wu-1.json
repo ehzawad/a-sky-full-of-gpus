@@ -1,0 +1,90 @@
+{
+ "key": "florida-wu-1",
+ "headline": "A bigger AI digs up more facts in doctors' notes",
+ "title": "A large language model for electronic health records",
+ "authors_html": "Xi Yang, Aokun Chen, Nima PourNejatian, **Yonghui Wu** and 15 others",
+ "venue": "npj Digital Medicine",
+ "year": 2022,
+ "citations": 1594,
+ "url": "https://www.nature.com/articles/s41746-022-00742-2",
+ "problem": "Doctors and nurses type notes about patients in their own words, but most computer programs want neat lists. AI can learn to read notes. Yet in 2022 the largest AI trained on them, ClinicalBERT, was small. It had 110 million adjustable numbers, while other language AIs had billions.",
+ "idea": "Go much bigger: more reading, more adjustable numbers. GatorTron read over 90 billion words. Over 82 billion came from real notes at University of Florida Health, with personal details replaced. There are three sizes. The scores here are for the largest, with 8.9 billion adjustable numbers.",
+ "steps": [
+  "Hide 15% of the text and make the AI guess it.",
+  "Give it extra lessons on notes that experts have marked.",
+  "Test it on five jobs, such as finding answers in a note."
+ ],
+ "found": [
+  {
+   "big": "90%",
+   "text": "right when asked if a conclusion follows from a sentence. ClinicalBERT, an older AI, got 83%."
+  },
+  {
+   "big": "93%",
+   "text": "word-for-word right when asked, say, which lab results relate to diabetes. ClinicalBERT: 85%."
+  },
+  {
+   "big": "32%",
+   "text": "word-for-word right on medicine questions. Near misses fail. ClinicalBERT: 24%."
+  }
+ ],
+ "assume": "A bigger AI is better at every single job.",
+ "actually": "Bigger won in four of the five jobs. In the fifth, judging how close two sentences are in meaning, the middle size won by a hair. Size helped most on hard jobs.",
+ "unknown": "whether it helps real patients. It still had trouble finding key facts in long passages.",
+ "compute": "992 NVIDIA A100 GPUs in HiPerGator-AI, an earlier campus supercomputer, for about six days (largest size).",
+ "word": {
+  "term": "de-identified",
+  "def": "with names and other personal details taken out or replaced."
+ },
+ "caption": "The sail is a doctor's note drawn as a treasure map. Chip, captain of GatorTron, the big AI, marks key facts with an X: a medicine and the rash it caused. The older, smaller AI finds less.",
+ "alt": "The giant sail of a big ship is a doctor's note drawn as a treasure map. A small computer chip character in a captain's hat sits on a swing and paints red X marks on it, while a gray chip rows a tiny boat behind.",
+ "topic": "health and biology",
+ "scene": "The deck of a friendly treasure hunter's sailing ship on a bright sea. No skull flag. The ONE big thing is a giant treasure map, unrolled from the mast and much taller than Chip. The map is a doctor's note: rows of typed lines on old yellow paper with a wavy coastline edge. Chip, in a captain's hat, paints a red X on a word. A dotted trail joins two X marks: a medicine and the skin rash it caused. A black patch hides the patient's name. Far behind floats a tiny rowboat, the older AI. Must be true: the facts sit inside the note and the AI marks them. Show no patient. Labels: \"doctor's note\", \"medicine\", \"skin rash\", \"name hidden\", \"GatorTron\" (ship), \"older AI\" (rowboat).",
+ "evidence": [
+  {
+   "claim": "In 2022 the largest AI trained on doctors' notes had 110 million adjustable numbers, while AIs for general text had billions. Page 2 names it: \"To date, the largest transformer model using clinical narratives is ClinicalBERT\"",
+   "quote": "the largest of which trained in the clinical domain is comparatively small at 110 million parameters (compared with billions of parameters in the general domain)",
+   "page": 1
+  },
+  {
+   "claim": "Over 90 billion words, over 82 billion of them from UF Health notes; three sizes, the largest with 8.9 billion adjustable numbers",
+   "quote": "using a corpus of >90 billion words from UF Health (>82 billion), Pubmed (6 billion), Wikipedia (2.5 billion), and MIMIC III (0.5 billion). We trained GatorTron with different number of parameters including 345 million, 3.9 billion, and 8.9 billion",
+   "page": 4
+  },
+  {
+   "claim": "Personal details were replaced before training (also the new word, de-identified, and the hidden name in the picture)",
+   "quote": "replaced them with dummy strings (e.g., replace people’s names into [**NAME**])",
+   "page": 5
+  },
+  {
+   "claim": "Hide 15% of the text and make the AI guess it",
+   "quote": "randomly mask 15% of the input tokens with a special token (i.e., [MASK]) in the MLM",
+   "page": 6
+  },
+  {
+   "claim": "Table 2, the largest GatorTron against ClinicalBERT. The 2nd number in each row is MedNLI accuracy: 90% against 83%. The 6th is emrQA relation exact match: 93% against 85%. The 4th is emrQA medication exact match: 32% against 24%. Exact match gives nothing for a near miss; the looser F1 score on the medicine questions (3rd number) is 0.7408",
+   "quote": "GatorTron-large 0.8896 0.9020 0.7408 0.3155 0.9719 0.9310 | ClinicalBERT 0.8787 0.8270 0.6905 0.2406 0.9306 0.8533",
+   "page": 3
+  },
+  {
+   "claim": "Actually: bigger won in four of the five jobs; in judging how close two sentences are in meaning, the middle size scored 0.8903 and the largest 0.8896",
+   "quote": "monotonic improvements by scaling up the model size of GatorTron for four of the ﬁve tasks, excluding the semantic textual similarity task",
+   "page": 4
+  },
+  {
+   "claim": "Actually: size helped most on hard jobs",
+   "quote": "moderate improvements for easier tasks such as clinical concept extraction and medical relation extraction, indicating that large transformer models are more helpful to complex NLP tasks",
+   "page": 4
+  },
+  {
+   "claim": "Left open: trouble finding key facts in long passages (the tests were six public data sets, not patient care)",
+   "quote": "even large language models such as GatorTron still have difﬁculty in identifying the key pieces of information from longer paragraphs",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: 992 A100 GPUs for about six days, largest size. Page 5 names the machine: \"at UF's HiPerGator-AI cluster\". The word \"earlier\" is from UF, not the paper: the B200 machine counted in this book was unveiled in October 2025 (it.ufl.edu/rc/hipergator)",
+   "quote": "Training GatorTron-large model required ~6 days on 992 A100 80 G GPUs from 124 NVIDIA DGX notes",
+   "page": 2
+  }
+ ]
+}

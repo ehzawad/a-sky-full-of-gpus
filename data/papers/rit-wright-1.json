@@ -1,0 +1,90 @@
+{
+ "key": "rit-wright-1",
+ "headline": "Locked web traffic can still give you away",
+ "title": "Deep Fingerprinting: Undermining Website Fingerprinting Defenses with Deep Learning",
+ "authors_html": "Payap Sirinam, Mohsen Imani, Marc Juarez and **Matthew Wright**",
+ "venue": "ACM Conference on Computer and Communications Security (CCS)",
+ "year": 2018,
+ "citations": 937,
+ "url": "https://arxiv.org/abs/1801.02265",
+ "problem": "Tor is a tool that hides which websites you visit. But your internet company still sees locked chunks of data, called packets, go in and out. Each website leaves its own pattern. Tor's makers were looking at fake packets to blur it. Those had fooled spies so far. Would they fool a stronger one?",
+ "idea": "Three of the four authors had helped design such fakes. To test them, the team played the spy. Older spy programs mostly used clues picked by people. This AI finds its own, with a design borrowed from photo recognition.",
+ "steps": [
+  "Record 1,000 visits to each of 95 popular websites.",
+  "Keep only the direction of each packet: out or in.",
+  "Train the AI to name the website from these outs and ins. Then repeat with fake packets mixed in."
+ ],
+ "found": [
+  {
+   "big": "98.3%",
+   "text": "right with no fakes, choosing among 95 websites. The next best method got 97.3%."
+  },
+  {
+   "big": "90.7%",
+   "text": "right with fake packets mixed in. No other method tested got past 69.0%."
+  },
+  {
+   "big": "49.7%",
+   "text": "right against a defense that makes sites look alike in pairs: a coin flip between the two."
+  }
+ ],
+ "assume": "Mixing in fake packets hides the real pattern.",
+ "actually": "These fakes blur some parts of the pattern and leave others nearly untouched. This AI can spot a small clue wherever it sits. The team warned Tor's makers.",
+ "unknown": "how it would do with real people. A program made all the test visits, one at a time, to home pages only.",
+ "compute": "An NVIDIA GTX 1070 GPU, for 64 minutes. Without a GPU, the same training took about 10 hours.",
+ "word": {
+  "term": "website fingerprinting",
+  "def": "using the pattern of locked traffic to guess which website someone visits."
+ },
+ "caption": "Covered plates are locked packets, and the meal is the website. Chip cannot look under a lid. Yet the order of trips up and down usually reveals the meal, even with empty plates mixed in.",
+ "alt": "On the grand staircase of a restaurant, waiters in violet carry locked silver plates up to a curtained table, and waiters in teal carry the same kind of plate down to the kitchen. Two lids are open, with nothing under them. Below the stairs, Chip marks each trip on a folded paper strip and circles the pattern that matches pizza.",
+ "topic": "safety and fairness",
+ "scene": "Place: a busy restaurant in the evening, warm lamps, diners behind. The ONE big thing: a long stream of waiters with identical silver-lidded plates, winding across the whole frame between a curtained table on the left and a swinging kitchen door on the right. Chip sits at a small table in front, half hidden by a menu, and marks each trip on a notepad: a bar up for a trip to the kitchen, a bar down for a trip to the table. Must be true: lids look alike in both directions and stay shut for Chip. More trips go to the table than to the kitchen. Only the reader sees under two tilted lids: nothing there. Labels: To the kitchen, To the table, Fake: empty, Which meal is it?",
+ "evidence": [
+  {
+   "claim": "Problem and new word: Tor should hide which sites you visit, but someone near you on the network, such as the internet company, can still learn it from the pattern of locked traffic. On the fakes, the same page says 'Tor Project developers have shown an interest in deploying adaptive padding as a possible defense', and the open question was 'whether attacks could be improved to undermine the effectiveness of the new defenses'. Older spies were fooled: page 3, 'WTF-PAD has been shown to be effective against all state-of-the-art attacks'. Locked packets: page 2, the watcher 'can record network packets but not modify, delay, drop or decrypt them'",
+   "quote": "WF allows the attacker to identify web pages in an encrypted connection by analyzing patterns in network traffic. This allows a local and passive network adversary, such as a user’s Internet service provider or someone sniffing the user’s wireless connection, to identify the websites that the user has visited despite her use of Tor.",
+   "page": 1
+  },
+  {
+   "claim": "Idea: three of the four authors (Imani, Juarez, Wright) had co-written the fake-packet defense tested here. Reference 20 is that defense, WTF-PAD. Page 3: 'WTF-PAD, a system design for deploying adaptive padding for WF defense in Tor [20]'",
+   "quote": "[20] Marc Juarez, Mohsen Imani, Mike Perry, Claudia Diaz, and Matthew Wright. 2016. Toward an efficient website fingerprinting defense.",
+   "page": 13
+  },
+  {
+   "claim": "Idea: the design is borrowed from programs that recognize photos, and the AI finds its own clues. Page 1: 'Previous WF attacks use a set of hand-crafted features' and the new one 'does not require handcrafting features for classification'. The text says 'mostly' because two of the older methods tested, SDAE and AWF, also used deep learning",
+   "quote": "is inspired by modern large image classification networks such as VGG [21], GoogleNet [36] and ResNet [15]",
+   "page": 7
+  },
+  {
+   "claim": "Step 2 and picture: only the direction of each packet is kept, not its size or its timing",
+   "quote": "follow Wang et al.’s methodology and consider only the direction of the packets",
+   "page": 6
+  },
+  {
+   "claim": "Step 1: 'We ended having 95 sites with 1,000 visits for our closed-world evaluations.' Popular: they come from 'the top Alexa 100 sites'. Left open: the visits were made by a program ('We used tor-browser-crawler [19] to drive the Tor Browser to visit websites'), to 'the homepage' of each site, and on each machine 'the visits were sequential'. All on this page",
+   "quote": "We acknowledge that to be more realistic, our crawler should model user browsing behavior when crawling sites.",
+   "page": 5
+  },
+  {
+   "claim": "Found 1: 98.3% for the new AI (DF) and 97.3% for the next best (CUMUL) with no defense, among 95 sites. Table 2, columns SDAE, DF, AWF, k-NN, CUMUL, k-FP",
+   "quote": "92.3% 98.3% 94.9% 95.0% 97.3% 95.5%",
+   "page": 8
+  },
+  {
+   "claim": "Found 2 and 3: with fake packets (WTF-PAD) 90.7% for the new AI, and 69.0% for the best of the others. Against Walkie-Talkie, 49.7%. Table 3, columns: bandwidth, latency, SDAE, DF, AWF, k-NN, CUMUL, k-FP. Pairs, and a coin flip between the two sites of a pair, not among all sites: page 11 speaks of 'symmetric collisions between pairs of websites' and says that the right site was among the first two guesses 98.44% of the time, which 'likely means that DF is correctly selecting the real site and the decoy site and, as expected, having to guess randomly between them'. The caption says 'usually' because the AI is right 98.3% and 90.7% of the time, not always",
+   "quote": "WTF-PAD 64% 0% 36.9% 90.7% 60.8% 16.0% 60.3% 69.0% Walkie-Talkie 31% 34% 23.1% 49.7% 45.8% 20.2% 38.4% 7.0%",
+   "page": 9
+  },
+  {
+   "claim": "Actually: the fakes spoil only some parts of the pattern, and 'relatively unperturbed' is why the page says nearly untouched. Same page: 'DF can detect any small region or portion of distinguishing patterns, no matter where those patterns are located in the trace'. Warned Tor's makers: page 2, 'We have disclosed our findings to the Tor Project, and they have expressed their concerns about WTF-PAD'",
+   "quote": "Adaptive padding only randomly disrupts some patterns in the trace, leaving other patterns relatively unperturbed.",
+   "page": 12
+  },
+  {
+   "claim": "Computer used: an NVIDIA GTX 1070 GPU for 64 minutes. Page 9: 'Without a GPU, SDAE required 96 minutes, DF required approximately 10 hours'",
+   "quote": "GPU acceleration by using NVIDIA GTX 1070 with 8 GB of GPU Memory, SDAE required 16 minutes for training (13 minutes for pre-training and 3 minutes for fine-tuning processes), DF required 64 minutes for 30-epoch training.",
+   "page": 8
+  }
+ ]
+}

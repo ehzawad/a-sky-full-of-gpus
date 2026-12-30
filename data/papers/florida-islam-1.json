@@ -1,0 +1,86 @@
+{
+ "key": "florida-islam-1",
+ "headline": "A quick repaint helps robots see in murky water",
+ "title": "Fast Underwater Image Enhancement for Improved Visual Perception",
+ "authors_html": "**Md Jahidul Islam**, Youya Xia and Junaed Sattar",
+ "venue": "IEEE Robotics and Automation Letters",
+ "year": 2020,
+ "citations": 2071,
+ "url": "https://arxiv.org/abs/1903.09766",
+ "problem": "Underwater photos tend to look green or blue, because water soaks up red light. They are often dull and blurry too. That confuses robots that steer by camera. Fixes based on physics need facts a robot may lack, such as how far away things are. Most earlier AI fixes were too slow for robots.",
+ "idea": "Keep the AI small and simple, so it can run live on a robot's own computer. Show it thousands of photo pairs, one murky and one clear, until it can repaint new murky photos. It needs no facts about distance or water.",
+ "steps": [
+  "A helper AI makes a murky twin of each clear photo.",
+  "The painter AI repaints the twin to match the original.",
+  "A checker AI hunts for patches that look fake. The painter learns to fool it."
+ ],
+ "found": [
+  {
+   "big": "25.4",
+   "text": "small pictures a second on a mini computer for robots. A robot's main chip did 7.9."
+  },
+  {
+   "big": "11-14%",
+   "text": "average gain in spotting divers and robots after a repaint. Slower rivals helped too."
+  }
+ ],
+ "assume": "A cleaned-up sea photo shows the true colors.",
+ "actually": "It shows a good guess. The AI aims for a picture that looks right, and the authors do not guarantee the true colors. Those would take extra facts, such as distance and water type.",
+ "unknown": "how to save the worst photos. With almost no contrast or texture, the new colors often come out too strong. Lost detail mostly stays lost.",
+ "compute": "Four NVIDIA GTX 1080 graphics cards, for 60,000 to 70,000 training rounds. The paper gives no hours.",
+ "word": {
+  "term": "generative adversarial network",
+  "def": "two AIs in a contest, where one makes pictures and one spots fakes."
+ },
+ "caption": "The left side is the robot camera's raw view: green, dull and blurry. Chip repaints it with reds and sharp edges, about 25 pictures a second. Another AI then spots divers it had missed.",
+ "alt": "Inside a yellow robot submarine that is cut open, Chip paints a giant screen with a wide brush of red paint. The left side shows a murky green sea view. The right side shows the same reef, and the front of the same fish, in bright color, with a diver marked by a thin frame.",
+ "topic": "robots",
+ "scene": "Place: the cabin of a small yellow robot submarine, cut open, with cloudy green sea outside. The ONE big thing is a giant round screen, as tall as the cabin, showing one reef in two halves. The left half is raw: green, flat, blurry. The right half is repainted: red coral, orange fish, crisp edges. Chip stands on a step at the middle line with a brush of red paint, working toward the left. A thin frame marks a diver on the right. A second diver on the left is hard to see and has no frame. Must be true: shapes run on unchanged across the middle line, only color and sharpness change, and Chip paints a picture, never wipes dirty glass. Labels: 'Camera view', 'Repainted', 'Diver', '25.4 pictures a second'.",
+ "evidence": [
+  {
+   "claim": "Problem: water soaks up red light, so photos tend to look green or blue. The next sentence adds that scattering and other effects make them 'low-contrast, often blurred'",
+   "quote": "underwater images tend to have a dominating green or blue hue [15] because red wavelengths get absorbed in deep water (as light travels further)",
+   "page": 1
+  },
+  {
+   "claim": "Problem: physics-based fixes need facts a robot may lack, such as how far away things are ('information such as the scene depth and optical water-quality measures' is the subject of the quoted sentence)",
+   "quote": "not always available in many robotic applications.",
+   "page": 2
+  },
+  {
+   "claim": "Problem and idea: AI fixes already existed (pages 2 and 3 cite several), but most were too slow for a robot's small computer. The new part is a small, simple design: the same page says 'we employ a much simpler model with fewer parameters in order to achieve fast inference'",
+   "quote": "most existing models fail to ensure fast inference on single-board robotic platforms, which limits their applicability for improving real-time visual perception.",
+   "page": 3
+  },
+  {
+   "claim": "Steps: the painter (generator, G) is scored on how close it gets to the clear photo (ground truth), and the checker (discriminator, D) throws out fake-looking patches. Page 2 says that the generator 'tries to fool' the discriminator. For step 1, page 5 says 'the good quality images are distorted by the learned model to generate respective pairs'",
+   "quote": "so that the generated image is close to the respective ground truth in terms of its global appearance and high-level feature representation. On the other hand, D will discard a generated image that has locally inconsistent texture and style.",
+   "page": 4
+  },
+  {
+   "claim": "25.4 pictures a second on a mini computer for robots (a single-board computer; page 3 speaks of 'single-board robotic platforms'), 7.9 on a robot's main chip (CPU). They are small photos: Figure 6 says 'the run-times are evaluated on 256 × 256 image patches for all the models'. The caption rounds 25.4 to 'about 25'",
+   "quote": "25.4 FPS (frames per second) on a singleboard computer (NVIDIATM Jetson TX2), 148.5 FPS on a graphics card (NVIDIATM GTX 1080), and 7.9 FPS on a robot CPU (IntelTM Core-i3 6100U).",
+   "page": 8
+  },
+  {
+   "claim": "11-14% average gain for an AI that spots things; Figure 6a labels them 'Diver' and 'Robot'. The three ranges are for object detection, body pose and saliency, in that order, and results vary with the test set. Slower rivals helped too: the same page says that images from 'UGAN-P, Res-GAN, Res-WGAN, Uw-HL, and Pix2Pix' also gained, and page 8 that 'these models offer significantly slower inference-rates than FUnIE-GAN'. Caption: Figure 6a shows divers that were found only after repainting",
+   "quote": "on an average, we observe 11-14%, 22-28%, and 26-28% improvements, respectively",
+   "page": 7
+  },
+  {
+   "claim": "Actually: a picture that looks right, with no guarantee of true colors. Those would take scene depth (distance) and waterbody properties (water type). It is a good guess: page 5 says that next to the clear originals 'the true color, and sharpness is mostly recovered'. Page 6 says that the AI works 'without using scene depth or prior waterbody information'",
+   "quote": "FUnIE-GAN does not guarantee the recovery of true pixel intensities as it is designed for perceptual image quality enhancement. If scene depth and optical waterbody properties are available, underwater light propagation and image formation characteristics [2, 4, 7] can be incorporated into the optimization for more accurate image restoration.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: the worst photos, with almost no contrast or texture. Recovery of detail is 'poor', not zero, so the page says 'mostly'",
+   "quote": "FUnIE-GAN is not very effective for enhancing severely degraded and texture-less images. The generated images in such cases are often over-saturated by noise amplification. Although the hue rectification is generally correct, the color and texture recovery remains poor.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: four GTX 1080 cards, 60,000 to 70,000 training rounds (iterations), and no training time given. Also 'thousands of photo pairs' in the idea: 11K pairs",
+   "quote": "It is trained separately on 11K paired and 7.5K unpaired instances; the rest are used for respective validation and testing. Four NVIDIATM GeForce GTX 1080 graphics cards are used for training; both models are trained for 60K-70K iterations with a batch-size of 8.",
+   "page": 5
+  }
+ ]
+}

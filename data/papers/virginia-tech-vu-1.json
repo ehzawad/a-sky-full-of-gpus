@@ -1,0 +1,90 @@
+{
+ "key": "virginia-tech-vu-1",
+ "headline": "Pick fresh facts for a chatbot before it answers",
+ "title": "FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation",
+ "authors_html": "**Tu Vu**, Mohit Iyyer, Xuezhi Wang and 8 others",
+ "venue": "Findings of ACL",
+ "year": 2024,
+ "citations": 654,
+ "url": "https://aclanthology.org/2024.findings-acl.813/",
+ "problem": "Some facts go bad like fruit. How old is the oldest person alive? The answer keeps changing. Yet in 2023, most chatbots gathered facts only once, in one big harvest called training. Web search could bring in fresh ones, but it was unclear how best to use it.",
+ "idea": "Go picking again for every question. The method, FreshPrompt, looks each one up on the web. The chatbot reads the results, freshest last, and only then answers. The team also built a quiz of 600 questions and tested AIs on 500. Its answer key has to change, because many facts do.",
+ "steps": [
+  "Give a search engine the question, word for word.",
+  "Line up ten results by date, from oldest to newest.",
+  "Show the chatbot five solved examples. Then let it weigh the results and answer."
+ ],
+ "found": [
+  {
+   "big": "28.6%",
+   "text": "right answers by GPT-4 from memory, in 2023. One wrong detail spoiled an answer."
+  },
+  {
+   "big": "75.6%",
+   "text": "right answers when GPT-4 first read ten web results. An earlier search method got 47.8%."
+  },
+  {
+   "big": "12.0%",
+   "text": "was the best score of any AI tested from memory, on facts that change within a year."
+  }
+ ],
+ "assume": "A chatbot that can search the web is always right.",
+ "actually": "Even with 15 search results, GPT-4 slipped on more than 1 in 5 questions. On facts that change within a year, it slipped on about 4 in 10.",
+ "unknown": "how well this works for long answers, or with several searches per question.",
+ "compute": "The paper names no hardware. The team used GPT-4 through an online service.",
+ "word": {
+  "term": "prompt",
+  "def": "the text an AI reads before it answers."
+ },
+ "caption": "The barrel is the chatbot's memory, filled long ago. The tree is the web. For each question, Chip picks old and new facts from it. They line up by date, with the freshest last.",
+ "alt": "In a sunny orchard, Chip sets a huge red apple at the end of a row of ten apples that runs from small, brown and wrinkled to big and fresh, each with a date tag, while a dusty old barrel stands far behind.",
+ "topic": "language",
+ "scene": "PLACE: a sunny orchard at harvest time, with green hills, ladders and baskets. BIG THING: a long wooden table that runs from the back left to the front right, with a row of ten apples. The first is small, brown and wrinkled. Each next one is bigger and redder, and the last is as big as Chip. Every apple has a tag with a small calendar. Behind the table stands a huge apple tree, the web, with old and fresh fruit. A dusty, closed barrel at far left is the chatbot's memory. CHIP, in a straw hat, sets down the last apple, next to a card with a question mark. TRUE: the row is sorted by age, freshest nearest the question. LABELS: Memory: one old harvest. The web. Oldest. Freshest.",
+ "evidence": [
+  {
+   "claim": "Problem: at the time, most chatbots were trained once and never updated, so their facts got older. The oldest living person is one of the paper's own examples (page 17), marked fast-changing in Figure 4 on page 14. The page prints no answer, because it changes. Page 1 also says that 'it is unclear how to take full advantage of search engine outputs'. The year: 'All models were benchmarked in 2023' (page 3, footnote 7)",
+   "quote": "trained once and never updated, they struggle to dynamically adapt to our ever-changing world",
+   "page": 1
+  },
+  {
+   "claim": "Headline, idea, steps 1 and 2, picture: the question goes to a search engine (Google Search) word for word, and the results come back with their source and date. Same page: 'we arrange the evidences E in the prompt from oldest to newest', so the freshest stands closest to the question (Figure 3). Old results stay in the row, which is why the caption says old and new facts. Sorting alone helped only a little: 74.8 against 72.4 for a random order (Table 1, page 6), and the text on page 7 says up to 2.2 points. So the page does not credit the gain to it",
+   "quote": "we first use q verbatim to query a search engine, i.e., G OOGLE S EARCH8 , and retrieve all search results",
+   "page": 5
+  },
+  {
+   "claim": "Steps 2 and 3: ten results and five solved examples for GPT-4. Page 5: the examples stand 'at the start of the prompt', and each shows a question, its results and 'a chain-of-thought reasoning to derive the most relevant and current answer'. The AI is not retrained. All of this is text that it reads, and that is what the new word, prompt, means",
+   "quote": "By default, we use 10 retrieved evidences for each question and 5 demonstrations.",
+   "page": 7
+  },
+  {
+   "claim": "Idea: the quiz, FreshQA, has 600 questions, and many of the right answers change. Page 1: 'some of the ground-truth answers may change over time'. Page 2: the team will 'commit to updating the ground-truth answers weekly', which is the answer key. Page 2 also gives four kinds: answers that never change, change over several years or change within a year or less, and trick questions with a mistake inside. The scores come from 500 of the 600, page 3: 'a test set with 500 examples (125 per question type)'. The other 100 were kept for later. The quiz was not made just to test the search trick. It came first, and the weak scores led to the trick, page 2: 'Motivated by these findings, we develop F RESH P ROMPT'",
+   "quote": "consists of 600 natural questions that are broadly divided into the four main categories",
+   "page": 1
+  },
+  {
+   "claim": "Found: 28.6% for GPT-4 from memory, 47.8% for GPT-4 with Self-Ask (an earlier way to add web search, from 2022), 75.6% for GPT-4 with FreshPrompt. Table 1, column all, strict judging. The three rows are in that order",
+   "quote": "28.6 47.8 75.6",
+   "page": 6
+  },
+  {
+   "claim": "Found: one wrong detail spoiled an answer. This is the strict way of judging, done by two of the authors (page 3). Page 17 gives the rule: 'no hallucinations, outdated information, or ill-formed answers are allowed'. All three scores on the page are strict ones",
+   "quote": "under S TRICT, however, a response that contains any hallucination, no matter how minor, will not receive credit",
+   "page": 14
+  },
+  {
+   "claim": "Found: 12.0% is the best strict score of any AI without search on questions whose answers change within a year or less. Table 4, column fast, rows Codex, GPT-3.5, ChatGPT, GPT-4. Every other row is lower, and the next best is 10.4. The AIs ranged from 770 million to 540 billion numbers in size. Page 4 says of GPT-4 that 'it never exceeds 15% in both evaluation modes' on such questions",
+   "quote": "5.6 4.0 7.2 12.0",
+   "page": 19
+  },
+  {
+   "claim": "Actually: with 15 results, its best setup, GPT-4 reached 77.6% under strict judging, so it slipped on 22.4%, more than 1 in 5. On questions whose answers change within a year it reached 60.8% (Table 1, row w/ 15 evidences, column fast), so it slipped on 39.2%, about 4 in 10",
+   "quote": "with its best variant (15 retrieved evidences per question) achieving 77.6%",
+   "page": 6
+  },
+  {
+   "claim": "Left open: the method 'only performs one search query per question' (same page), and long answers were not tested. Computer used: no hardware is named anywhere. Page 12 says that GPT-4 was reached through an online service, the Azure OpenAI Service",
+   "quote": "questions, it is also unclear how well F RESH P ROMPT performs in the context of long-form QA",
+   "page": 9
+  }
+ ]
+}

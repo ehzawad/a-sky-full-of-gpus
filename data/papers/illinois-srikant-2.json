@@ -1,0 +1,90 @@
+{
+ "key": "illinois-srikant-2",
+ "headline": "Many small layers beat a few giant ones",
+ "title": "Why Deep Neural Networks for Function Approximation?",
+ "authors_html": "Shiyu Liang and **R. Srikant**",
+ "venue": "ICLR",
+ "year": 2017,
+ "citations": 458,
+ "url": "https://arxiv.org/abs/1610.04161",
+ "problem": "An AI network is made of tiny parts called neurons, set out in layers. A big one can copy almost any curve: a number goes in, nearly the right number comes out. But should it be wide, with few layers, or deep, with many? Earlier proofs covered only special cases.",
+ "idea": "Give each layer one small job. If the number is a train's cargo, each layer is a stop. It looks for half as much as the stop before, and lifts that off if it is there. Soon little is left. With only a few stops, it takes a crowd of neurons instead.",
+ "steps": [
+  "One layer asks if the number is at least 1/2. If so, it takes 1/2 away and passes on the rest.",
+  "The next layers do this with 1/4, 1/8, 1/16 and so on.",
+  "The last layers multiply and add these yes-or-no answers to get the height of the curve."
+ ],
+ "found": [
+  {
+   "big": "Half",
+   "text": "of the biggest error is left after each added layer, for the curve x times x."
+  },
+  {
+   "big": "Add",
+   "text": "some neurons for each extra correct digit, if the network may get deeper."
+  },
+  {
+   "big": "Multiply",
+   "text": "the neurons for each extra correct digit, if the network must stay shallow."
+  }
+ ],
+ "assume": "All that matters is how many neurons an AI has.",
+ "actually": "The layout matters too. For many smooth curves, a shallow network needs exponentially more neurons to match a deep one. It multiplies where the deep one only adds.",
+ "unknown": "whether training would find such networks. The paper designs them by hand, as part of a proof.",
+ "compute": "The paper does not say. It is a proof in mathematics, with no experiments.",
+ "word": {
+  "term": "depth",
+  "def": "how many layers a network has in a row. Few is shallow, many is deep."
+ },
+ "caption": "Chip's cargo is a number. Each stop is a layer and each crane a neuron. Every stop looks for half as many boxes as the one before. Red cross: not there. One stop alone needs a crowd of cranes.",
+ "alt": "At a sunset harbor, Chip's nearly empty train stands at the last of four stops, where ever smaller cranes look for 1/2, 1/4, 1/8 and 1/16 of the cargo. They found eight boxes, none, two and one. Across the water, a wide station with a single stop is crowded with dozens of cranes.",
+ "topic": "learning theory",
+ "scene": "Place: a railway yard at sunset. The ONE big thing: Chip driving a cargo train along a curved track with four little stops in a row, one crane at each. The train is at the last stop. Crates already lifted off stand on the platforms behind it: a big one marked 1/2, none at the 1/4 stop (red signal, load too small), and a smaller one marked 1/8. Now the last crane lifts a tiny crate marked 1/16, and the wagon is almost empty. Must be true: each mark is half the one before, and the 1/8 crate is a quarter as long as the 1/2 crate. Behind stands one very wide station with a crowd of cranes side by side. Labels: 1/2, 1/4, 1/8, 1/16, Deep, Shallow.",
+ "evidence": [
+  {
+   "claim": "Actually: to be equally exact, shallow networks need exponentially more neurons than deep ones, for a large class of smooth curves",
+   "quote": "shallow networks require exponentially more neurons than a deep network to achieve the level of accuracy for function approximation.",
+   "page": 2
+  },
+  {
+   "claim": "Half: for x times x, a network with n layers has an error of at most 1/2 to the power (n - 1), so one more layer halves the limit on the worst error anywhere on the curve (last formula in the proof of Theorem 1, right above the words Therefore, in order to achieve)",
+   "quote": "Finally, we consider the approximation error of this multilayer neural network,",
+   "page": 4
+  },
+  {
+   "claim": "Add: for x times x, the number of neurons needed grows only like the logarithm of 1/error (the formula follows this quote). The network on page 4 has log2(1/error), rounded up, plus 1 layers with one yes-or-no neuron each, and about as many neurons in its last layer. So each extra correct digit adds 3 or 4 layers and about 6 to 8 neurons. For the larger family of smooth curves the count grows like the square of that logarithm (Theorem 4, page 5), which is still adding.",
+   "quote": "to approximate quadratic function f (x) = x2 with error ε, the network size should",
+   "page": 8
+  },
+  {
+   "claim": "Multiply, and what deep and shallow mean here: a shallow network keeps the same number of layers L while the error shrinks. It then needs neurons in proportion to at least (1/error) to the power 1/(2L) (Remark 1 on page 15), so each extra correct digit multiplies the count.",
+   "quote": "shallow networks (i.e., networks whose depth does not depend on ε) require Ω(poly(1/ε)) neurons while deep networks (i.e., networks whose depth grows with 1/ε) require O(polylog(1/ε)) neurons",
+   "page": 1
+  },
+  {
+   "claim": "Steps 1 and 2: each layer tests the leftover against 1, 1/2, 1/4 and so on, takes that amount away if it fits, and passes on the rest (the boxes in Figure 1)",
+   "quote": "Figure 1: An n-layer neural network structure for finding the binary expansion of a number in [0, 1].",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: the yes-or-no answers (bits) are multiplied by simple neurons, and the products are added up (first formula in the proof of Theorem 1, page 4)",
+   "quote": "Our analysis builds on a simple observation: the multiplication of two bits can be represented by a ReLU.",
+   "page": 1
+  },
+  {
+   "claim": "Problem: earlier proofs in favor of deep networks covered only special cases",
+   "quote": "for specific functions or specific neural networks",
+   "page": 1
+  },
+  {
+   "claim": "Left open: the networks are designed by hand inside a proof. Training them is not tested.",
+   "quote": "we present the structure of the multilayer feedforward neural network used and show how the neural network parameters are chosen",
+   "page": 3
+  },
+  {
+   "claim": "Computer used: the paper consists of definitions, proofs and conclusions. It reports no experiments and no hardware.",
+   "quote": "In Section 3, we present upper bounds on network size, while the lower bound is provided in Section 4. Conclusions are presented in Section 5.",
+   "page": 2
+  }
+ ]
+}

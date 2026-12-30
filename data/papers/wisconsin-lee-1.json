@@ -1,0 +1,90 @@
+{
+ "key": "wisconsin-lee-1",
+ "headline": "A teacher that never saw the photos writes the lessons",
+ "title": "Visual Instruction Tuning",
+ "authors_html": "Haotian Liu, Chunyuan Li, Qingyang Wu and **Yong Jae Lee**",
+ "venue": "NeurIPS",
+ "year": 2023,
+ "citations": 14581,
+ "url": "https://arxiv.org/abs/2304.08485",
+ "problem": "Chatbots learn to be helpful from lessons: a question, then a good answer. In 2023, most lessons were only text. To chat about photos, an AI needs photo lessons. There were few, partly because writing them takes people so long.",
+ "idea": "Let GPT-4 write the photo lessons, though the version used here could only read text. It got ready-made notes on each photo: captions, plus a list of what is where. From these it wrote 158,000 lessons, as if it could see. A student AI then studied them next to the real photos.",
+ "steps": [
+  "Ask GPT-4 to turn the notes into chats, long descriptions and questions that take some thought.",
+  "Link an AI eye, a ready-made photo reader, to a chatbot. Warm up the link on 595,000 photos.",
+  "Show this AI, named LLaVA, each real photo. Train it to answer the way the lesson does."
+ ],
+ "found": [
+  {
+   "big": "85.1%",
+   "text": "LLaVA's score on 90 photo questions. 100% means as good as GPT-4, which wrote and judged the test."
+  },
+  {
+   "big": "21.5%",
+   "text": "on the same test without the lessons."
+  },
+  {
+   "big": "67.3%",
+   "text": "on 60 harder questions, some on memes or sketches. An earlier AI, BLIP-2, got 38.1%."
+  }
+ ],
+ "assume": "A teacher must see a photo to teach about it.",
+ "actually": "GPT-4 saw none of these photos, only captions and lists of what was where. Yet its lessons raised LLaVA's score by over 60 points.",
+ "unknown": "how to make LLaVA grasp a whole photo. It mistook yogurt and strawberries for strawberry yogurt.",
+ "compute": "Eight A100 GPUs. The warm-up ended within 4 hours, the lessons within 10.",
+ "word": {
+  "term": "instruction tuning",
+  "def": "practice in following requests."
+ },
+ "caption": "The tank stands for a photo. The teacher behind the wall never sees it and writes quiz cards from notes, as the chatbot GPT-4 did. Chip, the student, studies each card in front of the real tank.",
+ "alt": "An aquarium building cut open from the side. On the left, in a room with no window, a computer teacher reads notes with only the words fish, turtle and coral on them and writes quiz cards. A glass tube carries the cards through a thick wall. On the right, Chip holds a card that asks who is above the coral and points at a big sea turtle in a giant blue tank.",
+ "topic": "vision",
+ "scene": "Place: a bright aquarium, cut open from the side. The ONE big thing: a giant tank that fills the right two thirds, full of colorful fish, coral and a sea turtle. A thick wall with no window divides the picture. Left of it, in a cozy study, sits the teacher, a friendly computer among piles of books. It reads a stack of notes and drops quiz cards into a pipe that runs through the wall. Right of it, Chip stands at the glass with a quiz card, pointing at the turtle. Must be true: the teacher has only written notes and cannot see the tank, and Chip sees the real tank. Labels: 'Notes: what is where', 'Only reads', 'Quiz cards', 'Who is above the coral?', 'A turtle!'.",
+ "evidence": [
+  {
+   "claim": "Problem, as of 2023 (page 1: “NeurIPS 2023”): lessons about photos were few, partly because writing them takes people a long time. Earlier lessons for chatbots were text only (page 2: “this line of work is text-only”)",
+   "quote": "the available amount is limited, partially because the process for creating such data is time-consuming and less well-defined when human crowd-scouring is considered.",
+   "page": 3
+  },
+  {
+   "claim": "Idea, Assume and Actually: the teacher, GPT-4, took in only text. It got captions and the position of each thing, never the photo (page 3, Table 1: “Note that the visual image is not used to prompt GPT”). The notes were ready-made. They came with an existing photo set (page 3: “We use COCO images”)",
+   "quote": "we leverage language-only GPT-4 or ChatGPT as the strong teacher (both accept only text as input), to create instruction-following data involving visual content. Specifically, in order to encode an image into its visual features to prompt a text-only GPT, we use two types of symbolic representations: (i) Captions typically describe the visual scene from various perspectives; (ii) Bounding boxes usually localize the objects in the scene, and each box encodes the object concept and its spatial location.",
+   "page": 3
+  },
+  {
+   "claim": "Idea and step 1: 158,000 lessons of three kinds, chats, long descriptions and questions that take some thought, written “as if the assistant is seeing the image” (page 3)",
+   "quote": "We collect 158K unique language-image instruction-following samples in total, including 58K in conversations, 23K in detailed description, and 77k in complex reasoning, respectively.",
+   "page": 4
+  },
+  {
+   "claim": "Steps 2 and 3: first only the link is trained, on 595,000 captioned photos (page 5: “we filter CC3M to 595K image-text pairs”). Then the link and the chatbot are trained on the lessons, while the eye stays fixed",
+   "quote": "We always keep the visual encoder weights frozen, and continue to update both the pre-trained weights of the projection layer and LLM in LLaVA",
+   "page": 5
+  },
+  {
+   "claim": "85.1% on 90 questions about 30 photos. The questions came from the same GPT-4 recipe as the lessons (page 7: “using the proposed data generation pipeline in Sec. 3, totaling 90 questions”). Scores are relative: 100% is the score of a text-only GPT-4 that answered from true captions and positions (Table 4: “We report relative scores”). It is not the share of right answers. GPT-4 was also the judge (page 6: “the judge (i.e., text-only GPT-4)”)",
+   "quote": "we show that having all three types of data yields the best performance at 85.1%.",
+   "page": 7
+  },
+  {
+   "claim": "21.5% without the lessons, and Actually: the lessons raised the score by over 60 points. Table 4, column All: 85.1 for Full data, 21.5 for No Instruction Tuning, a gap of 63.6. The text says “improves significantly by over 50 points”, which is true of every column (the smallest gap is 51.3)",
+   "quote": "21.5 (-63.6)",
+   "page": 7
+  },
+  {
+   "claim": "67.3% against 38.1% for BLIP-2 on 60 harder questions, again with GPT-4's own score as 100% (Table 5, column All: 67.3 ± 2.0 and 38.1 ± 1.0). Harder: page 7, “capability in more challenging tasks”",
+   "quote": "we collect a diverse set of 24 images with 60 questions in total, including indoor and outdoor scenes, memes, paintings, sketches, etc.",
+   "page": 7
+  },
+  {
+   "claim": "Left open: at times it misses how the parts of a photo fit together, as in the fridge with yogurt and strawberries",
+   "quote": "it responds with yes when asked if strawberry-flavored yogurt is present, even though the fridge contains only yogurt and strawberries. This indicates that, at times, LLaVA perceives the image as a “bag of patches”, failing to grasp the complex semantics within the image.",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: eight A100 GPUs, warm-up within 4 hours, lessons within 10 hours",
+   "quote": "We train all models with 8× A100s. Pretraining on CC-595K completes within 4 hours. Finetuning on Instruct-158K completes within 10 hours.",
+   "page": 20
+  }
+ ]
+}

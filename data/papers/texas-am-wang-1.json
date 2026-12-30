@@ -1,0 +1,90 @@
+{
+ "key": "texas-am-wang-1",
+ "headline": "Rebuild an object from photos by counting down to zero",
+ "title": "NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction",
+ "authors_html": "Peng Wang, Lingjie Liu, Yuan Liu, Christian Theobalt, Taku Komura and **Wenping Wang**",
+ "venue": "NeurIPS",
+ "year": 2021,
+ "citations": 2784,
+ "url": "https://arxiv.org/abs/2106.10689",
+ "problem": "Photograph a toy from 50 known spots. Can a computer find its shape? In 2021, one method was fooled by holes and needed the toy outlined in each photo. Another, NeRF, saw the toy as colored fog, so surfaces came out rough.",
+ "idea": "Give every point in space a number: its distance to the object. On the surface, it is zero. Then blend the colors along each line of sight, as NeRF does. The usual blend favors points just in front of the surface, so errors creep in. The new rule favors the surface itself.",
+ "steps": [
+  "Pick points on a line of sight through a dot in a photo.",
+  "Ask the AI each point's color and distance to the toy.",
+  "Blend the colors, compare with the photo, adjust the AI. After 300,000 rounds, the zeros trace the shape."
+ ],
+ "found": [
+  {
+   "big": "0.84",
+   "text": "average error score for shape in 15 scenes, no outlines given. Lower is better."
+  },
+  {
+   "big": "1.02",
+   "text": "for UNISURF, the best rival without outlines."
+  },
+  {
+   "big": "1.49",
+   "text": "for NeRF, the fog method."
+  }
+ ],
+ "assume": "An AI that can draw an object from any angle must know its exact shape.",
+ "actually": "Not so. NeRF drew new views slightly better than the new method, yet its shapes were rougher. A good picture does not prove a good shape.",
+ "unknown": "how to do as well on surfaces with no pattern. In one test, a metal rabbit's plain belly came out wrong.",
+ "compute": "One NVIDIA RTX 2080 Ti GPU for 14 to 16 hours per scene, mainly at the University of Hong Kong.",
+ "word": {
+  "term": "signed distance",
+  "def": "how far a point is from an object's surface, with a minus sign if it is inside."
+ },
+ "caption": "The mountain stands for any object. Glowing lines mark each step away from its surface. Beads on the camera's line count down to zero at the surface. Zero is biggest: its color counts most.",
+ "alt": "From a cliff, a camera sends a straight line to a snowy mountain that is cut open to show golden rock. Beads on the line read plus two, plus one, zero and minus one. Zero is the biggest and sits on the surface, where Chip, dressed as a climber, plants a flag.",
+ "topic": "3D and graphics",
+ "scene": "A snowy mountain climb on a bright, cold morning. The ONE big thing is a steep mountain, cut open on one side to show rock inside. Rock streaks break up the snow, because plain surfaces are hard for this method. A camera at far left sends one straight line to it. Beads on the line carry falling numbers: +2, +1, 0 on the surface, -1 inside the rock. The 0 bead is biggest and brightest, because it counts most. Glowing outlines wrap the mountain like onion layers. Each bead sits on the outline with its number. Chip, in a climbing helmet, plants a flag at 0. Two more cameras watch. Colored fog, the old way, drifts off at right. Labels: +2, +1, 0 = surface, -1 = inside, Camera.",
+ "evidence": [
+  {
+   "claim": "Photos from about 50 spots, and 15 test scenes. The spots are known: page 3 says that the method starts from a set of posed images, meaning photos with known camera positions",
+   "quote": "we use 15 scenes from the DTU dataset [11], same as those used in IDR [49], with a wide variety of materials, appearance and geometry, including challenging cases for reconstruction algorithms, such as non-Lambertian surfaces and thin structures. Each scene contains 49 or 64 images with the image resolution of 1600 × 1200.",
+   "page": 7
+  },
+  {
+   "claim": "One method (IDR) was fooled by holes and had to be told the object's outline, called a mask, in every photo",
+   "quote": "masks are needed as supervision for converging to a valid surface. As illustrated in Fig. 1 (a) top, with the radical depth change caused by the hole, the neural network would incorrectly predict the points near the front surface to be blue, failing to find the far-back blue surface.",
+   "page": 2
+  },
+  {
+   "claim": "NeRF saw the object as colored fog (a density at every point), so its surfaces came out rough",
+   "quote": "NeRF only learns a volume density field, from which it is difficult to extract a high-quality surface.",
+   "page": 2
+  },
+  {
+   "claim": "The usual blend favors points just in front of the surface, which introduces inherent errors in the reconstructed surfaces (same page). Theorem 1 on page 6 shows that the new rule peaks on the surface, to a first-order approximation. Page 4: that point contributes most to the pixel color",
+   "quote": "the weight function w(t) attains a local maximum at a point before the ray reaches the surface point",
+   "page": 5
+  },
+  {
+   "claim": "The distance is zero on the surface (page 3: the surface is the zero-level set), and has a minus sign inside",
+   "quote": "by convention the signed distance function f (x) is positive outside and negative inside of the surface.",
+   "page": 14
+  },
+  {
+   "claim": "Average gap (Chamfer distance, lower is better, no unit printed) with no outlines given: 0.84, best rival 1.02 (UNISURF), NeRF 1.49. The page must say \"without outlines\", because IDR reached 0.90 with outlines (the new method then had 0.77)",
+   "quote": "Table 1, row mean, w/o mask: COLMAP 1.36, NeRF 1.49, UNISURF 1.02, Ours 0.84",
+   "page": 8
+  },
+  {
+   "claim": "Actually: NeRF drew new views slightly better (higher is better), yet its shapes were rougher (page 8: The extracted meshes of NeRF are noisy)",
+   "quote": "Table 4, column Mean: PSNR(NeRF) 29.31, PSNR(Ours) 28.55, SSIM(NeRF) 0.826, SSIM(Ours) 0.820",
+   "page": 20
+  },
+  {
+   "claim": "Left open: surfaces with no pattern, and the metal rabbit whose belly is marked as wrong in Figure 16. Page 10: the performance would still degrade for textureless objects",
+   "quote": "to correctly reconstruct the texutreless region of the surface on the metal rabbit model. The reason is that such textureless regions are ambiguous for reconstruction in neural rendering.",
+   "page": 21
+  },
+  {
+   "claim": "Computer used, and 300,000 rounds for each scene (page 11: Computational resources are mainly provided by HKU GPU Farm)",
+   "quote": "300k iterations for 14 hours (for the ‘w/ mask’ setting) and 16 hours (for the ‘w/o mask’ setting) on a single NVIDIA RTX2080Ti GPU.",
+   "page": 8
+  }
+ ]
+}

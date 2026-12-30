@@ -1,0 +1,90 @@
+{
+ "key": "central-florida-shah-1",
+ "headline": "Stitch 101 real-life actions into one big test for AI",
+ "title": "UCF101: A Dataset of 101 Human Actions Classes From Videos in The Wild",
+ "authors_html": "Khurram Soomro, Amir Roshan Zamir and **Mubarak Shah**",
+ "venue": "CRCV Technical Report CRCV-TR-12-01 (arXiv)",
+ "year": 2012,
+ "citations": 8255,
+ "url": "https://arxiv.org/abs/1212.0402",
+ "problem": "You can tell juggling from typing at a glance. A computer needs many sample clips first. Early sets were too tidy, with actors and still backgrounds. Newer sets used messy web videos, but by 2012 none had more than 51 kinds of action.",
+ "idea": "Keep the mess and nearly double the size. The team added 51 new actions to the lab's older set of 50. All clips come from YouTube, with shaky cameras, poor light and clutter. Like scraps in a quilt, they join up to show 101 actions.",
+ "steps": [
+  "Download YouTube videos and remove by hand those that do not fit.",
+  "Sort each action's clips into 25 groups. Clips in a group share things, such as the place or the people.",
+  "Hide one group, teach a program with the rest, then test it on the hidden one. Repeat for all 25."
+ ],
+ "found": [
+  {
+   "big": "13,320",
+   "text": "clips, 27 hours in all. The largest older set had 6,766 clips."
+  },
+  {
+   "big": "44.5%",
+   "text": "of clips were named right by a standard 2012 program. Blind guessing: about 1%."
+  },
+  {
+   "big": "36.26%",
+   "text": "right for moves with the body alone, like squats. It was the lowest of the five types."
+  }
+ ],
+ "assume": "Fast sports must be the hardest for AI to name.",
+ "actually": "Sports were the easiest type, with 50.54% right. Each sport tends to have its own special moves, and the background is usually less messy than in other clips.",
+ "unknown": "how to find an action inside a long video. These clips run about 7 seconds on average, and each is filed under one action.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "in the wild",
+  "def": "filmed in real life, not staged."
+ },
+ "caption": "Real YouTube clips are sewn into a quilt of 101 patches, one for each action. Border colors show the five types of action. About half of the patches are sports. Chip sews on the last patch.",
+ "alt": "In a sewing workshop, film clips spill from a basket toward a pair of scissors. Behind them hangs a quilt of 101 patches in five border colors. Each patch shows people doing one thing, such as surfing, juggling or cutting hair. Chip stands on a giant spool and sews on the last patch.",
+ "topic": "vision",
+ "scene": "PLACE: a cozy quilt workshop with rolls of cloth and jars of buttons. BIG THING: a giant quilt on a rail, which fills most of the frame. Each patch shows a person doing one thing. Five patches are large and clear: surfing, haircut, guitar, juggling, squats. The rest are small. The border shows the type, in five colors. Chip stands on a ladder and sews on the last patch with a huge needle. A basket below spills scraps that look like video frames. TRUE: 101 patches if you can: 50 sports, 20 with things, 16 body moves, 10 music, 5 people together. If fewer, keep these shares and fix the caption. People look different, places are real and messy. LABELS: 101 actions, Sports, With things, Body moves, Music, Together.",
+ "evidence": [
+  {
+   "claim": "Problem: early sets were too tidy. Table 2 on page 6 lists KTH (2004), Weizmann (2005) and IXMAS (2006) as 'Actor Staged' with a 'Static' background",
+   "quote": "The videos are recorded in unrealistically controlled environments. For instance, KTH, Weizmann, IXMAS are staged by actors",
+   "page": 2
+  },
+  {
+   "claim": "Problem: newer sets already used messy web videos, but had 51 kinds of action at most. Table 2 on page 6 lists YouTube as a source of UCF11 (2009), Olympic and UCF50 (2010) and HMDB51 (2011)",
+   "quote": "Recently, web videos have been used in order to utilize unconstrained user-uploaded data to alleviate the second issue [6, 8, 9, 5]. However, the first disadvantage remains unresolved as the largest existing dataset does not include more than 51 actions",
+   "page": 2
+  },
+  {
+   "claim": "Headline, idea and found 1: 101 actions and 13,320 clips, nearly double the older sets. The largest older set, HMDB51, had 6,766 clips. The abstract on the same page gives '27 hours of video data' (Table 1, page 4: 1600 mins)",
+   "quote": "we have compiled a new dataset with 101 actions and 13320 clips which is nearly twice bigger than the largest existing dataset in terms of number of actions and clips. (HMDB51 [5] and UCF50 [9] are the currently the largest ones with 6766 clips of 51 actions and 6681 clips of 50 actions respectively.)",
+   "page": 2
+  },
+  {
+   "claim": "Idea and new word: real YouTube videos with shaky cameras, poor light and clutter, built on an older set from the same lab, UCF50 (reference [9], by K. Reddy and M. Shah). Same page: 'UCF Sports, UCF11, UCF50 and UCF101 are the four action datasets compiled by UCF in chronological order; each one includes its precursor.' Page 3: 'The following 51 new classes are introduced in UCF101'",
+   "quote": "UCF101 is composed of unconstrained videos downloaded from YouTube which feature challenges such as poor lighting, cluttered background and severe camera motion.",
+   "page": 6
+  },
+  {
+   "claim": "Steps 1 and 2: 25 groups per action. Same page, on the cleaning by hand: 'The videos are downloaded from YouTube [2] and the irrelevant ones are manually removed.'",
+   "quote": "The clips of one action class are divided into 25 groups which contain 4-7 clips each. The clips in one group share some common features, such as the background or actors.",
+   "page": 4
+  },
+  {
+   "claim": "Step 3 and found 2: one group is left out each time, 25 times in all ('leave-one-group-out', same page). The program is the 'bag of words approach which is widely accepted as a standard action recognition method' (same page) and picks among 101 classes, so a blind guess is right 1 time in 101, or about 1%. Computer used: no computer, GPU or running time is named anywhere in the 7 pages",
+   "quote": "This method yielded an overall accuracy of 44.5%",
+   "page": 5
+  },
+  {
+   "claim": "Found 3, assume and actually: Sports 50.54% is the highest of the five types and Body-Motion Only 36.26% the lowest. Body Weight Squats belong to Body-Motion Only (red border in Figure 2, page 3)",
+   "quote": "Sports (50.54%), Playing Musical Instrument (37.42%), Human-Object Interaction (38.52%), Body-Motion Only (36.26%), Human-Human Interaction (44.14%). Sports actions achieve the highest accuracy since performing sports typically requires distinctive motions which makes the classification easier. Moreover, the background in sports clips are generally less cluttered compared to other action types.",
+   "page": 5
+  },
+  {
+   "claim": "Left open: no long videos were tested. Every clip sits in the folder of one action, and Table 1 on the same page gives a 'Mean Clip Length' of 7.21 sec (shortest 1.06, longest 71.04)",
+   "quote": "includes 101 folders each containing the clips of one action class.",
+   "page": 4
+  },
+  {
+   "claim": "Caption and picture: 50 sports, 10 music, 20 with things, 16 body moves, 5 people together, so 50 of 101 (about half) are sports",
+   "quote": "1-50: Sports, 51-60: Playing Musical Instrument, 61-80: Human-Object Interaction, 81-96: Body-Motion Only, 97-101: Human-Human Interaction.",
+   "page": 7
+  }
+ ]
+}

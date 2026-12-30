@@ -1,0 +1,90 @@
+{
+ "key": "uc-san-diego-dubnov-1",
+ "headline": "Pair every sound with a sentence, like ice skaters",
+ "title": "Large-Scale Contrastive Language-Audio Pretraining with Feature Fusion and Keyword-to-Caption Augmentation",
+ "authors_html": "Yusong Wu, Ke Chen, Tianyu Zhang, **Shlomo Dubnov** and 3 others",
+ "venue": "ICASSP",
+ "year": 2023,
+ "citations": 1703,
+ "url": "https://arxiv.org/abs/2211.06687",
+ "problem": "A bark makes you think of a dog. An AI must learn that link from examples. But labeling sounds by hand is slow. Earlier AIs that matched sounds to sentences learned from small sets, and sounds of mixed lengths gave them trouble.",
+ "idea": "Many web sounds already come with words. The team gathered 633,526 such pairs. The AI learns to keep each sound near its own sentence, like a skating partner, far from the rest. To name a new sound, it finds the closest sentence.",
+ "steps": [
+  "Gather pairs, old and new. If a sound has only tags, a writing AI turns the tags into a sentence.",
+  "For sounds over 10 seconds, some versions of the AI blend a squeezed copy with three short slices.",
+  "Bring true pairs closer and move wrong pairs apart. This is called contrastive learning."
+ ],
+ "found": [
+  {
+   "big": "91.0%",
+   "text": "of sounds named right in a quiz it never studied for. Best such score before: 82.6%."
+  },
+  {
+   "big": "77.0%",
+   "text": "in a second quiz like that, on city sounds. Best before: 73.2%."
+  },
+  {
+   "big": "46.2%",
+   "text": "in a third quiz like that. There, the best before was just 10.0%."
+  }
+ ],
+ "assume": "An AI can only name sounds from the list it was taught.",
+ "actually": "This one matches sounds to sentences, so you can hand it any new list. On all three quizzes, it set new best scores for AIs that had not studied the list.",
+ "unknown": "how to do well on all kinds of sound. In searches by sentence, the new pairs raised one score but cut another.",
+ "compute": "The Summit supercomputer at Oak Ridge lab, plus LAION and Stability.ai machines. No GPU count is given.",
+ "word": {
+  "term": "zero-shot",
+  "def": "doing a task after zero practice on it, as in the quizzes here."
+ },
+ "caption": "The ice is the AI's map. Each pair of skaters is a sound and its own sentence. Chip nudges true partners together and holds strangers apart. A new bark glides to the sentence that fits it best.",
+ "alt": "On a forest ice rink under green and violet northern lights, a bell, a dog and a rain cloud each skate hand in hand with a card that names their sound. Chip pushes the bell to its card and holds the rain cloud back, while a puppy with a new bark skates toward the dog's card.",
+ "topic": "speech and sound",
+ "scene": "PLACE: an outdoor ice rink under green northern lights, seen from above at a slant, with snowy firs and strings of bulbs. BIG THING: the wide oval of ice, which fills the frame. Three pairs skate far apart. In each, a sound on skates (barking dog, ringing bell, rain cloud) touches its partner, a big card with a sentence. Partners share one bright color. Chip, on skates, pulls the bell to its card with one hand and keeps the rain pair at arm's length with the other. A puppy enters at the gate, on a dotted path to the dog's card. MUST BE TRUE: each sound is closest to its own words. Labels: 'A dog barks.' 'A bell rings.' 'Rain falls.' 'True pair: closer' 'Wrong pair: apart' 'New sound'.",
+ "evidence": [
+  {
+   "claim": "Problem: labeling sounds by hand is slow work. Same page: earlier models that link sounds and language were 'trained on relatively small datasets', and 'the model struggles to accommodate varied audio lengths'",
+   "quote": "different audio tasks typically require finely-annotated data, which limits the amount of available audio data due to the labor-intensive collection procedure",
+   "page": 1
+  },
+  {
+   "claim": "Idea: 633,526 pairs of sounds and words gathered from public websites. The page says 'gathered' because the training list (Table 6, page 7) holds fewer of them: 414127 from Freesound, not 515581. Page 1 says that such pairs are 'easy to collect'. Page 2, equations 1 to 3: sounds and sentences are placed in one shared space and trained to match",
+   "quote": "consisting of 633,526 pairs with the total duration of 4,325.39 hours. It contains audios of human activities, natural sounds and audio effects, consisting of 8 data sources from publicly available websites",
+   "page": 2
+  },
+  {
+   "claim": "Step 1: a writing AI (T5) turns tags into a sentence. Page 2: the new pairs are trained together with three older sets (AudioCaps, Clotho and AudioSet), 2.5 million captioned sounds in total",
+   "quote": "we used a pre-trained language model T5 [22] to make captions on top of these keywords",
+   "page": 3
+  },
+  {
+   "claim": "Step 2: for a sound longer than 10 seconds (T is over d, and d is 10 seconds), a squeezed copy is blended with three slices. 'Some versions': only the rows marked 'fusion' do this. The others cut one random piece ('randomly chunked to a 10-second segment', page 3)",
+   "quote": "we first downsample the input from T to d-second as a global input. Then we randomly slice three d-second clips",
+   "page": 3
+  },
+  {
+   "claim": "Found: 91.0% on ESC-50 (best such score before 82.6%), 77.0% on Urbansound8K, city sounds (best before 73.2%), and 46.2% on VGGSound (best before 10.0%). Table 4, zero-shot (ZS.) columns, row CLAP+K2C Aug. against row SoTA*. All three come from the same version, trained on old and new pairs with tags turned into sentences",
+   "quote": "91.0 82.6 [5] Audio Classification Dataset & Setting US8K VGGSound FSD50K ZS. ZS. SV. SV. 40.4 10.0 46.6 43.1 65.3 73.2 58.6 73.2 29.1 75.4 64.9 75.8 26.3 75.3 64.4 77.0 46.2 75.3 59.7 73.2 [5] 10.0 [9]",
+   "page": 4
+  },
+  {
+   "claim": "Left open: searching by sentence is the 'T-A Retrieval' part of Table 3, and R@1 is how often the right sound came first. On the AudioCaps test the score was 36.7 without the new pairs (first number) and 32.7 with them (seventh number)",
+   "quote": "36.7 70.9 83.2 45.3 78.0 87.7 32.7 68.0 81.2 43.9 77.7 87.6",
+   "page": 4
+  },
+  {
+   "claim": "Actually: new best zero-shot scores on all three quizzes. Page 3: 'the categories of audio are unrestricted (i.e., zero-shot)', so any list of names will do. Page 4: each name on the list is first made into a short sentence",
+   "quote": "our models achieves new SoTAs of zero-shot audio classification across all three datasets, demonstrating the high generalization ability of our model to unseen data",
+   "page": 4
+  },
+  {
+   "claim": "Left open: adding the new pairs raised the search score on one test (Clotho, 12.0 to 15.6) and cut it on the other (AudioCaps, 36.7 to 32.7)",
+   "quote": "the performance on AudioCaps drops but that on Clotho increases a lot, demonstrating a trade-off of the model to keep the performance among different types of audios",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: LAION, Stability.ai and Summit. The paper and its appendix give no GPU count and no training time",
+   "quote": "We would like to thank the support of computation infrastructure from LAION, Stability.ai and Summit cluster from Oak Ridge National Laboratory",
+   "page": 6
+  }
+ ]
+}

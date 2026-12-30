@@ -1,0 +1,90 @@
+{
+ "key": "clemson-huang-2",
+ "headline": "Fix a 3D scene by treating it like a movie",
+ "title": "3DGS-Enhancer: Enhancing Unbounded 3D Gaussian Splatting with View-consistent 2D Diffusion Priors",
+ "authors_html": "Xi Liu, Chaoyi Zhou and **Siyu Huang**",
+ "venue": "NeurIPS (Spotlight)",
+ "year": 2024,
+ "citations": 186,
+ "url": "https://arxiv.org/abs/2410.16266",
+ "problem": "Take many photos of a place, and a computer can build a 3D scene to explore, like a game world. It draws the scene fast, from soft blobs of color. But with only three photos, you see smears and holes when you step to a new spot.",
+ "idea": "Let a video-making AI do the repairs. The computer moves a pretend camera through the rough scene, from one real photo to the next, and draws each view on the way. Together, these views are like the frames of a movie. The AI cleans them all in one go, so that they match.",
+ "steps": [
+  "Take a ready-made video AI. Train it on more than 150,000 pairs of bad and good views.",
+  "Let it repair the views between two real photos.",
+  "Fix the scene with these views. Trust real photos more."
+ ],
+ "found": [
+  {
+   "big": "14.33",
+   "text": "points for matching photos it never saw, given just 3 others. Best of 5 older tools: 11.46."
+  },
+  {
+   "big": "16.22",
+   "text": "points on a photo set new to the AI, 9 photos per place. Best of 5 older tools: 13.73."
+  },
+  {
+   "big": "24.5",
+   "text": "minutes to build a scene with repairs, 10.5 without. Both draw 100 pictures a second."
+  }
+ ],
+ "assume": "An image AI could just clean each view on its own.",
+ "actually": "Cleaned one by one, the views would not agree, and that spoils the 3D scene. A video AI is built to make frames match, so it helps keep the views in step.",
+ "unknown": "how to do this from a single photo. The method fills in the views between two photos, so one is not enough.",
+ "compute": "Two NVIDIA A100 GPUs, an older type, for five days of training. The team thanks Clemson's Palmetto Cluster.",
+ "word": {
+  "term": "Gaussian splatting",
+  "def": "building a 3D scene from soft blobs of color that a computer can draw fast."
+ },
+ "caption": "Only the first and last frames are real photos. A pretend camera filmed the rest in a rough 3D scene, with smears and holes. Chip mends them as one movie, and they help to fix the lighthouse.",
+ "alt": "A film strip curves around a floating lighthouse island made of round blobs of color, with holes and smears in its tower. Chip, in a captain's cap, walks along the strip and mends the smeared frames with a long brush.",
+ "topic": "3D and graphics",
+ "scene": "Place: a rocky lighthouse coast on a purple evening, waves below. The ONE big thing: a tall striped lighthouse built from many soft, round blobs of color. Its edges are crisp, but the side facing us has smears and holes with sky showing through. A wide film strip curls around it like a ribbon. The first and last frames are sharp photos, each next to a camera on a tripod. The frames between show the lighthouse and its little cottage from slowly changing angles, some mended, the rest smeared. Chip stands on the strip with a big brush and mends the next frame. Must be true: only the two end frames are real photos; the lighthouse stays still, only the camera moves. Labels: Real photo, Real photo, Broken, Mended.",
+ "evidence": [
+  {
+   "claim": "The problem: with only three photos, views from new spots have smears and holes. Page 3 says that this kind of 3D scene 'still requires high-quality and numerous input views'",
+   "quote": "noticeable ellipsoid-like and hollow artifacts manifest when there are only three input views",
+   "page": 2
+  },
+  {
+   "claim": "The big idea: treat the views along a camera path as the frames of a video. The views are drawn from the rough 3D scene: page 4 calls them 'a set of low-quality novel views'. Page 5 says that 'the first frame and the last frame of inputs to the video diffusion model are two reference views', which are the real photos",
+   "quote": "we propose to reformulate the challenging 3D consistency problem as an easier task of achieving temporal consistency within video generation",
+   "page": 2
+  },
+  {
+   "claim": "How it works, step 1: the video AI is ready-made ('a pre-trained imageguided stable video diffusion (SVD) model', page 5) and is trained further ('Our video diffusion model is fine-tuned', page 15) on more than 150,000 pairs of low-quality and high-quality views, 'used for the training of our video diffusion model'. Step 3: page 6 says the team chose 'to rely more on the reference views rather than the restored novel views' when training the 3D scene again",
+   "quote": "form more than 150,000 image pairs",
+   "page": 7
+  },
+  {
+   "claim": "Found: score 14.33 from 3 photos (PSNR, higher is better, Table 1, 3 views). It is measured on real photos that were not given to the tool: 'selecting every 8th frame of the remaining frames for evaluation' (page 15). The best of the five older tools in the table is RegNeRF: '11.46 0.214 0.600'. The others got 10.92, 10.91, 10.97 and 11.10. Keep the words 'of 5 older tools': page 16 also names ZeroNVS and ReconFusion as rivals, but the paper prints no scores for them",
+   "quote": "3DGS-Enhancer (ours) 14.33 0.424 0.464",
+   "page": 7
+  },
+  {
+   "claim": "Found: score 16.22 on the Mip-NeRF360 photo set, which the AI was not trained on ('the unseen Mip-NeRF360 dataset'), with 9 photos (Table 2, PSNR column under 9 views; order of tools: Mip-NeRF, RegNeRF, FreeNeRF, 3DGS, DNGaussian, 3DGS-Enhancer). The best of these five older tools got 13.73. It is not the best older tool of all: ReconFusion's own paper (arXiv 2312.02981, Table 1) reports 18.19 with 9 photos on this set",
+   "quote": "13.73 13.73 13.20 12.65 12.51 16.22",
+   "page": 9
+  },
+  {
+   "claim": "Found: 24.5 minutes per scene in all (Table 5: 24.5min; 10.5 + 2.0 + 12.0). The plain 3D scene, without repairs, takes 10.5 minutes. Table 5 also lists 100 rendered pictures per second for both. The days spent on training the video AI are not part of this",
+   "quote": "the LQ-3DGS reconstruction takes 10.5 minutes, stable video diffusion inference for 50 novel views requires 2.0 minutes, and the HQ-3DGS reconstruction takes 12.0 minutes",
+   "page": 16
+  },
+  {
+   "claim": "Actually: pictures made or cleaned separately by a 2D image AI do not agree with each other in 3D, and that harms the training of the 3D scene. The video AI is built 'to ensure frame-consistent outputs' (page 15). It helps but is not perfect: page 6 speaks of 'slight inaccuracies in the restored views'",
+   "quote": "the main challenge lies in the poor 3D view consistency among generated 2D images, which significantly hinders the 3DGS training process that requires highly precise view consistency",
+   "page": 2
+  },
+  {
+   "claim": "Left open: it needs neighboring photos, so it does not work well from one photo",
+   "quote": "our approach relies on adjacent views for continuous interpolation, it cannot be easily adapted to single-view 3D model generation",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: the video AI took 3 days. The next lines say that a second part, the decoder, was tuned 'on 2 NVIDIA A100-80G GPUs in 2 days', so 5 days in all. Page 10 thanks 'the Clemson University Palmetto Cluster for providing the high-performance computing resources that supported the computations of this work'. The words 'an older type' are there because the A100 is not one of the newer GPUs counted in this book",
+   "quote": "The training is conducted on 2 NVIDIA A100-80G GPUs over 3 days.",
+   "page": 15
+  }
+ ]
+}

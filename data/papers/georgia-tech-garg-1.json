@@ -1,0 +1,90 @@
+{
+ "key": "georgia-tech-garg-1",
+ "headline": "Ask in code, get a plan a robot can follow",
+ "title": "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models",
+ "authors_html": "Ishika Singh, Valts Blukis, Arsalan Mousavian, **Animesh Garg** and 5 others",
+ "venue": "IEEE International Conference on Robotics and Automation (ICRA)",
+ "year": 2023,
+ "citations": 1779,
+ "url": "https://arxiv.org/abs/2209.11302",
+ "problem": "In 2022, an AI like GPT-3 could plan a dinner in sensible steps. It had read heaps of web text. But it could not see your kitchen. It might tell a robot to grab pickles that were not there, or ask for a move the robot did not know.",
+ "idea": "Ask in code instead. The method, ProgPrompt, writes the first lines of a computer program: what the robot can do and what is around it. GPT-3 has read lots of code, so it goes on in the same style. Out comes a plan that is also a program, ready for the robot to run.",
+ "steps": [
+  "List the robot's moves and the things around it.",
+  "Add sample plans, then the name of the new job.",
+  "GPT-3 writes the plan, checks included. Then the robot runs it. Is the door open? If not, open it."
+ ],
+ "found": [
+  {
+   "big": "34%",
+   "text": "of tries at ten chores in a virtual home fully worked. An earlier method, same GPT-3: 0%."
+  },
+  {
+   "big": "84%",
+   "text": "of the steps in its plans could be carried out. The earlier method: 45%."
+  },
+  {
+   "big": "7 of 9",
+   "text": "tries with a real robot arm worked. It moved fruit and bottles. Its plans had no checks."
+  }
+ ],
+ "assume": "An AI plans best when you ask in plain English.",
+ "actually": "Not in these tests. With the list of things and the sample plans in plain English, no try fully worked. But short English notes inside the code did help.",
+ "unknown": "how to cover every case. The plan may forget to open a cabinet, or not notice that a move failed.",
+ "compute": "The paper does not say. The team used GPT-3 online and did not train it further.",
+ "word": {
+  "term": "assertion",
+  "def": "a line of code that checks if something is true before going on."
+ },
+ "caption": "Chip's program starts with two lists: the robot's moves (pink) and the things on the moon base (yellow). Every step uses only these. In step 2, the fridge is shut, so the robot opens it.",
+ "alt": "Inside a round moon base with a view of the moon and Earth, a big orange robot holds up a whole salmon and pulls open a small blue fridge. Chip has just written the plan as a program on a tall glowing screen: two lists on top, three steps below, and step 2 is lit up.",
+ "topic": "robots",
+ "scene": "Place: a round moon base with a huge window onto gray craters and the blue Earth. Space suits and pipes on the walls: this is not a kitchen. The ONE big thing: a robot with two long arms. One gripper holds a whole salmon. The other pulls at the door of a small, shut fridge. Chip stands on a crate and writes the plan on a tall glowing screen: two lists on top, three steps below, step 2 lit up. Must be true: the plan uses only moves and things from the lists, and the door opens before the fish goes in. Labels: 'Moves: grab, open, put in', 'Here: salmon, fridge, lamp', '1. Grab salmon', '2. Fridge shut? Open it', '3. Put salmon in', 'No pickles' on an empty shelf.",
+ "evidence": [
+  {
+   "claim": "Problem: the AI may ask for moves the robot cannot make. The same page says that the fridge in the house might not contain chicken, soda, or pickles, and that such AIs were trained on vast web corpora, which means huge amounts of web text. The paper is dated 22 Sep 2022",
+   "quote": "generate free-form text that may contain actions not possible on a given robot in its current context",
+   "page": 1
+  },
+  {
+   "claim": "Big idea, steps 1 and 2: the request starts like a program, with the moves and the things around. Page 1 also says that the web text includes many programming tutorials and code documentation. Page 3 says that a few example tasks are added (three for GPT-3 in the virtual home). The list covers a whole home, not one room: Fig. 2 (page 2) names a bed, a stove and a toothbrush",
+   "quote": "Pythonic program header that imports available actions and their expected parameters, shows a list of environment objects",
+   "page": 1
+  },
+  {
+   "claim": "Step 3, caption and new word: a check before a step, and a fix if the check fails. Page 4 says that this checking is done during execution, which means while the plan runs. The door in the printed example (Fig. 3, page 3) is that of a microwave: assert('microwave' is 'opened') else: open('microwave'). Putting salmon in the fridge, the job in the picture, is one of the ten chores (Table II, page 5)",
+   "quote": "asserting preconditions of our plan, such as being close to the fridge before attempting to open it, and responding to failed assertions with recovery actions",
+   "page": 1
+  },
+  {
+   "claim": "34% against 0%, and 84% against 45%: Table I. The quote is the SR column (share of runs that reached every goal) from row 3 to row 8, then the Exec column (share of steps that could be carried out). Row 3 is ProgPrompt with GPT3: 0.34 and 0.84. Row 8 is the earlier method (reference 2) with the same GPT3: 0.00 and 0.45. Ten chores, five runs each (pages 4 and 5)",
+   "quote": "0.34±0.08 0.28±0.04 0.30±0.00 0.18±0.04 0.00±0.00 0.00±0.00 0.90 0.90±0.05 0.60±0.04 0.84±0.01 0.82±0.01 0.65±0.01 0.68±0.01 0.36±0.00 0.45±0.03",
+   "page": 4
+  },
+  {
+   "claim": "7 of 9 with the real arm: Table IV lists nine tests, with SR 1 in seven and 0 in two. All nine move fruit, and the last three, the sorting job, also move bottles. Both failures were in the sorting job. The same page says that these plans used comments, but not feedback, which means no checks",
+   "quote": "The run without distractors failed due to a random gripper failure. The run with 2 distractors failed because the model mistakenly considered a soup can to be a bottle.",
+   "page": 6
+  },
+  {
+   "claim": "Actually: LangPrompt gives GPT-3 the objects available and the example plans as natural language text. A second, smaller model (GPT2) then turned its plain steps into moves. Its SR is 0.00 (Table I, row 7)",
+   "quote": "does not generate any fully successful task executions",
+   "page": 5
+  },
+  {
+   "claim": "Actually: short plain notes (comments) inside the code help. Without them SR falls from 0.34 to 0.30 (Table I, rows 3 and 5)",
+   "quote": "from the prompt code substantially reduces performance on all metrics (rows 3 versus 5 and 4 versus 6)",
+   "page": 5
+  },
+  {
+   "claim": "Left open: two limits from the paper's own list. The same list says that the checks are not generated to cover all possibilities",
+   "quote": "it may not plan to open the cabinet to grab the object. • Action success feedback is not provided to the agent, which may lead to failure of the subsequent actions.",
+   "page": 6
+  },
+  {
+   "claim": "Computer used: no computer is named, and there are no training times. GPT-3 was reached through an online service (API). It was only prompted: page 5 says that base GPT3 works well and that a model fine-tuned further on code can do even better",
+   "quote": "Some plans are cut short by LLM API caps",
+   "page": 6
+  }
+ ]
+}

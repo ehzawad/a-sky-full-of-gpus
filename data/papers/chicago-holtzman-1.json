@@ -1,0 +1,90 @@
+{
+ "key": "chicago-holtzman-1",
+ "headline": "To write like us, an AI needs a little luck",
+ "title": "The Curious Case of Neural Text Degeneration",
+ "authors_html": "**Ari Holtzman**, Jan Buys, Li Du, Maxwell Forbes and Yejin Choi",
+ "venue": "ICLR",
+ "year": 2020,
+ "citations": 5323,
+ "url": "https://arxiv.org/abs/1904.09751",
+ "problem": "An AI like GPT-2 writes a story one word at a time. If it always goes for the likeliest words, it often gets stuck: “Just got back from vacation. Just got back from vacation.” If it picks freely by chance, odd words creep in and the text turns to nonsense.",
+ "idea": "Picture a prize wheel: likelier words get wider slices. Odd words get slivers, but tens of thousands of slivers win too often. An older trick kept a fixed number of slices, like 40. The new one, nucleus sampling, keeps the widest until they nearly fill the wheel. That may be one word or a thousand.",
+ "steps": [
+  "Rank every word by its chance of coming next.",
+  "Add up the chances from the top. At a set mark, such as 95%, stop. Drop all the words below.",
+  "Spin for one word. Then do it all again for the next."
+ ],
+ "found": [
+  {
+   "big": "73.66%",
+   "text": "of 5,000 texts ended stuck in a loop when GPT-2 always took its top word."
+  },
+  {
+   "big": "0.36%",
+   "text": "ended in a loop with nucleus sampling. For texts by people: 0.28%."
+  },
+  {
+   "big": "0.97",
+   "text": "top score for human-like text among six ways tested. The older trick's best: 0.94."
+  }
+ ],
+ "assume": "The best next word is always the most likely one.",
+ "actually": "People do not write that way. They often use less likely words, which tell you more. Loops also feed themselves: each repeat makes the next one likelier.",
+ "unknown": "how to stay on topic. Even with the new trick, one text slid from whales to birds.",
+ "compute": "The paper does not say. The team used a ready-made AI, GPT-2 Large.",
+ "word": {
+  "term": "nucleus",
+  "def": "the core of something. Here, the likely words that stay on the wheel."
+ },
+ "caption": "Each slice is a word that could come next. Wider means likelier. Chip snips off the odd slivers before the spin. Writing without luck is like the merry-go-round: the same words, again and again.",
+ "alt": "At a fairground at dusk, Chip stands on a ladder and cuts the hair-thin slices off a giant prize wheel of words into a bin marked odd words, while a merry-go-round turns with “again” on every horse.",
+ "topic": "language",
+ "scene": "PLACE: a fairground at dusk, with strings of colored bulbs and striped tents. BIG THING: a giant prize wheel, almost as tall as the picture. The sign above it reads “I ate the pizza while it was still …”. Its slices are words. HOT fills about three quarters, COOLING about a tenth. WARM and one unnamed slice are narrow, about 4% each. The last 5% is packed with dozens of hair-thin slivers. Chip, on a ladder, snips that wedge off with huge scissors, and slivers flutter into a bin. BEHIND: a merry-go-round whose horses all carry the same sign. TRUE: a wider slice means a likelier word. Only the last 5% is cut, before the spin. LABELS: the sentence on the sign, hot, cooling, warm, odd words, same words again.",
+ "evidence": [
+  {
+   "claim": "Problem: going for the likeliest text ends in loops (the vacation example was written by beam search, which hunts for the likeliest text; Figure 12). The paper is about free writing, not translation or summaries: page 1 speaks of 'text generation from a language model (e.g. to generate a story)'",
+   "quote": "09/10/18 - Just got back from vacation. Just got back from vacation.",
+   "page": 15
+  },
+  {
+   "claim": "Problem and idea: picking freely by chance gives nonsense, because tens of thousands of unlikely words add up. The sentence before calls such text 'incoherent and almost unrelated to the context'",
+   "quote": "This unreliable tail is composed of tens of thousands of candidate tokens with relatively low probability that are over-represented in the aggregate.",
+   "page": 2
+  },
+  {
+   "claim": "Idea: the kept group has between one and about a thousand words and changes at every step, while the older top-k trick keeps a fixed number k (page 5: 'At each time step, the top k possible next tokens are sampled'; Table 1 on page 7 tests k=40 and k=640). Nearly filling the wheel is the paper's 'vast majority of the probability mass'",
+   "quote": "a small subset of the vocabulary that tends to range between one and a thousand candidates. Instead of relying on a fixed top-k",
+   "page": 2
+  },
+  {
+   "claim": "Idea and steps 1 to 3: keep the top words until their chances add up to a set mark, then pick one by its rescaled chance. The mark is a setting: the main results use p=0.95 (Table 1), and page 9 says 'values of p are usually in [0.9, 1)'. The pizza sentence is Figure 5 on the same page. Measured on the image: hot about 76%, cooling 11%, warm 4%, on 4%. Those four reach 95%, and heating, fresh, cold and the rest are cut",
+   "quote": "In practice this means selecting the highest probability tokens whose cumulative probability mass exceeds the pre-chosen threshold p.",
+   "page": 5
+  },
+  {
+   "claim": "Found 1 and 2: 73.66% loops for Greedy, which always takes the top word, 0.36% for Nucleus p=0.95, 0.28% for Human. Table 1, column Repetition %, rows in order: Human, Greedy, Beam, Stochastic Beam, Pure Sampling, Sampling t=0.9, Top-k=40, Top-k=640, Top-k=40 t=0.7, Nucleus. Page 6 gives 5,000 texts of up to 200 tokens. Page 9 counts a loop when a phrase repeats at least three times at the end",
+   "quote": "0.28 73.66 28.94 0.32 0.22 0.66 0.78 0.28 8.86 0.36",
+   "page": 7
+  },
+  {
+   "claim": "Found 3: 0.97 for Nucleus is the best of the six ways tested. The older trick, Top-k, got 0.94 keeping 640 words, 0.19 keeping 40, and 0.08 keeping 40 with a lower temperature. Table 1, column HUSE, the last six rows. The caption calls it 'a combined human and statistical evaluation, where the highest (best) value is bolded'. It tests how human-like the text is, page 9: 'Text that is close to the human distribution in terms of quality and diversity should perform well'. Page 9 also explains that for this score alone the team mixed one tenth of the uncut chances back in, both for Nucleus and for Top-k, because without that both got nearly 0",
+   "quote": "0.67 0.79 0.19 0.94 0.08 0.97",
+   "page": 7
+  },
+  {
+   "claim": "Actually: people keep using less likely words that tell more. The second half, that each repeat makes a phrase likelier, is Figure 4 on page 5: 'The probability of a repeated phrase increases with each repetition, creating a positive feedback loop'",
+   "quote": "Natural language rarely remains in a high probability zone for multiple consecutive time steps, instead veering into lower-probability but more informative tokens.",
+   "page": 7
+  },
+  {
+   "claim": "Left open: the sample text that drifts from whales to birds was written with Nucleus Sampling (Figure 3 on page 4). The conclusion on the same page says 'In future work, we wish to dynamically characterize this region of confidence and include a more semantic utility function to guide the decoding process'",
+   "quote": "the model appears to confuse whales with birds, and begins writing about those instead",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: no hardware or running time is given anywhere. The model was GPT-2 Large, already trained: the sentence before says that it 'was trained on WebText, a 40GB collection of text scraped from the web'",
+   "quote": "We perform experiments using the Large model (762M parameters).",
+   "page": 6
+  }
+ ]
+}

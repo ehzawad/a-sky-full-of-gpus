@@ -1,0 +1,90 @@
+{
+ "key": "virginia-tech-vu-2",
+ "headline": "To teach AI a new job, borrow settings from an old one",
+ "title": "SPoT: Better Frozen Model Adaptation through Soft Prompt Transfer",
+ "authors_html": "**Tu Vu**, Brian Lester, Noah Constant, Rami Al-Rfou and Daniel Cer",
+ "venue": "ACL (long papers)",
+ "year": 2022,
+ "citations": 416,
+ "url": "https://aclanthology.org/2022.acl-long.346/",
+ "problem": "Picture a giant pinball table. To hit a new target, you could rewire it all. Teaching a language AI a new job was often like that. Every number inside it changed, up to 11 billion in this paper. Locking the table and setting only the launcher was cheaper, but smaller AIs then scored much worse.",
+ "idea": "The launcher's settings are a soft prompt: learned numbers, not words, placed before the text. The trick, called SPoT, is to start with numbers that worked for older jobs, then adjust them. The big AI itself never changes.",
+ "steps": [
+  "Lock the AI. Put 100 blocks of numbers before a text.",
+  "Practice older jobs, like spotting two questions that mean the same. Adjust only the blocks.",
+  "Copy the blocks to the new job and go on adjusting."
+ ],
+ "found": [
+  {
+   "big": "27,000×",
+   "text": "fewer numbers to learn per job than in full retraining of the biggest AI tested."
+  },
+  {
+   "big": "89.2",
+   "text": "of 100 points on eight language tests. A fully retrained AI that size got 89.3."
+  },
+  {
+   "big": "73.2",
+   "text": "for a smaller AI with a head start. Without it: 66.6. Fully retrained: 73.7."
+  }
+ ],
+ "assume": "A prompt is always something that a person types.",
+ "actually": "Not this kind. A soft prompt is a row of learned numbers: 410,000 for the biggest AI tested. Training finds them, one small change at a time.",
+ "unknown": "a sure way to pick the best old job. The team could narrow the choice, but a bad pick can hurt.",
+ "compute": "The paper names no hardware. To save computing, a test of 160 pairs of jobs used a smaller AI.",
+ "word": {
+  "term": "soft prompt",
+  "def": "learned numbers placed before the text to steer an AI."
+ },
+ "caption": "The pinball table is the AI, locked under glass. Each ball is a text. The launcher's number wheels are the soft prompt. Chip copies a setting that hit an old target and adjusts it for a new one.",
+ "alt": "In a neon arcade, Chip holds a card with an old setting and turns one of the number wheels at the launcher of a giant, padlocked pinball table, while a bright trail leads to a new target beside an old one.",
+ "topic": "language",
+ "scene": "PLACE: a neon arcade at night. BIG THING: one giant pinball table, seen from above at a slant, that fills most of the frame with ramps, bumpers and lamps. A glass lid with a big padlock covers it. CHIP stands near right at the launcher, which has a row of six number wheels, like a suitcase lock. One hand holds a card with the old setting. The other turns one wheel. The rest still match the card. A dashed trail runs from the launcher to an old target, already lit. A bright trail with a steel ball runs to a new target close by. TRUE: the lid stays locked. Only the wheels change. They show digits, never words. LABELS: Big AI: locked. Soft prompt. Old setting. Old job. New job.",
+ "evidence": [
+  {
+   "claim": "Problem: full retraining changes every number of the AI for each new job. Same page: 'the standard fine-tuning approach', with AIs of '60M, 220M, 770M, 3B, and 11B parameters', so up to 11 billion numbers. Page 1 calls one retrained copy per job 'prohibitively expensive' for the very largest AIs",
+   "quote": "where all model parameters are fine-tuned on each target task separately",
+   "page": 3
+  },
+  {
+   "claim": "Problem: setting only a few numbers before the text (prompt tuning, from 2021) was cheaper but left smaller AIs behind. Smaller means every size below the biggest one. Table 4 on page 16, this way against full retraining: 59.8 and 62.8, 63.1 and 73.7, 74.5 and 81.3, 79.2 and 83.1 points, and for the biggest AI 88.8 and 89.9. Page 3 on the cost: 'it only requires storing a small task-specific prompt, enabling the reuse of a single frozen pretrained model across all tasks'",
+   "quote": "Nevertheless, at smaller model sizes (below 11B parameters), there are still large gaps",
+   "page": 2
+  },
+  {
+   "claim": "Headline, idea, step 3 and picture: learn the soft prompt on older jobs (source tasks), copy it as the starting point for a new job (target task), and go on tuning it there. The AI is locked in both rounds: 'while still keeping the base model frozen' (same page)",
+   "quote": "on one or more source tasks, and then uses the resulting prompt to initialize the prompt for a target (downstream) task",
+   "page": 2
+  },
+  {
+   "claim": "Steps 1 and 2, idea and new word: 100 blocks of numbers (tokens) go before every text, 'prepended to each (embedded) input sequence', and they are 'the only new parameters'. These are 100 blocks, not blocks of 100: for the biggest AI, 410,000 numbers in all make about 4,100 numbers per block. Page 1 calls soft prompts 'additional learnable parameters injected into the language model', so they are not typed words. The older jobs that worked best were the eight tests of GLUE. One of them, QQP, is about pairs of questions (Table 2 on page 5: 'paraphrase detection'; page 12: 'First Quora Dataset Release: Question pairs')",
+   "quote": "In all cases, we set L = 100 tokens",
+   "page": 4
+  },
+  {
+   "claim": "Found: 27,000 times fewer numbers, which is 410,000 against 11 billion (Table 5 on page 17), and 89.2 points (same page: 'achieving a score of 89.2') against 89.3 for a T5 of the same size, 11 billion numbers, that was fully retrained. The exam is SuperGLUE, eight tests, and the score is their average (Table 5 on page 17). A footnote on page 5 adds that the retrained T5 was the original version, which had seen some practice jobs before, so the page says 'that size' and not 'the same AI'",
+   "quote": "almost matches fully fine-tuned T5 XXL (89.3),9 despite tuning 27,000× fewer parameters",
+   "page": 5
+  },
+  {
+   "claim": "Found: Table 1, column SuperGLUE, for the AI with 220 million numbers (T5 Base). 66.6 is prompt tuning without a head start, 73.2 is a start from the eight GLUE jobs, both with the same long tuning on the new job. The last digits in the quote are the spread over three runs, glued on. The paper's own '+10.1' compares with 63.1, an older and shorter tuning, so the page uses the fairer 66.6. Fully retrained, 73.7: Table 4 on page 16, row ModelTuning, column Base. In the same column, an AI that was fully retrained on the old jobs first, then on the new one, got 79.2",
+   "quote": "66.60.2 63.11.1 82.80.2 82.00.2 73.20.3 70.70.4",
+   "page": 4
+  },
+  {
+   "claim": "Actually: a soft prompt is a row of learned numbers, 410,000 for the AI with 11 billion numbers (Table 5, column tuned parameters). Training finds them step by step. Page 4: 'tune the prompt for a fixed number of steps', which was 262,144",
+   "quote": "approach tunes 16× more parameters (410K vs. 25K)",
+   "page": 17
+  },
+  {
+   "claim": "Left open: the team compares the soft prompts of two jobs to guess which old job will help. That narrows the choice (page 5: 'can eliminate 69% of the source task search space while keeping 90% of the best-case quality gain'), but it was a clear sign for only 'four (out of 10) target tasks' (page 8). A bad pick can hurt: in Table 6 on page 19, the score on the test CB is 92.7 from scratch and 74.1 after a start from ReCoRD",
+   "quote": "does not capture all of the factors that influence task transferability",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: no hardware or training time is given anywhere. The 160 pairs of one old and one new job (page 5: 'all 160 possible source-target pairs') were run on T5 Base, 220 million numbers, to save computing. It is the second smallest of the five sizes and the same AI as in the third result",
+   "quote": "To limit computational costs, we use T5 BASE in all of our task transferability experiments.",
+   "page": 6
+  }
+ ]
+}

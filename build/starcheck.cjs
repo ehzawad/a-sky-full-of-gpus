@@ -1,0 +1,8 @@
+// node starcheck.cjs file.svg [...]  -> for each picture with data-stars: counts the stars drawn and how many are really visible (topmost at their centre)
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();let bad=0;
+for(const f of process.argv.slice(2)){const svg=fs.readFileSync(f,'utf8');const [,W,H]=svg.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);const p=await b.newPage({viewport:{width:W,height:H}});await p.setContent(`<body style="margin:0">${svg.replace('<svg ',`<svg style="display:block;width:${W}px;height:${H}px" `)}`);
+const r=await p.evaluate(()=>{const o={};for(const g of document.querySelectorAll('[data-stars]')){const [fam,n]=g.dataset.stars.split(':');const pts=[];
+if(g.tagName==='path')for(const m of g.getAttribute('d').matchAll(/M([\d.]+) ([\d.-]+)L[\d.-]+ [\d.-]+L([\d.-]+) ([\d.-]+)/g))pts.push([+m[1],+m[4]]);else for(const c of g.children)pts.push([+c.getAttribute('cx'),+c.getAttribute('cy')]);
+let v=0;const hid=[];for(const [x,y] of pts){const e=document.elementFromPoint(x,y);if(e===g||g.contains(e))v++;else hid.push([Math.round(x),Math.round(y),e&&e.tagName])}o[fam]={claimed:+n,drawn:pts.length,visible:v,hidden:hid.slice(0,4)}}return o});
+const t=Object.values(r).reduce((s,x)=>({c:s.c+x.claimed,d:s.d+x.drawn,v:s.v+x.visible}),{c:0,d:0,v:0});const ok=t.c===t.d&&t.d===t.v;if(!ok)bad++;console.log((ok?'OK   ':'CHECK'),f.split('/').pop(),`claimed ${t.c}, drawn ${t.d}, visible ${t.v}`,ok?'':JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k,x])=>x.visible<x.drawn).map(([k,x])=>[k,x.hidden]))));await p.close()}
+await b.close();process.exitCode=bad?1:0})()

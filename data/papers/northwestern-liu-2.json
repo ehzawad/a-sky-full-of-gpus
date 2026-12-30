@@ -1,0 +1,86 @@
+{
+ "key": "northwestern-liu-2",
+ "headline": "Chop DNA into words, not equal bites",
+ "title": "DNABERT-2: Efficient Foundation Model and Benchmark for Multi-Species Genomes",
+ "authors_html": "Zhihan Zhou, Yanrong Ji, Weijian Li, Pratik Dutta, Ramana V. Davuluri and **Han Liu**",
+ "venue": "ICLR",
+ "year": 2024,
+ "citations": 716,
+ "url": "https://arxiv.org/abs/2306.15006",
+ "problem": "English puts spaces between words. DNA has none, so AIs cut it into equal pieces, as if with a ruler. But start one letter later and nearly every piece changes, so the same DNA looks new to the AI. The first DNABERT, on the page before, used overlapping pieces, which made it slow.",
+ "idea": "Let DNA show its own words. Find the two letters that sit side by side most often, such as T and A, and glue them into one word, TA. Treat it as a new letter and repeat until there are 4,096 words. A word is just a common chunk. It holds about five letters on average, so reading is faster.",
+ "steps": [
+  "Collect DNA from 135 species, bacteria to humans.",
+  "Cut it into words. Hide 15%, and let the AI guess.",
+  "Use examples with answers to teach one job at a time, such as telling COVID variants apart."
+ ],
+ "found": [
+  {
+   "big": "92×",
+   "text": "less computing (an estimate) to train DNABERT-2 than a rival 21 times as big."
+  },
+  {
+   "big": "66.80",
+   "text": "of 100 points, averaged over 28 tests. The rival: 66.93. First DNABERT: 61.62 at best."
+  }
+ ],
+ "assume": "It does not matter where you cut a row of letters.",
+ "actually": "It matters. The team trained two AIs that differed only in the cutting. Common words beat overlapping pieces of six letters in 21 of 28 tests, with 3 to 4 times less computing.",
+ "unknown": "how to catch faint signals in very short DNA. On stretches of 70 letters, the first DNABERT did better.",
+ "compute": "Eight NVIDIA RTX 2080 Ti GPUs for about 14 days. The big rival used 128 faster A100 GPUs for 28 days.",
+ "word": {
+  "term": "vocabulary",
+  "def": "the full list of pieces an AI knows."
+ },
+ "caption": "Both noodles carry the same DNA letters. In front, blades on a ruler chop every six letters. Behind them, Chip cuts words from the menu: chunks that are common in DNA, some long and some short.",
+ "alt": "On the counter of a noodle shop at night lie two long noodles printed with the same DNA letters: in front, a ruler with blades chops one after every six letters, and behind it Chip cuts the other with a knife into pieces of different lengths, all of them checked on the menu board.",
+ "topic": "health and biology",
+ "scene": "Place: a cozy noodle shop at night, seen from the front across its counter, with paper lanterns and steam. The ONE big thing: two long, flat noodles, one above the other, that run across the whole counter. Both are printed with the same DNA letters in the same order. In front, a machine with a ruler and a row of blades chops every six letters: ACAATA, ATAATA, ATAACG, G. Behind it, Chip in a striped headband cuts the other noodle on a wooden board into common words: A, CAA, TAATAATAATAA, CGG. A menu board on the wall lists a few words. Must be true: same letters, same order, only the cuts differ. Labels: Every six letters, Common words, Menu: 4,096 words.",
+ "evidence": [
+  {
+   "claim": "Problem: start one letter later and nearly every equal piece changes. Overlapping pieces mean 'considerable redundancy' and 'low computation efficiency' (same page). (Picture: both ways of cutting the same letters are the example in Figure 1, same page)",
+   "quote": "adding/deleting one nucleotide base leads to a dramatic change in the tokenized sequence.",
+   "page": 3
+  },
+  {
+   "claim": "Idea: glue the most frequent neighbors, such as T and A, into a new word, treat it as one unit, and repeat",
+   "quote": "in each iteration, we view the most frequent character segment (e.g., TA at iteration 1) as a new word, add it to the vocabulary, and update the corpus by replacing all the same segments with this new word.",
+   "page": 4
+  },
+  {
+   "claim": "Idea: a word holds about five letters on average, because the text gets about five times shorter when it is counted in words and not in letters (Figure 3a, page 5, orange line). Idea and picture: 4,096 words ('the vocab size of BPE is 4096', page 16)",
+   "quote": "significantly reduces the sequence length by approximately 5 times",
+   "page": 4
+  },
+  {
+   "claim": "Steps: 135 species, bacteria to humans (list on pages 18 to 21); 15% hidden ('with a mask ratio of 15%', page 15); COVID variants as one of the jobs ('Covid variant prediction (Virus) aims to predict the variant type of the SARS_CoV_2 virus', page 23)",
+   "quote": "The multi-species genome dataset encompasses genomes from 135 species, spread across 6 categories.",
+   "page": 6
+  },
+  {
+   "claim": "Found: 92 times less computing than the top rival, which is 21 times as big. An estimate: 'Estimated with the Method 2: GPU Time introduced by OpenAI' (page 1, footnote). Our arithmetic: plain GPU days give only 32 times (8 x 14 = 112 against 128 x 28 = 3,584). NVIDIA lists 312 trillion operations a second for the A100 and 107.6 for the RTX 2080 Ti, 2.9 times as fast, and 32 x 2.9 is about 92. So the page says computing, not GPU time, and calls the A100 faster",
+   "quote": "approximately 92× less computational cost and 21× fewer parameters",
+   "page": 2
+  },
+  {
+   "claim": "Found: average scores, last column of Table 3: DNABERT-2 66.80, rival NT-2500M-multi 66.93, best first DNABERT (3-mer) 61.62. Scores are F1 or MCC times 100, so 100 is perfect",
+   "quote": "the average evaluation scores on the 28 datasets of the GUE benchmark.",
+   "page": 8
+  },
+  {
+   "claim": "Actually: two AIs with 'the same training data and with the same model architecture and hyperparameters'; only the cutting differed, common words (BPE) against overlapping six-letter pieces (6-mers). Computing: 'BPE also leads to 3-4 times less computational costs than K-mer' (page 18)",
+   "quote": "the variant trained with the BPE tokenizer outperforms the K-mer counterparts on 21 out of 28 datasets",
+   "page": 16
+  },
+  {
+   "claim": "Left open: on stretches of only 70 letters all four versions of the first DNABERT did better than DNABERT-2 (Table 4, CPD column: 71.10 to 72.96 against 70.52). The paper calls this 'a critical area for future exploration'",
+   "quote": "DNABERT variants achieve optimal performance in the Core Promoter Detection task, where inputs are sequences of length 70.",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: eight RTX 2080 Ti GPUs for about 14 days (also in the text of page 15), and the rival's 128 A100 GPUs for 28 days",
+   "quote": "About 14 days on 8 NVIDIA RTX 2080Ti V.S. 28 days on 128 NVIDIA A100.",
+   "page": 1
+  }
+ ]
+}

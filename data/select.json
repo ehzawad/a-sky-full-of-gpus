@@ -1,0 +1,2792 @@
+{
+ "ut-austin": {
+  "slug": "ut-austin",
+  "name": "University of Texas at Austin",
+  "short": "UT Austin",
+  "name_lines": "University of Texas\nat Austin",
+  "palette": "coral-dusk",
+  "professors": [
+   {
+    "name": "Peter Stone",
+    "role": "Professor of Computer Science, Truchard Foundation Chair, and Head of the UT School of Computing",
+    "university": "University of Texas at Austin",
+    "slug": "ut-austin",
+    "palette": "coral-dusk",
+    "field": "robot and reinforcement learning",
+    "works_on": "Stone builds robots and software agents that learn by trial and error, from people and from each other, with robot soccer and self-driving cars among the best-known test beds. The research joins reinforcement learning, teamwork between many agents, and robotics.",
+    "affiliation_url": "https://www.cs.utexas.edu/people/faculty-researchers/peter-stone",
+    "settings": [
+     "radio studio",
+     "pirate ship and treasure map",
+     "pottery studio",
+     "stained glass workshop",
+     "parade",
+     "museum gallery"
+    ],
+    "papers": [
+     {
+      "key": "ut-austin-stone-1",
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+      "authors": "Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, Peter Stone",
+      "position": "last",
+      "venue": "NeurIPS 2023, Datasets and Benchmarks Track",
+      "year": 2023,
+      "citations": 3289,
+      "landing_url": "https://arxiv.org/abs/2306.03310",
+      "pdf_url": "https://arxiv.org/pdf/2306.03310"
+     },
+     {
+      "key": "ut-austin-stone-2",
+      "title": "Deep Recurrent Q-Learning for Partially Observable MDPs",
+      "authors": "Matthew Hausknecht, Peter Stone",
+      "position": "last",
+      "venue": "AAAI Fall Symposium 2015 (also arXiv)",
+      "year": 2015,
+      "citations": 2384,
+      "landing_url": "https://arxiv.org/abs/1507.06527",
+      "pdf_url": "https://arxiv.org/pdf/1507.06527"
+     }
+    ]
+   },
+   {
+    "name": "Qiang Liu",
+    "role": "Associate Professor of Computer Science, Faculty Fellowship #7 in Computer Science",
+    "university": "University of Texas at Austin",
+    "slug": "ut-austin",
+    "palette": "coral-dusk",
+    "field": "generative flow models",
+    "works_on": "Liu designs core mathematical recipes for machine learning, especially 'flow' models that turn random noise into pictures, text or other data in very few steps. The group also develops better ways to train large neural networks and to measure how sure a model should be.",
+    "affiliation_url": "https://www.cs.utexas.edu/people/faculty-researchers/qiang-liu",
+    "settings": [
+     "underground cave with crystals",
+     "bowling alley",
+     "fossil museum",
+     "film set",
+     "courtroom",
+     "moon base"
+    ],
+    "papers": [
+     {
+      "key": "ut-austin-liu-1",
+      "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+      "authors": "Xingchao Liu, Chengyue Gong, Qiang Liu",
+      "position": "last",
+      "venue": "ICLR 2023",
+      "year": 2023,
+      "citations": 5616,
+      "landing_url": "https://arxiv.org/abs/2209.03003",
+      "pdf_url": "https://arxiv.org/pdf/2209.03003"
+     },
+     {
+      "key": "ut-austin-liu-2",
+      "title": "Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm",
+      "authors": "Qiang Liu, Dilin Wang",
+      "position": "first",
+      "venue": "NeurIPS (NIPS) 2016",
+      "year": 2016,
+      "citations": 1295,
+      "landing_url": "https://arxiv.org/abs/1608.04471",
+      "pdf_url": "https://arxiv.org/pdf/1608.04471"
+     }
+    ]
+   }
+  ]
+ },
+ "mit": {
+  "slug": "mit",
+  "name": "Massachusetts Institute of Technology",
+  "short": "MIT",
+  "name_lines": "Massachusetts Institute\nof Technology",
+  "palette": "raspberry",
+  "professors": [
+   {
+    "name": "Kaiming He",
+    "role": "Douglas Ross (1954) Career Development Professor of Software Technology and Associate Professor with tenure, Department of Electrical Engineering and Computer Science (EECS)",
+    "university": "Massachusetts Institute of Technology",
+    "slug": "mit",
+    "palette": "raspberry",
+    "field": "computer vision",
+    "works_on": "Kaiming He builds neural networks that let computers see, from recognising what is in a photo to outlining every object in it. Recent work looks for simpler and faster ways for AI to create images.",
+    "affiliation_url": "https://www.eecs.mit.edu/people/kaiming-he/",
+    "settings": [
+     "robot repair shop",
+     "ant colony cutaway",
+     "fairground",
+     "volcano island",
+     "underground cave with crystals",
+     "pinball machine"
+    ],
+    "papers": [
+     {
+      "key": "mit-he-1",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+      "position": "first",
+      "venue": "CVPR 2016",
+      "year": 2016,
+      "citations": 299603,
+      "landing_url": "https://arxiv.org/abs/1512.03385",
+      "pdf_url": "https://arxiv.org/pdf/1512.03385"
+     },
+     {
+      "key": "mit-he-2",
+      "title": "Mask R-CNN",
+      "authors": "Kaiming He, Georgia Gkioxari, Piotr Dollár, Ross Girshick",
+      "position": "first",
+      "venue": "ICCV 2017",
+      "year": 2017,
+      "citations": 36783,
+      "landing_url": "https://arxiv.org/abs/1703.06870",
+      "pdf_url": "https://arxiv.org/pdf/1703.06870"
+     }
+    ]
+   },
+   {
+    "name": "Regina Barzilay",
+    "role": "School of Engineering Distinguished Professor for AI and Health, Department of Electrical Engineering and Computer Science (EECS); AI faculty lead, MIT Jameel Clinic",
+    "university": "Massachusetts Institute of Technology",
+    "slug": "mit",
+    "palette": "raspberry",
+    "field": "AI for drug discovery",
+    "works_on": "Regina Barzilay uses machine learning to look for new medicines and to spot disease earlier. The group builds AI that predicts how molecules behave and how drugs fit proteins, and models that estimate cancer risk from medical scans.",
+    "affiliation_url": "https://www.eecs.mit.edu/people/regina-barzilay/",
+    "settings": [
+     "vending machine cutaway",
+     "swimming pool",
+     "supermarket",
+     "canal locks",
+     "marble run",
+     "pottery studio"
+    ],
+    "papers": [
+     {
+      "key": "mit-barzilay-1",
+      "title": "A Deep Learning Approach to Antibiotic Discovery",
+      "authors": "Jonathan M. Stokes, Kevin Yang, Kyle Swanson, Wengong Jin, Andres Cubillos-Ruiz, Nina M. Donghia, Regina Barzilay, et al.",
+      "position": "joint senior",
+      "venue": "Cell",
+      "year": 2020,
+      "citations": 3487,
+      "landing_url": "https://doi.org/10.1016/j.cell.2020.01.021",
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8349178.1/PMC8349178.1.txt"
+     },
+     {
+      "key": "mit-barzilay-2",
+      "title": "Analyzing Learned Molecular Representations for Property Prediction",
+      "authors": "Kevin Yang, Kyle Swanson, Wengong Jin, Connor Coley, Philipp Eiden, Hua Gao, Regina Barzilay, et al.",
+      "position": "last",
+      "venue": "Journal of Chemical Information and Modeling",
+      "year": 2019,
+      "citations": 2790,
+      "landing_url": "https://arxiv.org/abs/1904.01561",
+      "pdf_url": "https://arxiv.org/pdf/1904.01561"
+     }
+    ]
+   }
+  ]
+ },
+ "illinois": {
+  "slug": "illinois",
+  "name": "University of Illinois Urbana-Champaign",
+  "short": "Illinois",
+  "name_lines": "University of Illinois\nUrbana-Champaign",
+  "palette": "harbor",
+  "professors": [
+   {
+    "name": "R. Srikant",
+    "role": "Professor, Department of Electrical and Computer Engineering; Grainger Distinguished Chair in Engineering; Director of the National Center for Supercomputing Applications (NCSA)",
+    "university": "University of Illinois Urbana-Champaign",
+    "slug": "illinois",
+    "palette": "harbor",
+    "field": "reliable AI and learning theory",
+    "works_on": "Srikant uses mathematics to work out when learning machines can be trusted, how fast they learn, and why deep networks work so well. Srikant also directs NCSA, the campus supercomputing center that runs the university's largest GPU systems.",
+    "affiliation_url": "https://ece.illinois.edu/about/directory/faculty/rsrikant",
+    "settings": [
+     "night market",
+     "railway yard",
+     "courtroom",
+     "castle with drawbridge",
+     "cargo plane",
+     "time capsule attic"
+    ],
+    "papers": [
+     {
+      "key": "illinois-srikant-1",
+      "title": "Enhancing The Reliability of Out-of-distribution Image Detection in Neural Networks",
+      "authors": "Shiyu Liang, Yixuan Li, R. Srikant",
+      "position": "last",
+      "venue": "ICLR 2018 (arXiv preprint 2017)",
+      "year": 2018,
+      "citations": 1974,
+      "landing_url": "https://arxiv.org/abs/1706.02690",
+      "pdf_url": "https://arxiv.org/pdf/1706.02690"
+     },
+     {
+      "key": "illinois-srikant-2",
+      "title": "Why Deep Neural Networks for Function Approximation?",
+      "authors": "Shiyu Liang, R. Srikant",
+      "position": "last (two authors)",
+      "venue": "ICLR 2017 (arXiv preprint 2016)",
+      "year": 2017,
+      "citations": 458,
+      "landing_url": "https://arxiv.org/abs/1610.04161",
+      "pdf_url": "https://arxiv.org/pdf/1610.04161"
+     }
+    ]
+   },
+   {
+    "name": "Lingming Zhang",
+    "role": "Associate Professor, Siebel School of Computing and Data Science",
+    "university": "University of Illinois Urbana-Champaign",
+    "slug": "illinois",
+    "palette": "harbor",
+    "field": "AI for software engineering",
+    "works_on": "Zhang builds AI tools that write, test and repair computer programs, and checks how far AI-written code can really be trusted. The group's testing tools also hunt for hidden bugs in large systems such as compilers, operating systems and AI software itself.",
+    "affiliation_url": "https://siebelschool.illinois.edu/about/people/faculty/lingming",
+    "settings": [
+     "street bookshop",
+     "chess hall",
+     "fairground",
+     "frozen lake",
+     "moon base",
+     "underground cave with crystals"
+    ],
+    "papers": [
+     {
+      "key": "illinois-zhang-1",
+      "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+      "authors": "Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang, Lingming Zhang",
+      "position": "last",
+      "venue": "NeurIPS 2023",
+      "year": 2023,
+      "citations": 3207,
+      "landing_url": "https://arxiv.org/abs/2305.01210",
+      "pdf_url": "https://arxiv.org/pdf/2305.01210"
+     },
+     {
+      "key": "illinois-zhang-2",
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "authors": "Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang",
+      "position": "last",
+      "venue": "Proceedings of the ACM on Software Engineering 2025 (arXiv preprint 2024)",
+      "year": 2025,
+      "citations": 1348,
+      "landing_url": "https://arxiv.org/abs/2407.01489",
+      "pdf_url": "https://arxiv.org/pdf/2407.01489"
+     }
+    ]
+   }
+  ]
+ },
+ "harvard": {
+  "slug": "harvard",
+  "name": "Harvard University",
+  "short": "Harvard",
+  "name_lines": "Harvard\nUniversity",
+  "palette": "crimson",
+  "professors": [
+   {
+    "name": "Yilun Du",
+    "role": "Assistant Professor of Computer Science, Harvard John A. Paulson School of Engineering and Applied Sciences; Institute Investigator, Kempner Institute",
+    "university": "Harvard University",
+    "slug": "harvard",
+    "palette": "crimson",
+    "field": "generative models for robot planning",
+    "works_on": "Du builds AI systems that imagine possible futures and then plan with them, so robots and language models can solve problems they did not see in training. The work often combines several learned models, such as diffusion models, which create things by cleaning up noise step by step.",
+    "affiliation_url": "https://seas.harvard.edu/person/yilun-du",
+    "settings": [
+     "photo darkroom",
+     "carousel",
+     "playground",
+     "bakery",
+     "time capsule attic",
+     "greenhouse"
+    ],
+    "papers": [
+     {
+      "key": "harvard-du-1",
+      "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+      "authors": "Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, Igor Mordatch",
+      "position": "first",
+      "venue": "International Conference on Machine Learning (ICML 2024)",
+      "year": 2024,
+      "citations": 3615,
+      "landing_url": "https://proceedings.mlr.press/v235/du24e.html",
+      "pdf_url": "https://arxiv.org/pdf/2305.14325"
+     },
+     {
+      "key": "harvard-du-2",
+      "title": "Planning with Diffusion for Flexible Behavior Synthesis",
+      "authors": "Michael Janner, Yilun Du, Joshua B. Tenenbaum, Sergey Levine",
+      "position": "joint first (listed second; the paper marks Janner and Du as equal contributors)",
+      "venue": "International Conference on Machine Learning (ICML 2022)",
+      "year": 2022,
+      "citations": 1225,
+      "landing_url": "https://proceedings.mlr.press/v162/janner22a.html",
+      "pdf_url": "https://arxiv.org/pdf/2205.09991"
+     }
+    ]
+   },
+   {
+    "name": "Faisal Mahmood",
+    "role": "Associate Professor of Pathology, Harvard Medical School and Brigham and Women's Hospital (Division of Computational Pathology)",
+    "university": "Harvard University",
+    "slug": "harvard",
+    "palette": "crimson",
+    "field": "AI for cancer pathology",
+    "works_on": "Mahmood's lab teaches computers to read huge microscope scans of human tissue, to help doctors find, name and understand cancers. The lab also builds large general-purpose models that learn from tissue images together with medical text and molecular data.",
+    "affiliation_url": "https://datascience.harvard.edu/directory/faisal-mahmood/",
+    "settings": [
+     "stained glass workshop",
+     "jigsaw puzzle floor",
+     "fairground",
+     "board game seen from above",
+     "coral reef",
+     "underground cave with crystals"
+    ],
+    "papers": [
+     {
+      "key": "harvard-mahmood-1",
+      "title": "Data-efficient and weakly supervised computational pathology on whole-slide images",
+      "authors": "Ming Y. Lu, Drew F. K. Williamson, Tiffany Y. Chen, Richard J. Chen, Matteo Barbieri, Faisal Mahmood",
+      "position": "last",
+      "venue": "Nature Biomedical Engineering",
+      "year": 2021,
+      "citations": 3352,
+      "landing_url": "https://www.nature.com/articles/s41551-020-00682-w",
+      "pdf_url": "https://arxiv.org/pdf/2004.09666"
+     },
+     {
+      "key": "harvard-mahmood-2",
+      "title": "Towards a general-purpose foundation model for computational pathology",
+      "authors": "Richard J. Chen, Tong Ding, Ming Y. Lu, Drew F. K. Williamson, Guillaume Jaume, Andrew H. Song, Faisal Mahmood, et al.",
+      "position": "last",
+      "venue": "Nature Medicine",
+      "year": 2024,
+      "citations": 3134,
+      "landing_url": "https://www.nature.com/articles/s41591-024-02857-3",
+      "pdf_url": "https://arxiv.org/pdf/2308.15474"
+     }
+    ]
+   }
+  ]
+ },
+ "texas-am": {
+  "slug": "texas-am",
+  "name": "Texas A&M University",
+  "short": "Texas A&M",
+  "name_lines": "Texas A&M\nUniversity",
+  "palette": "sunflower",
+  "professors": [
+   {
+    "name": "Shuiwang Ji",
+    "role": "Professor and Truchard Family Endowed Chair, Department of Computer Science & Engineering",
+    "university": "Texas A&M University",
+    "slug": "texas-am",
+    "palette": "sunflower",
+    "field": "graph learning, AI for science",
+    "works_on": "Ji builds neural networks for data made of connected items, such as molecules or social links, and for predicting how atoms, materials and fluids behave. Ji also directs RAISE, the Texas A&M initiative that connects core AI research with science and engineering.",
+    "affiliation_url": "https://engineering.tamu.edu/cse/profiles/Ji-Shuiwang.html",
+    "settings": [
+     "fairground",
+     "fossil museum",
+     "jigsaw puzzle floor",
+     "swimming pool",
+     "frozen lake",
+     "relay race track"
+    ],
+    "papers": [
+     {
+      "key": "texas-am-ji-1",
+      "title": "3D Convolutional Neural Networks for Human Action Recognition",
+      "authors": "Shuiwang Ji, Wei Xu, Ming Yang, Kai Yu",
+      "position": "first",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 35, no. 1 (earlier version at ICML 2010)",
+      "year": 2013,
+      "citations": 7062,
+      "landing_url": "https://doi.org/10.1109/TPAMI.2012.59",
+      "pdf_url": "https://users.eecs.northwestern.edu/~mya671/mypapers/TPAMI13_Ji_Xu_Yang_Yu.pdf"
+     },
+     {
+      "key": "texas-am-ji-2",
+      "title": "Graph U-Nets",
+      "authors": "Hongyang Gao, Shuiwang Ji",
+      "position": "last",
+      "venue": "International Conference on Machine Learning (ICML 2019)",
+      "year": 2019,
+      "citations": 1007,
+      "landing_url": "https://proceedings.mlr.press/v97/gao19a.html",
+      "pdf_url": "https://proceedings.mlr.press/v97/gao19a/gao19a.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Wenping Wang",
+    "role": "Professor, Department of Computer Science & Engineering",
+    "university": "Texas A&M University",
+    "slug": "texas-am",
+    "palette": "sunflower",
+    "field": "3D reconstruction and generation",
+    "works_on": "Wang teaches computers to recover the 3D shape of real objects from ordinary photos. Wang's group also generates full 3D models from a single picture, building on long experience in geometry and computer graphics.",
+    "affiliation_url": "https://engineering.tamu.edu/cse/profiles/Wang-Wenping.html",
+    "settings": [
+     "kaleidoscope",
+     "kite festival",
+     "swimming pool",
+     "stained glass workshop",
+     "snowy mountain climb",
+     "pottery studio"
+    ],
+    "papers": [
+     {
+      "key": "texas-am-wang-1",
+      "title": "NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction",
+      "authors": "Peng Wang, Lingjie Liu, Yuan Liu, Christian Theobalt, Taku Komura, Wenping Wang",
+      "position": "last",
+      "venue": "Conference on Neural Information Processing Systems (NeurIPS 2021)",
+      "year": 2021,
+      "citations": 2784,
+      "landing_url": "https://proceedings.neurips.cc/paper/2021/hash/e41e164f7485ec4a28741a2d0ea41c74-Abstract.html",
+      "pdf_url": "https://arxiv.org/pdf/2106.10689"
+     },
+     {
+      "key": "texas-am-wang-2",
+      "title": "Wonder3D: Single Image to 3D using Cross-Domain Diffusion",
+      "authors": "Xiaoxiao Long, Yuan-Chen Guo, Cheng Lin, Yuan Liu, Zhiyang Dou, Lingjie Liu, Yuexin Ma, Song-Hai Zhang, Marc Habermann, Christian Theobalt, Wenping Wang",
+      "position": "last",
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024)",
+      "year": 2024,
+      "citations": 1111,
+      "landing_url": "https://arxiv.org/abs/2310.15008",
+      "pdf_url": "https://arxiv.org/pdf/2310.15008"
+     }
+    ]
+   }
+  ]
+ },
+ "florida": {
+  "slug": "florida",
+  "name": "University of Florida",
+  "short": "Florida",
+  "name_lines": "University\nof Florida",
+  "palette": "lagoon",
+  "professors": [
+   {
+    "name": "Yonghui Wu",
+    "role": "Professor with tenure, Department of Health Outcomes & Biomedical Informatics, College of Medicine; Chief Data Scientist and Director of Natural Language Processing at UF's Clinical and Translational Science Institute",
+    "university": "University of Florida",
+    "slug": "florida",
+    "palette": "lagoon",
+    "field": "medical language models",
+    "works_on": "Wu builds large language models that read and write medical text, so that useful facts buried in doctors' notes can be found by computer. The best-known result is GatorTron, a family of hospital language models trained on UF's own supercomputer together with NVIDIA.",
+    "affiliation_url": "https://hobi.med.ufl.edu/profile/wu-yonghui/",
+    "settings": [
+     "treehouse",
+     "pirate ship and treasure map",
+     "waterfall",
+     "ski slope",
+     "tennis court",
+     "sailing race"
+    ],
+    "papers": [
+     {
+      "key": "florida-wu-1",
+      "title": "A large language model for electronic health records",
+      "authors": "Xi Yang, Aokun Chen, Nima PourNejatian, Hoo Chang Shin, Kaleb E. Smith, Christopher Parisien, Yonghui Wu, et al.",
+      "position": "last (19th of 19) and corresponding author",
+      "venue": "npj Digital Medicine",
+      "year": 2022,
+      "citations": 1594,
+      "landing_url": "https://www.nature.com/articles/s41746-022-00742-2",
+      "pdf_url": "https://www.nature.com/articles/s41746-022-00742-2.pdf"
+     },
+     {
+      "key": "florida-wu-2",
+      "title": "A study of generative large language model for medical research and healthcare",
+      "authors": "Cheng Peng, Xi Yang, Aokun Chen, Kaleb E. Smith, Nima PourNejatian, Anthony B. Costa, Yonghui Wu, et al.",
+      "position": "last (19th of 19) and corresponding author",
+      "venue": "npj Digital Medicine",
+      "year": 2023,
+      "citations": 664,
+      "landing_url": "https://www.nature.com/articles/s41746-023-00958-w",
+      "pdf_url": "https://www.nature.com/articles/s41746-023-00958-w.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Md Jahidul Islam",
+    "role": "Yangbin Wang Rising Star Endowed Assistant Professor, Department of Electrical & Computer Engineering; director of the RoboPI Laboratory",
+    "university": "University of Florida",
+    "slug": "florida",
+    "palette": "lagoon",
+    "field": "underwater robot vision",
+    "works_on": "Islam teaches underwater robots to see through murky, colour-distorted water so they can navigate, inspect and explore. The lab also works on underwater cave exploration, monitoring sea life, and protecting data centres placed under the sea.",
+    "affiliation_url": "https://ece.ufl.edu/people/directory/name/md-jahidul-islam/",
+    "settings": [
+     "submarine",
+     "jungle trail",
+     "bakery",
+     "river with many bridges",
+     "snowy mountain climb",
+     "pottery studio"
+    ],
+    "papers": [
+     {
+      "key": "florida-islam-1",
+      "title": "Fast Underwater Image Enhancement for Improved Visual Perception",
+      "authors": "Md Jahidul Islam, Youya Xia, Junaed Sattar",
+      "position": "first",
+      "venue": "IEEE Robotics and Automation Letters",
+      "year": 2020,
+      "citations": 2071,
+      "landing_url": "https://doi.org/10.1109/LRA.2020.2974710",
+      "pdf_url": "https://arxiv.org/pdf/1903.09766"
+     },
+     {
+      "key": "florida-islam-2",
+      "title": "Semantic Segmentation of Underwater Imagery: Dataset and Benchmark",
+      "authors": "Md Jahidul Islam, Chelsey Edge, Yuyang Xiao, Peigen Luo, Muntaqim Mehtaz, Christopher Morse, Sadman Sakib Enan, Junaed Sattar",
+      "position": "first",
+      "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "year": 2020,
+      "citations": 565,
+      "landing_url": "https://doi.org/10.1109/IROS45743.2020.9340821",
+      "pdf_url": "https://arxiv.org/pdf/2004.01241"
+     }
+    ]
+   }
+  ]
+ },
+ "vermont": {
+  "slug": "vermont",
+  "name": "University of Vermont",
+  "short": "Vermont",
+  "name_lines": "University\nof Vermont",
+  "palette": "evergreen",
+  "professors": [
+   {
+    "name": "Josh Bongard",
+    "role": "Professor, Department of Computer Science (the professor's CV also gives the named chair: Cyril G. Veinott Green and Gold Professor)",
+    "university": "University of Vermont",
+    "slug": "vermont",
+    "palette": "evergreen",
+    "field": "evolutionary and living robots",
+    "works_on": "Bongard uses evolution-like computer search to invent robots, body shape included, instead of having people draw them. The same approach has been used to design xenobots, tiny living machines built from frog cells, and to give robots a sense of their own body so they can keep moving after damage.",
+    "affiliation_url": "https://www.uvm.edu/cems/cs/profile/josh-bongard",
+    "settings": [
+     "costume wardrobe",
+     "snow globe",
+     "tide pools",
+     "windmill hill",
+     "ice rink",
+     "bicycle race"
+    ],
+    "papers": [
+     {
+      "key": "vermont-bongard-1",
+      "title": "Automated reverse engineering of nonlinear dynamical systems",
+      "authors": "Josh Bongard, Hod Lipson",
+      "position": "first",
+      "venue": "Proceedings of the National Academy of Sciences (PNAS)",
+      "year": 2007,
+      "citations": 1015,
+      "landing_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1891254/",
+      "pdf_url": "https://meclab.w3.uvm.edu/papers/2007_PNAS_Bongard.pdf"
+     },
+     {
+      "key": "vermont-bongard-2",
+      "title": "Resilient Machines Through Continuous Self-Modeling",
+      "authors": "Josh Bongard, Victor Zykov, Hod Lipson",
+      "position": "first",
+      "venue": "Science",
+      "year": 2006,
+      "citations": 971,
+      "landing_url": "https://doi.org/10.1126/science.1133687",
+      "pdf_url": "https://meclab.w3.uvm.edu/papers/2006_Science_Bongard.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Chris Danforth",
+    "role": "Professor, Department of Mathematics and Statistics; Director, Vermont Advanced Computing Center; Co-Director, Computational Story Lab; Associate Director, Vermont Complex Systems Institute",
+    "university": "University of Vermont",
+    "slug": "vermont",
+    "palette": "evergreen",
+    "field": "language and mood analysis",
+    "works_on": "Danforth uses computers to read the mood of millions of people from the words and photos they share online, and helped build the Hedonometer, a daily happiness meter. Danforth also directs the university's computing centre and leads the federal grant behind its H200 GPU cluster.",
+    "affiliation_url": "https://www.uvm.edu/cems/mathstat/profile/chris-danforth",
+    "settings": [
+     "stained glass workshop",
+     "ski slope",
+     "beehive cutaway",
+     "tennis court",
+     "cable car over a valley",
+     "photo darkroom"
+    ],
+    "papers": [
+     {
+      "key": "vermont-danforth-1",
+      "title": "Temporal Patterns of Happiness and Information in a Global Social Network: Hedonometrics and Twitter",
+      "authors": "Peter Sheridan Dodds, Kameron Decker Harris, Isabel M. Kloumann, Catherine A. Bliss, Christopher M. Danforth",
+      "position": "last",
+      "venue": "PLoS ONE",
+      "year": 2011,
+      "citations": 979,
+      "landing_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026752",
+      "pdf_url": "https://arxiv.org/pdf/1101.5120"
+     },
+     {
+      "key": "vermont-danforth-2",
+      "title": "Instagram photos reveal predictive markers of depression",
+      "authors": "Andrew G. Reece, Christopher M. Danforth",
+      "position": "last",
+      "venue": "EPJ Data Science",
+      "year": 2017,
+      "citations": 713,
+      "landing_url": "https://doi.org/10.1140/epjds/s13688-017-0110-z",
+      "pdf_url": "https://arxiv.org/pdf/1608.03282"
+     }
+    ]
+   }
+  ]
+ },
+ "princeton": {
+  "slug": "princeton",
+  "name": "Princeton University",
+  "short": "Princeton",
+  "name_lines": "Princeton\nUniversity",
+  "palette": "marigold",
+  "professors": [
+   {
+    "name": "Karthik Narasimhan",
+    "role": "Associate Professor, Department of Computer Science; also Associate Director of Princeton Language and Intelligence (PLI's own leadership page calls the post Acting Director)",
+    "university": "Princeton University",
+    "slug": "princeton",
+    "palette": "marigold",
+    "field": "AI language agents",
+    "works_on": "Narasimhan builds AI agents: programs based on language models that plan, use tools and carry out real jobs such as fixing software or shopping on a website. The same group also makes public tests that show how well these agents really work.",
+    "affiliation_url": "https://www.cs.princeton.edu/people/profile/karthikn",
+    "settings": [
+     "fairground",
+     "map room",
+     "railway yard",
+     "radio studio",
+     "board game seen from above",
+     "snowy mountain climb"
+    ],
+    "papers": [
+     {
+      "key": "princeton-narasimhan-1",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "authors": "Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan",
+      "position": "last",
+      "venue": "NeurIPS 2023",
+      "year": 2023,
+      "citations": 9550,
+      "landing_url": "https://arxiv.org/abs/2305.10601",
+      "pdf_url": "https://arxiv.org/pdf/2305.10601"
+     },
+     {
+      "key": "princeton-narasimhan-2",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "authors": "Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, Karthik Narasimhan",
+      "position": "last",
+      "venue": "ICLR 2024",
+      "year": 2024,
+      "citations": 3823,
+      "landing_url": "https://arxiv.org/abs/2310.06770",
+      "pdf_url": "https://arxiv.org/pdf/2310.06770"
+     }
+    ]
+   },
+   {
+    "name": "Peter Henderson",
+    "role": "Assistant Professor, Department of Computer Science and School of Public and International Affairs; leads the POLARIS Lab",
+    "university": "Princeton University",
+    "slug": "princeton",
+    "palette": "marigold",
+    "field": "AI safety, law and policy",
+    "works_on": "Henderson, who trained in both computer science and law, studies how to make AI systems safe, dependable and useful to the public. The work covers reinforcement learning (learning by trial and error), keeping chatbots from being misused, and rules for AI.",
+    "affiliation_url": "https://www.cs.princeton.edu/people/profile/ph4162",
+    "settings": [
+     "waterfall",
+     "giant domino run",
+     "car workshop",
+     "mine tunnel",
+     "toy factory",
+     "underground cave with crystals"
+    ],
+    "papers": [
+     {
+      "key": "princeton-henderson-1",
+      "title": "Deep Reinforcement Learning That Matters",
+      "authors": "Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup, David Meger",
+      "position": "joint first",
+      "venue": "AAAI 2018",
+      "year": 2018,
+      "citations": 2888,
+      "landing_url": "https://arxiv.org/abs/1709.06560",
+      "pdf_url": "https://arxiv.org/pdf/1709.06560"
+     },
+     {
+      "key": "princeton-henderson-2",
+      "title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+      "authors": "Xiangyu Qi, Yi Zeng, Tinghao Xie, Pin-Yu Chen, Ruoxi Jia, Prateek Mittal, Peter Henderson",
+      "position": "joint senior",
+      "venue": "ICLR 2024",
+      "year": 2024,
+      "citations": 1915,
+      "landing_url": "https://arxiv.org/abs/2310.03693",
+      "pdf_url": "https://arxiv.org/pdf/2310.03693"
+     }
+    ]
+   }
+  ]
+ },
+ "nyu": {
+  "slug": "nyu",
+  "name": "New York University",
+  "short": "NYU",
+  "name_lines": "New York\nUniversity",
+  "palette": "violet-gold",
+  "professors": [
+   {
+    "name": "Yann LeCun",
+    "role": "Jacob T. Schwartz Professor of Computer Science, Data Science, Neural Science, and Electrical and Computer Engineering; Co-Director of the NYU AI Institute",
+    "university": "New York University",
+    "slug": "nyu",
+    "palette": "violet-gold",
+    "field": "computer vision and deep learning",
+    "works_on": "LeCun builds neural networks that learn to understand pictures and video, starting with the convolutional networks that first learned to read handwriting. Recent work is on 'world models': AI that learns how the world behaves by watching it, so that it can predict and plan.",
+    "affiliation_url": "https://courant.nyu.edu/dynamic/people/profiles/lecun-yann/",
+    "settings": [
+     "airport control tower",
+     "science fair",
+     "bank vault",
+     "bicycle race",
+     "snowy mountain climb",
+     "tennis court"
+    ],
+    "papers": [
+     {
+      "key": "nyu-lecun-1",
+      "title": "Gradient-Based Learning Applied to Document Recognition",
+      "authors": "Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner",
+      "position": "first",
+      "venue": "Proceedings of the IEEE",
+      "year": 1998,
+      "citations": 77435,
+      "landing_url": "https://doi.org/10.1109/5.726791",
+      "pdf_url": "http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf"
+     },
+     {
+      "key": "nyu-lecun-2",
+      "title": "Backpropagation Applied to Handwritten Zip Code Recognition",
+      "authors": "Yann LeCun, Bernhard E. Boser, John S. Denker, D. Henderson, Richard E. Howard, W. Hubbard, Lawrence D. Jackel",
+      "position": "first",
+      "venue": "Neural Computation",
+      "year": 1989,
+      "citations": 15942,
+      "landing_url": "https://doi.org/10.1162/neco.1989.1.4.541",
+      "pdf_url": "http://yann.lecun.com/exdb/publis/pdf/lecun-89e.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Eric Karl Oermann",
+    "role": "Associate Professor of Neurosurgery and of Radiology, NYU Grossman School of Medicine; Director of the Health AI Research Lab, NYU Langone Health",
+    "university": "New York University",
+    "slug": "nyu",
+    "palette": "violet-gold",
+    "field": "AI for medicine",
+    "works_on": "Oermann is a practising neurosurgeon who builds AI that reads doctors' notes and medical scans to help hospitals predict what will happen to patients. The lab also studies how medical AI goes wrong, for example at a new hospital or after being fed false information.",
+    "affiliation_url": "https://nyulangone.org/doctors/1235498403/eric-k-oermann",
+    "settings": [
+     "map room",
+     "ski slope",
+     "ice rink",
+     "radio studio",
+     "space station",
+     "railway yard"
+    ],
+    "papers": [
+     {
+      "key": "nyu-oermann-1",
+      "title": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study",
+      "authors": "John R. Zech, Marcus A. Badgeley, Manway Liu, Anthony B. Costa, Joseph J. Titano, Eric Karl Oermann",
+      "position": "last",
+      "venue": "PLOS Medicine",
+      "year": 2018,
+      "citations": 2786,
+      "landing_url": "https://doi.org/10.1371/journal.pmed.1002683",
+      "pdf_url": "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1002683&type=printable"
+     },
+     {
+      "key": "nyu-oermann-2",
+      "title": "Health system-scale language models are all-purpose prediction engines",
+      "authors": "Lavender Yao Jiang, Xujin Chris Liu, Nima Pour Nejatian, Mustafa Nasir-Moin, Duo Wang, Anas Abidin, Eric Karl Oermann, et al.",
+      "position": "last",
+      "venue": "Nature",
+      "year": 2023,
+      "citations": 669,
+      "landing_url": "https://www.nature.com/articles/s41586-023-06160-y",
+      "pdf_url": "https://www.nature.com/articles/s41586-023-06160-y.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "yale": {
+  "slug": "yale",
+  "name": "Yale University",
+  "short": "Yale",
+  "name_lines": "Yale\nUniversity",
+  "palette": "cobalt",
+  "professors": [
+   {
+    "name": "Arman Cohan",
+    "role": "Assistant Professor of Computer Science, Yale University; leads the Yale NLP Lab",
+    "university": "Yale University",
+    "slug": "yale",
+    "palette": "cobalt",
+    "field": "natural language processing",
+    "works_on": "Works on language models, the technology behind chatbots, with a focus on long and expert text such as scientific papers. The Yale NLP Lab also studies how to test these models and when their answers can be trusted.",
+    "affiliation_url": "https://engineering.yale.edu/research-and-faculty/faculty-directory/arman-cohan",
+    "settings": [
+     "river with many bridges",
+     "cargo plane",
+     "garden maze",
+     "quilt workshop",
+     "ice rink",
+     "kaleidoscope"
+    ],
+    "papers": [
+     {
+      "key": "yale-cohan-1",
+      "title": "Longformer: The Long-Document Transformer",
+      "authors": "Iz Beltagy, Matthew E. Peters, Arman Cohan",
+      "position": "joint first",
+      "venue": "arXiv preprint",
+      "year": 2020,
+      "citations": 8357,
+      "landing_url": "https://arxiv.org/abs/2004.05150",
+      "pdf_url": "https://arxiv.org/pdf/2004.05150"
+     },
+     {
+      "key": "yale-cohan-2",
+      "title": "SciBERT: A Pretrained Language Model for Scientific Text",
+      "authors": "Iz Beltagy, Kyle Lo, Arman Cohan",
+      "position": "last",
+      "venue": "EMNLP-IJCNLP",
+      "year": 2019,
+      "citations": 4586,
+      "landing_url": "https://aclanthology.org/D19-1371/",
+      "pdf_url": "https://aclanthology.org/D19-1371.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Rex Ying",
+    "role": "Assistant Professor of Computer Science, Yale University (listed as Rex (Zhitao) Ying)",
+    "university": "Yale University",
+    "slug": "yale",
+    "palette": "cobalt",
+    "field": "graph neural networks",
+    "works_on": "Works on AI that learns from graphs, meaning data made of things and the links between them, such as social networks, molecules or shopping records. The lab also builds smaller, easier-to-explain foundation models that store data in curved spaces instead of flat ones.",
+    "affiliation_url": "https://engineering.yale.edu/research-and-faculty/faculty-directory/rex-zhitao-ying",
+    "settings": [
+     "ant colony cutaway",
+     "recycling plant",
+     "stained glass workshop",
+     "busy restaurant",
+     "time capsule attic",
+     "snowy mountain climb"
+    ],
+    "papers": [
+     {
+      "key": "yale-ying-1",
+      "title": "Inductive Representation Learning on Large Graphs",
+      "authors": "William L. Hamilton, Rex Ying, Jure Leskovec",
+      "position": "joint first",
+      "venue": "NeurIPS",
+      "year": 2017,
+      "citations": 25752,
+      "landing_url": "https://arxiv.org/abs/1706.02216",
+      "pdf_url": "https://arxiv.org/pdf/1706.02216"
+     },
+     {
+      "key": "yale-ying-2",
+      "title": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems",
+      "authors": "Rex Ying, Ruining He, Kaifeng Chen, Pong Eksombatchai, William L. Hamilton, Jure Leskovec",
+      "position": "first",
+      "venue": "KDD",
+      "year": 2018,
+      "citations": 5065,
+      "landing_url": "https://arxiv.org/abs/1806.01973",
+      "pdf_url": "https://arxiv.org/pdf/1806.01973"
+     }
+    ]
+   }
+  ]
+ },
+ "johns-hopkins": {
+  "slug": "johns-hopkins",
+  "name": "Johns Hopkins University",
+  "short": "Johns Hopkins",
+  "name_lines": "Johns Hopkins\nUniversity",
+  "palette": "ocean-deep",
+  "professors": [
+   {
+    "name": "Sanjeev Khudanpur",
+    "role": "Associate Professor, Department of Electrical and Computer Engineering, with a secondary appointment in Computer Science",
+    "university": "Johns Hopkins University",
+    "slug": "johns-hopkins",
+    "palette": "ocean-deep",
+    "field": "speech and speaker recognition",
+    "works_on": "Khudanpur works on getting computers to turn speech into text, recognise who is talking, and cope with several people talking at once. Khudanpur also studies the language models that help such systems guess which words come next.",
+    "affiliation_url": "https://www.cs.jhu.edu/people/cs-affiliates/joint-and-secondary-faculty/",
+    "settings": [
+     "jigsaw puzzle floor",
+     "map room",
+     "beehive cutaway",
+     "magic show",
+     "sailing race",
+     "ant colony cutaway"
+    ],
+    "papers": [
+     {
+      "key": "johns-hopkins-khudanpur-1",
+      "title": "Librispeech: An ASR corpus based on public domain audio books",
+      "authors": "Vassil Panayotov, Guoguo Chen, Daniel Povey, Sanjeev Khudanpur",
+      "position": "last",
+      "venue": "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) 2015",
+      "year": 2015,
+      "citations": 10159,
+      "landing_url": "https://doi.org/10.1109/ICASSP.2015.7178964",
+      "pdf_url": "https://www.danielpovey.com/files/2015_icassp_librispeech.pdf"
+     },
+     {
+      "key": "johns-hopkins-khudanpur-2",
+      "title": "Recurrent neural network based language model",
+      "authors": "Tomáš Mikolov, Martin Karafiát, Lukáš Burget, Jan \"Honza\" Černocký, Sanjeev Khudanpur",
+      "position": "last",
+      "venue": "Interspeech 2010",
+      "year": 2010,
+      "citations": 6854,
+      "landing_url": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html",
+      "pdf_url": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Axel Krieger",
+    "role": "Carol Croft Linde Faculty Scholar and Associate Professor, Department of Mechanical Engineering, with a secondary appointment in Computer Science",
+    "university": "Johns Hopkins University",
+    "slug": "johns-hopkins",
+    "palette": "ocean-deep",
+    "field": "autonomous surgical robots",
+    "works_on": "Krieger builds robots that can carry out parts of an operation on soft tissue by themselves while a person supervises. Recent work teaches these robots by letting them copy recorded demonstrations made by people.",
+    "affiliation_url": "https://www.cs.jhu.edu/people/cs-affiliates/joint-and-secondary-faculty/",
+    "settings": [
+     "football stadium",
+     "spice market",
+     "castle with drawbridge",
+     "desert caravan",
+     "snowy mountain climb",
+     "airport control tower"
+    ],
+    "papers": [
+     {
+      "key": "johns-hopkins-krieger-1",
+      "title": "Autonomous robotic laparoscopic surgery for intestinal anastomosis",
+      "authors": "Hamed Saeidi, Justin D. Opfermann, Michael Kam, Shuwen Wei, Simon Leonard, Michael H. Hsieh, Jin U. Kang, Axel Krieger",
+      "position": "last",
+      "venue": "Science Robotics, vol. 7, no. 62",
+      "year": 2022,
+      "citations": 566,
+      "landing_url": "https://doi.org/10.1126/scirobotics.abj2908",
+      "pdf_url": "https://arxiv.org/pdf/2107.01288"
+     },
+     {
+      "key": "johns-hopkins-krieger-2",
+      "title": "SRT-H: A hierarchical framework for autonomous surgery via language-conditioned imitation learning",
+      "authors": "Ji Woong (Brian) Kim, Juo-Tung Chen, Pascal Hansen, Lucy Xiaoyang Shi, Antony Goldenberg, Samuel Schmidgall, Axel Krieger, et al.",
+      "position": "last",
+      "venue": "Science Robotics, vol. 10, no. 104",
+      "year": 2025,
+      "citations": 267,
+      "landing_url": "https://doi.org/10.1126/scirobotics.adt5254",
+      "pdf_url": "https://arxiv.org/pdf/2505.10251"
+     }
+    ]
+   }
+  ]
+ },
+ "georgia-tech": {
+  "slug": "georgia-tech",
+  "name": "Georgia Institute of Technology",
+  "short": "Georgia Tech",
+  "name_lines": "Georgia Institute\nof Technology",
+  "palette": "mint-morning",
+  "professors": [
+   {
+    "name": "Animesh Garg",
+    "role": "Stephen Fleming Early Career Assistant Professor, School of Interactive Computing, College of Computing",
+    "university": "Georgia Institute of Technology",
+    "slug": "georgia-tech",
+    "palette": "mint-morning",
+    "field": "robot learning",
+    "works_on": "Garg teaches robots to see, plan and handle objects, drawing on trial-and-error learning, videos of people and large AI models. The group also builds robot simulators and aims at uses such as home helpers, automated science labs and surgery.",
+    "affiliation_url": "https://www.cc.gatech.edu/people/animesh-garg",
+    "settings": [
+     "moon base",
+     "garden maze",
+     "space station",
+     "archaeology dig",
+     "beehive cutaway",
+     "big old library"
+    ],
+    "papers": [
+     {
+      "key": "georgia-tech-garg-1",
+      "title": "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models",
+      "authors": "Ishika Singh, Valts Blukis, Arsalan Mousavian, Ankit Goyal, Danfei Xu, Jonathan Tremblay, Dieter Fox, Jesse Thomason, Animesh Garg",
+      "position": "last",
+      "venue": "IEEE International Conference on Robotics and Automation (ICRA) 2023",
+      "year": 2023,
+      "citations": 1779,
+      "landing_url": "https://arxiv.org/abs/2209.11302",
+      "pdf_url": "https://arxiv.org/pdf/2209.11302"
+     },
+     {
+      "key": "georgia-tech-garg-2",
+      "title": "Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments",
+      "authors": "Mayank Mittal, Calvin Yu, Qinxi Yu, Jingzhou Liu, Nikita Rudin, David Hoeller, Animesh Garg, et al.",
+      "position": "last",
+      "venue": "IEEE Robotics and Automation Letters",
+      "year": 2023,
+      "citations": 856,
+      "landing_url": "https://arxiv.org/abs/2301.04195",
+      "pdf_url": "https://arxiv.org/pdf/2301.04195"
+     }
+    ]
+   },
+   {
+    "name": "Santosh Vempala",
+    "role": "Regents' Professor and Frederick Storey II Chair of Computing, School of Computer Science (courtesy posts in Mathematics and in Industrial and Systems Engineering)",
+    "university": "Georgia Institute of Technology",
+    "slug": "georgia-tech",
+    "palette": "mint-morning",
+    "field": "learning theory and algorithms",
+    "works_on": "Vempala studies the mathematics of algorithms: how computers can learn, sample and optimize when data has very many dimensions. Recent work uses that theory to explain why chatbots make things up and to model how networks of brain cells might compute.",
+    "affiliation_url": "https://www.cc.gatech.edu/people/santosh-vempala",
+    "settings": [
+     "marble run",
+     "moon base",
+     "sailing race",
+     "photo darkroom",
+     "dinosaur dig",
+     "telescope hill"
+    ],
+    "papers": [
+     {
+      "key": "georgia-tech-vempala-1",
+      "title": "Evaluating large language models for accuracy incentivizes hallucinations",
+      "authors": "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang",
+      "position": "alphabetical",
+      "venue": "Nature",
+      "year": 2026,
+      "citations": 1130,
+      "landing_url": "https://www.nature.com/articles/s41586-026-10549-w",
+      "pdf_url": "https://www.nature.com/articles/s41586-026-10549-w.pdf"
+     },
+     {
+      "key": "georgia-tech-vempala-2",
+      "title": "On Clusterings: Good, Bad and Spectral",
+      "authors": "Ravi Kannan, Santosh Vempala, Adrian Vetta",
+      "position": "alphabetical",
+      "venue": "Journal of the ACM",
+      "year": 2004,
+      "citations": 964,
+      "landing_url": "https://doi.org/10.1145/990308.990313",
+      "pdf_url": "https://faculty.cc.gatech.edu/~vempala/papers/jacm-spectral.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "stanford": {
+  "slug": "stanford",
+  "name": "Stanford University",
+  "short": "Stanford",
+  "name_lines": "Stanford\nUniversity",
+  "palette": "tangerine",
+  "professors": [
+   {
+    "name": "Chelsea Finn",
+    "role": "Assistant Professor of Computer Science and of Electrical Engineering",
+    "university": "Stanford University",
+    "slug": "stanford",
+    "palette": "tangerine",
+    "field": "robot learning",
+    "works_on": "Finn studies how robots can learn useful skills from data and from their own practice. The lab also looks for ways to help AI models pick up new tasks quickly and follow what people prefer.",
+    "affiliation_url": "https://www.cs.stanford.edu/people/chelsea-finn",
+    "settings": [
+     "harbor with cranes",
+     "dance hall",
+     "fossil museum",
+     "orchard at harvest",
+     "night market",
+     "bakery"
+    ],
+    "papers": [
+     {
+      "key": "stanford-finn-1",
+      "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+      "authors": "Chelsea Finn, Pieter Abbeel, Sergey Levine",
+      "position": "first",
+      "venue": "ICML 2017",
+      "year": 2017,
+      "citations": 16724,
+      "landing_url": "https://proceedings.mlr.press/v70/finn17a.html",
+      "pdf_url": "https://arxiv.org/pdf/1703.03400"
+     },
+     {
+      "key": "stanford-finn-2",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "authors": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn",
+      "position": "last",
+      "venue": "NeurIPS 2023",
+      "year": 2023,
+      "citations": 13911,
+      "landing_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+      "pdf_url": "https://arxiv.org/pdf/2305.18290"
+     }
+    ]
+   },
+   {
+    "name": "Christopher Ré",
+    "role": "Professor of Computer Science",
+    "university": "Stanford University",
+    "slug": "stanford",
+    "palette": "tangerine",
+    "field": "efficient AI systems",
+    "works_on": "Ré works on making AI models faster and cheaper to train and run, often by redesigning the maths to suit the computer chip. The group also invents new kinds of sequence models and writes software that gets more work out of GPUs.",
+    "affiliation_url": "https://www.cs.stanford.edu/people/chris-re",
+    "settings": [
+     "marble run",
+     "bank vault",
+     "city seen from a rooftop",
+     "snowy mountain climb",
+     "ski slope",
+     "pirate ship and treasure map"
+    ],
+    "papers": [
+     {
+      "key": "stanford-re-1",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré",
+      "position": "last",
+      "venue": "NeurIPS 2022",
+      "year": 2022,
+      "citations": 7403,
+      "landing_url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html",
+      "pdf_url": "https://arxiv.org/pdf/2205.14135"
+     },
+     {
+      "key": "stanford-re-2",
+      "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+      "authors": "Albert Gu, Karan Goel, Christopher Ré",
+      "position": "last",
+      "venue": "ICLR 2022",
+      "year": 2022,
+      "citations": 5681,
+      "landing_url": "https://arxiv.org/abs/2111.00396",
+      "pdf_url": "https://arxiv.org/pdf/2111.00396"
+     }
+    ]
+   }
+  ]
+ },
+ "indiana": {
+  "slug": "indiana",
+  "name": "Indiana University",
+  "short": "Indiana",
+  "name_lines": "Indiana\nUniversity",
+  "palette": "peach-sky",
+  "professors": [
+   {
+    "name": "Spyridon Bakas",
+    "role": "Associate Professor of Pathology and Laboratory Medicine, Director of the Division of Computational Pathology and Director of the Research Center for Federated Learning in Medicine, IU School of Medicine (Indianapolis)",
+    "university": "Indiana University",
+    "slug": "indiana",
+    "palette": "peach-sky",
+    "field": "medical imaging AI",
+    "works_on": "Builds and tests AI that finds and measures brain tumors in medical scans and tissue slides. Also leads projects that let hospitals train one shared AI model without handing over their patients' records.",
+    "affiliation_url": "https://medicine.iu.edu/faculty/64865/bakas-spyridon",
+    "settings": [
+     "painter's studio",
+     "zoo",
+     "busy restaurant",
+     "ice rink",
+     "lighthouse coast",
+     "relay race track"
+    ],
+    "papers": [
+     {
+      "key": "indiana-bakas-1",
+      "title": "Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features",
+      "authors": "Spyridon Bakas, Hamed Akbari, Aristeidis Sotiras, Michel Bilello, Martin Rozycki, Justin S. Kirby, John B. Freymann, Keyvan Farahani, Christos Davatzikos",
+      "position": "first",
+      "venue": "Scientific Data",
+      "year": 2017,
+      "citations": 3943,
+      "landing_url": "https://doi.org/10.1038/sdata.2017.117",
+      "pdf_url": "https://www.nature.com/articles/sdata2017117.pdf"
+     },
+     {
+      "key": "indiana-bakas-2",
+      "title": "Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge",
+      "authors": "Spyridon Bakas, Mauricio Reyes, Andras Jakab, Stefan Bauer, Markus Rempfler, Alessandro Crimi, et al.",
+      "position": "first",
+      "venue": "arXiv preprint (report of the BraTS challenge)",
+      "year": 2018,
+      "citations": 2993,
+      "landing_url": "https://arxiv.org/abs/1811.02629",
+      "pdf_url": "https://arxiv.org/pdf/1811.02629"
+     }
+    ]
+   },
+   {
+    "name": "Filippo Menczer",
+    "role": "Luddy Distinguished Professor of Informatics and Computer Science, and Director of the Observatory on Social Media, Luddy School of Informatics, Computing, and Engineering (Bloomington)",
+    "university": "Indiana University",
+    "slug": "indiana",
+    "palette": "peach-sky",
+    "field": "spotting bots and misinformation",
+    "works_on": "Studies how false stories and fake accounts spread on social media, and builds public tools that use machine learning to spot them. Directs Indiana University's Observatory on Social Media, home of the Botometer bot checker.",
+    "affiliation_url": "https://luddy.iu.edu/people/menczer-filippo.html",
+    "settings": [
+     "photo darkroom",
+     "bicycle race",
+     "carousel",
+     "archaeology dig",
+     "magic show",
+     "stained glass workshop"
+    ],
+    "papers": [
+     {
+      "key": "indiana-menczer-1",
+      "title": "The spread of low-credibility content by social bots",
+      "authors": "Chengcheng Shao, Giovanni Luca Ciampaglia, Onur Varol, Kai-Cheng Yang, Alessandro Flammini, Filippo Menczer",
+      "position": "last",
+      "venue": "Nature Communications",
+      "year": 2018,
+      "citations": 2113,
+      "landing_url": "https://doi.org/10.1038/s41467-018-06930-7",
+      "pdf_url": "https://www.nature.com/articles/s41467-018-06930-7.pdf"
+     },
+     {
+      "key": "indiana-menczer-2",
+      "title": "BotOrNot: A System to Evaluate Social Bots",
+      "authors": "Clayton A. Davis, Onur Varol, Emilio Ferrara, Alessandro Flammini, Filippo Menczer",
+      "position": "last",
+      "venue": "WWW 2016 Companion",
+      "year": 2016,
+      "citations": 1051,
+      "landing_url": "https://arxiv.org/abs/1602.00975",
+      "pdf_url": "https://arxiv.org/pdf/1602.00975"
+     }
+    ]
+   }
+  ]
+ },
+ "utah": {
+  "slug": "utah",
+  "name": "University of Utah",
+  "short": "Utah",
+  "name_lines": "University\nof Utah",
+  "palette": "canyon",
+  "professors": [
+   {
+    "name": "Vivek Srikumar",
+    "role": "Professor and Associate Director for AI Outreach, Kahlert School of Computing; co-leads the Utah NLP group",
+    "university": "University of Utah",
+    "slug": "utah",
+    "palette": "canyon",
+    "field": "natural language processing",
+    "works_on": "Srikumar studies how to build dependable language AI when data or hardware is limited, often by mixing neural networks with human knowledge and logic. Projects include tools for mental-health support, AI for many languages, and tests that show where models fail.",
+    "affiliation_url": "https://www.cs.utah.edu/srikumar-vivek/",
+    "settings": [
+     "castle with drawbridge",
+     "time capsule attic",
+     "snowy mountain climb",
+     "school bus trip",
+     "cutaway apartment building",
+     "busy restaurant"
+    ],
+    "papers": [
+     {
+      "key": "utah-srikumar-1",
+      "title": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning",
+      "authors": "Min Du, Feifei Li, Guineng Zheng, Vivek Srikumar",
+      "position": "last",
+      "venue": "ACM Conference on Computer and Communications Security (CCS) 2017",
+      "year": 2017,
+      "citations": 3021,
+      "landing_url": "https://doi.org/10.1145/3133956.3134015",
+      "pdf_url": "https://acmccs.github.io/papers/p1285-duA.pdf"
+     },
+     {
+      "key": "utah-srikumar-2",
+      "title": "ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars",
+      "authors": "Ali Shafiee, Anirban Nag, Naveen Muralimanohar, Rajeev Balasubramonian, John Paul Strachan, Miao Hu, R. Stanley Williams, Vivek Srikumar",
+      "position": "last",
+      "venue": "International Symposium on Computer Architecture (ISCA) 2016",
+      "year": 2016,
+      "citations": 1682,
+      "landing_url": "https://doi.org/10.1109/ISCA.2016.12",
+      "pdf_url": "https://users.cs.utah.edu/~rajeev/pubs/isca16.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Kenneth Marino",
+    "role": "Assistant Professor, Kahlert School of Computing; leads the SPARK Lab",
+    "university": "University of Utah",
+    "slug": "utah",
+    "palette": "canyon",
+    "field": "vision-and-language AI",
+    "works_on": "Marino works on AI that combines seeing, reading and acting, such as systems that answer questions about a picture using outside knowledge. The SPARK Lab now builds agents that use websites, work with robots and keep learning from experience.",
+    "affiliation_url": "https://www.cs.utah.edu/marino-kenneth/",
+    "settings": [
+     "treehouse",
+     "playground",
+     "science fair",
+     "cable car over a valley",
+     "climbing wall",
+     "origami table"
+    ],
+    "papers": [
+     {
+      "key": "utah-marino-1",
+      "title": "OK-VQA: A Visual Question Answering Benchmark Requiring External Knowledge",
+      "authors": "Kenneth Marino, Mohammad Rastegari, Ali Farhadi, Roozbeh Mottaghi",
+      "position": "first",
+      "venue": "CVPR 2019",
+      "year": 2019,
+      "citations": 2019,
+      "landing_url": "https://arxiv.org/abs/1906.00067",
+      "pdf_url": "https://arxiv.org/pdf/1906.00067"
+     },
+     {
+      "key": "utah-marino-2",
+      "title": "The More You Know: Using Knowledge Graphs for Image Classification",
+      "authors": "Kenneth Marino, Ruslan Salakhutdinov, Abhinav Gupta",
+      "position": "first",
+      "venue": "CVPR 2017",
+      "year": 2017,
+      "citations": 353,
+      "landing_url": "https://arxiv.org/abs/1612.04844",
+      "pdf_url": "https://arxiv.org/pdf/1612.04844"
+     }
+    ]
+   }
+  ]
+ },
+ "purdue": {
+  "slug": "purdue",
+  "name": "Purdue University",
+  "short": "Purdue",
+  "name_lines": "Purdue\nUniversity",
+  "palette": "copper",
+  "professors": [
+   {
+    "name": "Kaushik Roy",
+    "role": "Edward G. Tiedemann Jr. Distinguished Professor of Electrical and Computer Engineering; director of Purdue's Institute of Chips and AI",
+    "university": "Purdue University",
+    "slug": "purdue",
+    "palette": "copper",
+    "field": "brain-inspired AI and chips",
+    "works_on": "Kaushik Roy designs brain-inspired AI: networks whose artificial neurons send short on-off spikes only when needed, and chips that keep memory and computing close together to save energy. Roy's lab tests these ideas on machines such as small drones that must see and steer on very little power.",
+    "affiliation_url": "https://engineering.purdue.edu/ECE/People/ptProfile?resource_id=3085",
+    "settings": [
+     "busy restaurant",
+     "bank vault",
+     "fairground",
+     "rainforest canopy walk",
+     "quilt workshop",
+     "tide pools"
+    ],
+    "papers": [
+     {
+      "key": "purdue-roy-1",
+      "title": "Going Deeper in Spiking Neural Networks: VGG and Residual Architectures",
+      "authors": "Abhronil Sengupta, Yuting Ye, Robert Wang, Chiao Liu, Kaushik Roy",
+      "position": "last",
+      "venue": "Frontiers in Neuroscience",
+      "year": 2019,
+      "citations": 1531,
+      "landing_url": "https://doi.org/10.3389/fnins.2019.00095",
+      "pdf_url": "https://arxiv.org/pdf/1802.02627"
+     },
+     {
+      "key": "purdue-roy-2",
+      "title": "DIET-SNN: A Low-Latency Spiking Neural Network With Direct Input Encoding and Leakage and Threshold Optimization",
+      "authors": "Nitin Rathi, Kaushik Roy",
+      "position": "last",
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "year": 2021,
+      "citations": 631,
+      "landing_url": "https://doi.org/10.1109/TNNLS.2021.3111897",
+      "pdf_url": "https://arxiv.org/pdf/2008.03658"
+     }
+    ]
+   },
+   {
+    "name": "Ming Yin",
+    "role": "Associate Professor of Computer Science",
+    "university": "Purdue University",
+    "slug": "purdue",
+    "palette": "copper",
+    "field": "human-AI interaction",
+    "works_on": "Ming Yin studies how people and AI make decisions together, including when people trust a model too much or too little. Yin runs large online experiments with real people and uses the results to design AI helpers that people can understand and use well.",
+    "affiliation_url": "https://www.cs.purdue.edu/people/faculty/mingyin.html",
+    "settings": [
+     "science fair",
+     "jungle trail",
+     "post office sorting room",
+     "car workshop",
+     "waterfall",
+     "garden maze"
+    ],
+    "papers": [
+     {
+      "key": "purdue-yin-1",
+      "title": "Understanding the Effect of Accuracy on Trust in Machine Learning Models",
+      "authors": "Ming Yin, Jennifer Wortman Vaughan, Hanna Wallach",
+      "position": "first",
+      "venue": "ACM CHI Conference on Human Factors in Computing Systems (CHI)",
+      "year": 2019,
+      "citations": 868,
+      "landing_url": "https://doi.org/10.1145/3290605.3300509",
+      "pdf_url": "https://mingyin.org/paper/CHI-19/accuracy.pdf"
+     },
+     {
+      "key": "purdue-yin-2",
+      "title": "Are Explanations Helpful? A Comparative Study of the Effects of Explanations in AI-Assisted Decision-Making",
+      "authors": "Xinru Wang, Ming Yin",
+      "position": "last",
+      "venue": "ACM Conference on Intelligent User Interfaces (IUI)",
+      "year": 2021,
+      "citations": 598,
+      "landing_url": "https://doi.org/10.1145/3397481.3450650",
+      "pdf_url": "https://mingyin.org/paper/IUI-21/iui21.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "penn": {
+  "slug": "penn",
+  "name": "University of Pennsylvania",
+  "short": "Penn",
+  "name_lines": "University\nof Pennsylvania",
+  "palette": "candy",
+  "professors": [
+   {
+    "name": "Eric Wong",
+    "role": "Assistant Professor, Department of Computer and Information Science",
+    "university": "University of Pennsylvania",
+    "slug": "penn",
+    "palette": "candy",
+    "field": "AI safety and robustness",
+    "works_on": "Wong studies how AI systems can be tricked or go wrong, and builds methods that make them safer and easier to explain. The group also works with surgeons and cosmologists, so that real experts can check what an AI system has learned.",
+    "affiliation_url": "https://directory.engineering.upenn.edu/eric-wong/",
+    "settings": [
+     "kite festival",
+     "big old library",
+     "railway yard",
+     "underground cave with crystals",
+     "spice market",
+     "archaeology dig"
+    ],
+    "papers": [
+     {
+      "key": "penn-wong-1",
+      "title": "Jailbreaking Black Box Large Language Models in Twenty Queries",
+      "authors": "Patrick Chao, Alexander Robey, Edgar Dobriban, Hamed Hassani, George J. Pappas, Eric Wong",
+      "position": "last",
+      "venue": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML) 2025; first posted on arXiv in October 2023",
+      "year": 2025,
+      "citations": 2141,
+      "landing_url": "https://arxiv.org/abs/2310.08419",
+      "pdf_url": "https://arxiv.org/pdf/2310.08419"
+     },
+     {
+      "key": "penn-wong-2",
+      "title": "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models",
+      "authors": "Patrick Chao, Edoardo Debenedetti, Alexander Robey, Maksym Andriushchenko, Francesco Croce, Vikash Sehwag, Edgar Dobriban, Nicolas Flammarion, George J. Pappas, Florian Tramèr, Hamed Hassani, Eric Wong",
+      "position": "last",
+      "venue": "NeurIPS 2024, Datasets and Benchmarks Track",
+      "year": 2024,
+      "citations": 1577,
+      "landing_url": "https://arxiv.org/abs/2404.01318",
+      "pdf_url": "https://arxiv.org/pdf/2404.01318"
+     }
+    ]
+   },
+   {
+    "name": "Antonio Loquercio",
+    "role": "Assistant Professor, Electrical and Systems Engineering (primary), also appointed in Computer and Information Science",
+    "university": "University of Pennsylvania",
+    "slug": "penn",
+    "palette": "candy",
+    "field": "robot learning for drones",
+    "works_on": "Loquercio teaches small drones and other robots to move fast and safely using only the sensors and computers they carry. The robots often learn in simulation first and then move into the real world.",
+    "affiliation_url": "https://directory.engineering.upenn.edu/antonio-loquercio/",
+    "settings": [
+     "painter's studio",
+     "radio studio",
+     "big old library",
+     "castle with drawbridge",
+     "toy factory",
+     "fire station"
+    ],
+    "papers": [
+     {
+      "key": "penn-loquercio-1",
+      "title": "Learning high-speed flight in the wild",
+      "authors": "Antonio Loquercio, Elia Kaufmann, René Ranftl, Matthias Müller, Vladlen Koltun, Davide Scaramuzza",
+      "position": "joint first",
+      "venue": "Science Robotics 6(59)",
+      "year": 2021,
+      "citations": 671,
+      "landing_url": "https://arxiv.org/abs/2110.05113",
+      "pdf_url": "https://arxiv.org/pdf/2110.05113"
+     },
+     {
+      "key": "penn-loquercio-2",
+      "title": "A General Framework for Uncertainty Estimation in Deep Learning",
+      "authors": "Antonio Loquercio, Mattia Segu, Davide Scaramuzza",
+      "position": "joint first",
+      "venue": "IEEE Robotics and Automation Letters 5(2)",
+      "year": 2020,
+      "citations": 467,
+      "landing_url": "https://arxiv.org/abs/1907.06890",
+      "pdf_url": "https://arxiv.org/pdf/1907.06890"
+     }
+    ]
+   }
+  ]
+ },
+ "chicago": {
+  "slug": "chicago",
+  "name": "University of Chicago",
+  "short": "Chicago",
+  "name_lines": "University\nof Chicago",
+  "palette": "orchid",
+  "professors": [
+   {
+    "name": "Ari Holtzman",
+    "role": "Assistant Professor of Computer Science and Data Science, University of Chicago (Department of Computer Science and the Data Science Institute)",
+    "university": "University of Chicago",
+    "slug": "chicago",
+    "palette": "orchid",
+    "field": "text generation with language models",
+    "works_on": "Holtzman studies how language models choose their words and how to make sense of the way they behave. Holtzman proposed nucleus sampling, a way of picking the next word that the university says is used broadly, including in the OpenAI API.",
+    "affiliation_url": "https://datascience.uchicago.edu/about/leadership-staff/",
+    "settings": [
+     "snow globe",
+     "fairground",
+     "lighthouse coast",
+     "kite festival",
+     "garden of giant flowers",
+     "beehive cutaway"
+    ],
+    "papers": [
+     {
+      "key": "chicago-holtzman-1",
+      "title": "The Curious Case of Neural Text Degeneration",
+      "authors": "Ari Holtzman, Jan Buys, Li Du, Maxwell Forbes, Yejin Choi",
+      "position": "first",
+      "venue": "ICLR 2020 (first posted on arXiv in 2019)",
+      "year": 2020,
+      "citations": 5323,
+      "landing_url": "https://arxiv.org/abs/1904.09751",
+      "pdf_url": "https://arxiv.org/pdf/1904.09751"
+     },
+     {
+      "key": "chicago-holtzman-2",
+      "title": "Surface Form Competition: Why the Highest Probability Answer Isn't Always Right",
+      "authors": "Ari Holtzman, Peter West, Vered Shwartz, Yejin Choi, Luke Zettlemoyer",
+      "position": "joint first",
+      "venue": "EMNLP 2021",
+      "year": 2021,
+      "citations": 443,
+      "landing_url": "https://aclanthology.org/2021.emnlp-main.564/",
+      "pdf_url": "https://arxiv.org/pdf/2104.08315"
+     }
+    ]
+   },
+   {
+    "name": "Tian Li",
+    "role": "Assistant Professor of Computer Science and Data Science, University of Chicago (Department of Computer Science and the Data Science Institute)",
+    "university": "University of Chicago",
+    "slug": "chicago",
+    "palette": "orchid",
+    "field": "federated learning",
+    "works_on": "Li studies how to train AI across many separate computers, such as phones, without first gathering everyone's data in one place. Li's group also designs training methods that save memory, computing time and communication, and that keep models fair, private and hard to attack.",
+    "affiliation_url": "https://datascience.uchicago.edu/people/tian-li-2/",
+    "settings": [
+     "fire station",
+     "kaleidoscope",
+     "tide pools",
+     "moon base",
+     "sailing race",
+     "tailor's shop"
+    ],
+    "papers": [
+     {
+      "key": "chicago-li-1",
+      "title": "Federated Optimization in Heterogeneous Networks",
+      "authors": "Tian Li, Anit Kumar Sahu, Manzil Zaheer, Maziar Sanjabi, Ameet Talwalkar, Virginia Smith",
+      "position": "first",
+      "venue": "MLSys 2020 (first posted on arXiv in 2018)",
+      "year": 2020,
+      "citations": 4997,
+      "landing_url": "https://arxiv.org/abs/1812.06127",
+      "pdf_url": "https://arxiv.org/pdf/1812.06127"
+     },
+     {
+      "key": "chicago-li-2",
+      "title": "Ditto: Fair and Robust Federated Learning Through Personalization",
+      "authors": "Tian Li, Shengyuan Hu, Ahmad Beirami, Virginia Smith",
+      "position": "first",
+      "venue": "ICML 2021",
+      "year": 2021,
+      "citations": 2053,
+      "landing_url": "https://proceedings.mlr.press/v139/li21h.html",
+      "pdf_url": "https://arxiv.org/pdf/2012.04221"
+     }
+    ]
+   }
+  ]
+ },
+ "washington": {
+  "slug": "washington",
+  "name": "University of Washington",
+  "short": "Washington",
+  "name_lines": "University\nof Washington",
+  "palette": "royal",
+  "professors": [
+   {
+    "name": "Su-In Lee",
+    "role": "Professor (Boeing Professor in Computer Science & Engineering), Paul G. Allen School of Computer Science & Engineering",
+    "university": "University of Washington",
+    "slug": "washington",
+    "palette": "royal",
+    "field": "explainable AI for medicine",
+    "works_on": "Lee builds tools that open up the black box of AI, showing which facts pushed a model towards each answer. The lab uses these explanations to check medical AI and to search for the causes of diseases such as cancer and Alzheimer's.",
+    "affiliation_url": "https://www.cs.washington.edu/people/faculty/su-in-lee/",
+    "settings": [
+     "cutaway apartment building",
+     "swimming pool",
+     "stained glass workshop",
+     "costume wardrobe",
+     "marble run",
+     "climbing wall"
+    ],
+    "papers": [
+     {
+      "key": "washington-lee-1",
+      "title": "A Unified Approach to Interpreting Model Predictions",
+      "authors": "Scott M. Lundberg, Su-In Lee",
+      "position": "last",
+      "venue": "NeurIPS 2017",
+      "year": 2017,
+      "citations": 64505,
+      "landing_url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html",
+      "pdf_url": "https://arxiv.org/pdf/1705.07874"
+     },
+     {
+      "key": "washington-lee-2",
+      "title": "From local explanations to global understanding with explainable AI for trees",
+      "authors": "Scott M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan M. Prutkin, Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, Su-In Lee",
+      "position": "last",
+      "venue": "Nature Machine Intelligence",
+      "year": 2020,
+      "citations": 15701,
+      "landing_url": "https://doi.org/10.1038/s42256-019-0138-9",
+      "pdf_url": "https://arxiv.org/pdf/1905.04610"
+     }
+    ]
+   },
+   {
+    "name": "David Baker",
+    "role": "Henrietta and Aubrey Davis Endowed Professor in Biochemistry, and director of the Institute for Protein Design",
+    "university": "University of Washington",
+    "slug": "washington",
+    "palette": "royal",
+    "field": "AI protein design",
+    "works_on": "Baker's lab builds AI that predicts the 3D shapes of proteins, the tiny machines of life, and invents new ones never seen in nature. The designs are aimed at new medicines, vaccines and materials, and Baker shared the 2024 Nobel Prize in Chemistry for computational protein design.",
+    "affiliation_url": "https://sites.uw.edu/biochemistry/faculty/david-baker/",
+    "settings": [
+     "harbor with cranes",
+     "beehive cutaway",
+     "football stadium",
+     "glassblower's shop",
+     "snow globe",
+     "fire station"
+    ],
+    "papers": [
+     {
+      "key": "washington-baker-1",
+      "title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+      "authors": "Minkyung Baek, Frank DiMaio, Ivan Anishchenko, Justas Dauparas, Sergey Ovchinnikov, Gyu Rie Lee, David Baker, et al.",
+      "position": "last",
+      "venue": "Science",
+      "year": 2021,
+      "citations": 6368,
+      "landing_url": "https://doi.org/10.1126/science.abj8754",
+      "pdf_url": "https://www.ipd.uw.edu/wp-content/uploads/2021/07/Baek_etal_Science2021_RoseTTAFold.pdf"
+     },
+     {
+      "key": "washington-baker-2",
+      "title": "De novo design of protein structure and function with RFdiffusion",
+      "authors": "Joseph L. Watson, David Juergens, Nathaniel R. Bennett, Brian L. Trippe, Jason Yim, Helen E. Eisenach, David Baker, et al.",
+      "position": "last",
+      "venue": "Nature",
+      "year": 2023,
+      "citations": 3840,
+      "landing_url": "https://www.nature.com/articles/s41586-023-06415-8",
+      "pdf_url": "https://www.nature.com/articles/s41586-023-06415-8.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "rit": {
+  "slug": "rit",
+  "name": "Rochester Institute of Technology",
+  "short": "RIT",
+  "name_lines": "Rochester Institute\nof Technology",
+  "palette": "papaya",
+  "professors": [
+   {
+    "name": "Pengfei Li",
+    "role": "Assistant Professor, School of Information, Golisano College of Computing and Information Sciences",
+    "university": "Rochester Institute of Technology",
+    "slug": "rit",
+    "palette": "papaya",
+    "field": "sustainable AI and data centers",
+    "works_on": "Li measures how much electricity, water and carbon the data centers behind AI use, and which communities feel the side effects. Li also designs scheduling methods that decide when and where AI jobs run, so the burden is smaller and shared more fairly.",
+    "affiliation_url": "https://www.rit.edu/computing/directory/pflics-pengfei-li",
+    "settings": [
+     "tennis court",
+     "volcano island",
+     "canal locks",
+     "giant domino run",
+     "desert caravan",
+     "pirate ship and treasure map"
+    ],
+    "papers": [
+     {
+      "key": "rit-li-1",
+      "title": "Making AI Less \"Thirsty\": Uncovering and Addressing the Secret Water Footprint of AI Models",
+      "authors": "Pengfei Li, Jianyi Yang, Mohammad A. Islam, Shaolei Ren",
+      "position": "first",
+      "venue": "Communications of the ACM 68(7) (arXiv preprint 2023)",
+      "year": 2025,
+      "citations": 1311,
+      "landing_url": "https://arxiv.org/abs/2304.03271",
+      "pdf_url": "https://arxiv.org/pdf/2304.03271"
+     },
+     {
+      "key": "rit-li-2",
+      "title": "Towards Environmentally Equitable AI via Geographical Load Balancing",
+      "authors": "Pengfei Li, Jianyi Yang, Adam Wierman, Shaolei Ren",
+      "position": "first",
+      "venue": "ACM International Conference on Future and Sustainable Energy Systems (e-Energy 2024)",
+      "year": 2024,
+      "citations": 75,
+      "landing_url": "https://arxiv.org/abs/2307.05494",
+      "pdf_url": "https://arxiv.org/pdf/2307.05494"
+     }
+    ]
+   },
+   {
+    "name": "Matthew Wright",
+    "role": "Kevin O'Sullivan Professor and Chair, Department of Cybersecurity, Golisano College of Computing and Information Sciences",
+    "university": "Rochester Institute of Technology",
+    "slug": "rit",
+    "palette": "papaya",
+    "field": "AI for privacy and cybersecurity",
+    "works_on": "Wright studies how AI can break or protect people's privacy online, for example by spotting patterns in encrypted web traffic. More recent work covers detecting deepfake videos and teaching AI models to recognize malicious software.",
+    "affiliation_url": "https://www.rit.edu/computing/directory/mkwics-matthew-wright",
+    "settings": [
+     "zoo",
+     "costume wardrobe",
+     "desert caravan",
+     "waterfall",
+     "airport control tower",
+     "busy restaurant"
+    ],
+    "papers": [
+     {
+      "key": "rit-wright-1",
+      "title": "Deep Fingerprinting: Undermining Website Fingerprinting Defenses with Deep Learning",
+      "authors": "Payap Sirinam, Mohsen Imani, Marc Juarez, Matthew Wright",
+      "position": "last",
+      "venue": "ACM Conference on Computer and Communications Security (CCS 2018)",
+      "year": 2018,
+      "citations": 937,
+      "landing_url": "https://arxiv.org/abs/1801.02265",
+      "pdf_url": "https://arxiv.org/pdf/1801.02265"
+     },
+     {
+      "key": "rit-wright-2",
+      "title": "Triplet Fingerprinting: More Practical and Portable Website Fingerprinting with N-shot Learning",
+      "authors": "Payap Sirinam, Nate Mathews, Mohammad Saidur Rahman, Matthew Wright",
+      "position": "last",
+      "venue": "ACM Conference on Computer and Communications Security (CCS 2019)",
+      "year": 2019,
+      "citations": 345,
+      "landing_url": "https://par.nsf.gov/biblio/10182980-triplet-fingerprinting-more-practical-portable-website-fingerprinting-shot-learning",
+      "pdf_url": "https://par.nsf.gov/servlets/purl/10182980"
+     }
+    ]
+   }
+  ]
+ },
+ "carnegie-mellon": {
+  "slug": "carnegie-mellon",
+  "name": "Carnegie Mellon University",
+  "short": "Carnegie Mellon",
+  "name_lines": "Carnegie Mellon\nUniversity",
+  "palette": "teal-pink",
+  "professors": [
+   {
+    "name": "Jun-Yan Zhu",
+    "role": "Michael B. Donohue Associate Professor of Computer Science and Robotics, Robotics Institute",
+    "university": "Carnegie Mellon University",
+    "slug": "carnegie-mellon",
+    "palette": "teal-pink",
+    "field": "image generation",
+    "works_on": "Zhu builds AI that creates and edits images, video and 3D shapes while keeping people in control of the result. The lab also studies how artists can be credited for pictures used in training, or choose to opt out.",
+    "affiliation_url": "https://www.ri.cmu.edu/directory/jun-yan-zhu",
+    "settings": [
+     "jungle trail",
+     "cutaway apartment building",
+     "water park",
+     "courtroom",
+     "street bookshop",
+     "dance hall"
+    ],
+    "papers": [
+     {
+      "key": "carnegie-mellon-zhu-1",
+      "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks",
+      "authors": "Jun-Yan Zhu, Taesung Park, Phillip Isola, Alexei A. Efros",
+      "position": "joint first",
+      "venue": "ICCV 2017",
+      "year": 2017,
+      "citations": 29704,
+      "landing_url": "https://openaccess.thecvf.com/content_iccv_2017/html/Zhu_Unpaired_Image-To-Image_Translation_ICCV_2017_paper.html",
+      "pdf_url": "https://arxiv.org/pdf/1703.10593"
+     },
+     {
+      "key": "carnegie-mellon-zhu-2",
+      "title": "Semantic Image Synthesis with Spatially-Adaptive Normalization",
+      "authors": "Taesung Park, Ming-Yu Liu, Ting-Chun Wang, Jun-Yan Zhu",
+      "position": "last",
+      "venue": "CVPR 2019",
+      "year": 2019,
+      "citations": 3960,
+      "landing_url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Park_Semantic_Image_Synthesis_With_Spatially-Adaptive_Normalization_CVPR_2019_paper.html",
+      "pdf_url": "https://arxiv.org/pdf/1903.07291"
+     }
+    ]
+   },
+   {
+    "name": "Shinji Watanabe",
+    "role": "Associate Professor with tenure, Language Technologies Institute (also Electrical and Computer Engineering)",
+    "university": "Carnegie Mellon University",
+    "slug": "carnegie-mellon",
+    "palette": "teal-pink",
+    "field": "speech recognition and separation",
+    "works_on": "Watanabe teaches computers to understand speech, including noisy recordings and several people talking at once. The lab shares its work through ESPnet, a widely used free speech toolkit.",
+    "affiliation_url": "https://lti.cmu.edu/people/faculty/watanabe-shinji",
+    "settings": [
+     "bank vault",
+     "costume wardrobe",
+     "pottery studio",
+     "clockmaker's shop",
+     "weather station",
+     "treehouse"
+    ],
+    "papers": [
+     {
+      "key": "carnegie-mellon-watanabe-1",
+      "title": "ESPnet: End-to-End Speech Processing Toolkit",
+      "authors": "Shinji Watanabe, Takaaki Hori, Shigeki Karita, Tomoki Hayashi, Jiro Nishitoba, Yuya Unno, Nelson Enrique Yalta Soplin, Jahn Heymann, Matthew Wiesner, Nanxin Chen, Adithya Renduchintala, Tsubasa Ochiai",
+      "position": "first",
+      "venue": "Interspeech 2018",
+      "year": 2018,
+      "citations": 1972,
+      "landing_url": "https://www.isca-archive.org/interspeech_2018/watanabe18_interspeech.html",
+      "pdf_url": "https://arxiv.org/pdf/1804.00015"
+     },
+     {
+      "key": "carnegie-mellon-watanabe-2",
+      "title": "Deep clustering: Discriminative embeddings for segmentation and separation",
+      "authors": "John R. Hershey, Zhuo Chen, Jonathan Le Roux, Shinji Watanabe",
+      "position": "last",
+      "venue": "ICASSP 2016",
+      "year": 2016,
+      "citations": 1697,
+      "landing_url": "https://arxiv.org/abs/1508.04306",
+      "pdf_url": "https://arxiv.org/pdf/1508.04306"
+     }
+    ]
+   }
+  ]
+ },
+ "virginia": {
+  "slug": "virginia",
+  "name": "University of Virginia",
+  "short": "Virginia",
+  "name_lines": "University\nof Virginia",
+  "palette": "aurora",
+  "professors": [
+   {
+    "name": "Tom Hartvigsen",
+    "role": "Assistant Professor of Data Science (tenure-track), School of Data Science; Assistant Professor of Computer Science by courtesy",
+    "university": "University of Virginia",
+    "slug": "virginia",
+    "palette": "aurora",
+    "field": "safe, editable language models",
+    "works_on": "Hartvigsen studies how to keep large language models safe, accurate and up to date, for example by fixing single mistakes without retraining the whole model. The group also builds and tests AI that makes sense of data that changes over time, especially in health care.",
+    "affiliation_url": "https://datascience.virginia.edu/people/tom-hartvigsen",
+    "settings": [
+     "car workshop",
+     "relay race track",
+     "noodle shop",
+     "mine tunnel",
+     "cutaway apartment building",
+     "ant colony cutaway"
+    ],
+    "papers": [
+     {
+      "key": "virginia-hartvigsen-1",
+      "title": "ToxiGen: A Large-Scale Machine-Generated Dataset for Adversarial and Implicit Hate Speech Detection",
+      "authors": "Thomas Hartvigsen, Saadia Gabriel, Hamid Palangi, Maarten Sap, Dipankar Ray, Ece Kamar",
+      "position": "first",
+      "venue": "ACL 2022 (Annual Meeting of the Association for Computational Linguistics)",
+      "year": 2022,
+      "citations": 1150,
+      "landing_url": "https://aclanthology.org/2022.acl-long.234/",
+      "pdf_url": "https://aclanthology.org/2022.acl-long.234.pdf"
+     },
+     {
+      "key": "virginia-hartvigsen-2",
+      "title": "Are Language Models Actually Useful for Time Series Forecasting?",
+      "authors": "Mingtian Tan, Mike A. Merrill, Vinayak Gupta, Tim Althoff, Thomas Hartvigsen",
+      "position": "last",
+      "venue": "NeurIPS 2024",
+      "year": 2024,
+      "citations": 569,
+      "landing_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/6ed5bf446f59e2c6646d23058c86424b-Abstract-Conference.html",
+      "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/6ed5bf446f59e2c6646d23058c86424b-Paper-Conference.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Zezhou Cheng",
+    "role": "Assistant Professor (tenure-track), Department of Computer Science; leads the Computer Vision Lab",
+    "university": "University of Virginia",
+    "slug": "virginia",
+    "palette": "aurora",
+    "field": "computer vision and 3D",
+    "works_on": "Cheng teaches computers to see, from adding color to black-and-white photos to rebuilding 3D scenes from ordinary pictures and recognizing objects in 3D. Cheng's lab also works on video generation and applies computer vision to ecology, chemistry and neuroscience.",
+    "affiliation_url": "https://www.cs.virginia.edu/~zc3bp/",
+    "settings": [
+     "bakery",
+     "carousel",
+     "hot-air balloon festival",
+     "tailor's shop",
+     "jigsaw puzzle floor",
+     "post office sorting room"
+    ],
+    "papers": [
+     {
+      "key": "virginia-cheng-1",
+      "title": "Deep Colorization",
+      "authors": "Zezhou Cheng, Qingxiong Yang, Bin Sheng",
+      "position": "first",
+      "venue": "ICCV 2015 (IEEE International Conference on Computer Vision)",
+      "year": 2015,
+      "citations": 706,
+      "landing_url": "https://openaccess.thecvf.com/content_iccv_2015/html/Cheng_Deep_Colorization_ICCV_2015_paper.html",
+      "pdf_url": "https://openaccess.thecvf.com/content_iccv_2015/papers/Cheng_Deep_Colorization_ICCV_2015_paper.pdf"
+     },
+     {
+      "key": "virginia-cheng-2",
+      "title": "A Bayesian Perspective on the Deep Image Prior",
+      "authors": "Zezhou Cheng, Matheus Gadelha, Subhransu Maji, Daniel Sheldon",
+      "position": "first",
+      "venue": "CVPR 2019 (IEEE Conference on Computer Vision and Pattern Recognition)",
+      "year": 2019,
+      "citations": 182,
+      "landing_url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Cheng_A_Bayesian_Perspective_on_the_Deep_Image_Prior_CVPR_2019_paper.html",
+      "pdf_url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Cheng_A_Bayesian_Perspective_on_the_Deep_Image_Prior_CVPR_2019_paper.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "clemson": {
+  "slug": "clemson",
+  "name": "Clemson University",
+  "short": "Clemson",
+  "name_lines": "Clemson\nUniversity",
+  "palette": "plum-night",
+  "professors": [
+   {
+    "name": "Siyu Huang",
+    "role": "Assistant Professor, School of Computing (Visual Computing); leads the Vision and Learning Lab",
+    "university": "Clemson University",
+    "slug": "clemson",
+    "palette": "plum-night",
+    "field": "image generation and 3D AI",
+    "works_on": "Huang builds AI that makes and repairs pictures and 3D scenes, such as repainting a photo in an artist's style or turning a few snapshots into a scene you can move through. The lab also works on training vision systems with less labelled data and on medical images.",
+    "affiliation_url": "https://www.clemson.edu/cecas/departments/computing/people/index.html",
+    "settings": [
+     "airport control tower",
+     "volcano island",
+     "clockmaker's shop",
+     "zoo",
+     "playground",
+     "lighthouse coast"
+    ],
+    "papers": [
+     {
+      "key": "clemson-huang-1",
+      "title": "ArtFlow: Unbiased Image Style Transfer via Reversible Neural Flows",
+      "authors": "Jie An, Siyu Huang, Yibing Song, Dejing Dou, Wei Liu, Jiebo Luo",
+      "position": "joint first (the paper says \"J. An and S. Huang contribute equally\")",
+      "venue": "CVPR 2021",
+      "year": 2021,
+      "citations": 370,
+      "landing_url": "https://arxiv.org/abs/2103.16877",
+      "pdf_url": "https://arxiv.org/pdf/2103.16877"
+     },
+     {
+      "key": "clemson-huang-2",
+      "title": "3DGS-Enhancer: Enhancing Unbounded 3D Gaussian Splatting with View-consistent 2D Diffusion Priors",
+      "authors": "Xi Liu, Chaoyi Zhou, Siyu Huang",
+      "position": "last (corresponding author)",
+      "venue": "NeurIPS 2024 (Spotlight)",
+      "year": 2024,
+      "citations": 186,
+      "landing_url": "https://arxiv.org/abs/2410.16266",
+      "pdf_url": "https://arxiv.org/pdf/2410.16266"
+     }
+    ]
+   },
+   {
+    "name": "Bart P. Knijnenburg",
+    "role": "Professor (Dean's Professor in Human-Centered Computing), School of Computing",
+    "university": "Clemson University",
+    "slug": "clemson",
+    "palette": "plum-night",
+    "field": "recommender systems and their users",
+    "works_on": "Knijnenburg studies how people experience recommender systems, the software that suggests music, films or things to buy. A second focus is online privacy: how people decide what to share, and how smart defaults can make that choice easier.",
+    "affiliation_url": "https://www.clemson.edu/cecas/departments/computing/people/index.html",
+    "settings": [
+     "cargo plane",
+     "football stadium",
+     "garden of giant flowers",
+     "street bookshop",
+     "giant domino run",
+     "clockmaker's shop"
+    ],
+    "papers": [
+     {
+      "key": "clemson-knijnenburg-1",
+      "title": "Explaining the user experience of recommender systems",
+      "authors": "Bart P. Knijnenburg, Martijn C. Willemsen, Zeno Gantner, Hakan Soncu, Chris Newell",
+      "position": "first",
+      "venue": "User Modeling and User-Adapted Interaction, volume 22",
+      "year": 2012,
+      "citations": 1156,
+      "landing_url": "https://doi.org/10.1007/s11257-011-9118-4",
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/s11257-011-9118-4.pdf"
+     },
+     {
+      "key": "clemson-knijnenburg-2",
+      "title": "Inspectability and Control in Social Recommenders",
+      "authors": "Bart P. Knijnenburg, Svetlin Bostandjiev, John O'Donovan, Alfred Kobsa",
+      "position": "first",
+      "venue": "ACM RecSys 2012",
+      "year": 2012,
+      "citations": 195,
+      "landing_url": "https://doi.org/10.1145/2365952.2365966",
+      "pdf_url": "https://ics.uci.edu/~kobsa/papers/2012-RecSys-Kobsa.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "northwestern": {
+  "slug": "northwestern",
+  "name": "Northwestern University",
+  "short": "Northwestern",
+  "name_lines": "Northwestern\nUniversity",
+  "palette": "berry-ice",
+  "professors": [
+   {
+    "name": "Han Liu",
+    "role": "Orrington Lunt Professor of Computer Science and Professor of Statistics; director of the Center for Foundation Models and Generative AI",
+    "university": "Northwestern University",
+    "slug": "northwestern",
+    "palette": "berry-ice",
+    "field": "genome language models",
+    "works_on": "Liu builds large AI models that learn the patterns in DNA much as chatbots learn the patterns in text, so that scientists can work out what stretches of a genome do. The same lab also builds AI agents that help run scientific research, and studies the mathematics of finding structure in very large data sets.",
+    "affiliation_url": "https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/liu-han.html",
+    "settings": [
+     "garden maze",
+     "fairground",
+     "planetarium",
+     "railway yard",
+     "cable car over a valley",
+     "noodle shop"
+    ],
+    "papers": [
+     {
+      "key": "northwestern-liu-1",
+      "title": "DNABERT: pre-trained Bidirectional Encoder Representations from Transformers model for DNA-language in genome",
+      "authors": "Yanrong Ji, Zhihan Zhou, Han Liu, Ramana V. Davuluri",
+      "position": "joint senior",
+      "venue": "Bioinformatics 37(15), 2112-2120",
+      "year": 2021,
+      "citations": 1864,
+      "landing_url": "https://doi.org/10.1093/bioinformatics/btab083",
+      "pdf_url": "https://www.biorxiv.org/content/10.1101/2020.09.17.301879v1.full.pdf"
+     },
+     {
+      "key": "northwestern-liu-2",
+      "title": "DNABERT-2: Efficient Foundation Model and Benchmark for Multi-Species Genomes",
+      "authors": "Zhihan Zhou, Yanrong Ji, Weijian Li, Pratik Dutta, Ramana V. Davuluri, Han Liu",
+      "position": "last",
+      "venue": "ICLR 2024",
+      "year": 2024,
+      "citations": 716,
+      "landing_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b633e7052970b8f5aa1a69164d99e9e8-Abstract-Conference.html",
+      "pdf_url": "https://arxiv.org/pdf/2306.15006"
+     }
+    ]
+   },
+   {
+    "name": "Sam Kriegman",
+    "role": "Assistant Professor of Computer Science, Mechanical Engineering, and Chemical and Biological Engineering; director of the Xenobot Lab",
+    "university": "Northwestern University",
+    "slug": "northwestern",
+    "palette": "berry-ice",
+    "field": "AI-designed and evolved robots",
+    "works_on": "Kriegman uses simulated evolution and other AI methods to design whole robots, body and behaviour together, instead of programming a fixed machine. The best-known results are xenobots, tiny living robots made of frog cells whose shapes were chosen by a computer.",
+    "affiliation_url": "https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/kriegman-sam.html",
+    "settings": [
+     "jigsaw puzzle floor",
+     "planetarium",
+     "garden maze",
+     "underground cave with crystals",
+     "pharmacy",
+     "airport control tower"
+    ],
+    "papers": [
+     {
+      "key": "northwestern-kriegman-1",
+      "title": "A scalable pipeline for designing reconfigurable organisms",
+      "authors": "Sam Kriegman, Douglas Blackiston, Michael Levin, Josh Bongard",
+      "position": "joint first",
+      "venue": "Proceedings of the National Academy of Sciences (PNAS) 117(4), 1853-1859",
+      "year": 2020,
+      "citations": 651,
+      "landing_url": "https://doi.org/10.1073/pnas.1910837117",
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6994979.1/PMC6994979.1.pdf"
+     },
+     {
+      "key": "northwestern-kriegman-2",
+      "title": "Kinematic self-replication in reconfigurable organisms",
+      "authors": "Sam Kriegman, Douglas Blackiston, Michael Levin, Josh Bongard",
+      "position": "joint first",
+      "venue": "Proceedings of the National Academy of Sciences (PNAS) 118(49), e2112672118",
+      "year": 2021,
+      "citations": 200,
+      "landing_url": "https://doi.org/10.1073/pnas.2112672118",
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8670470.1/PMC8670470.1.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "wyoming": {
+  "slug": "wyoming",
+  "name": "University of Wyoming",
+  "short": "Wyoming",
+  "name_lines": "University\nof Wyoming",
+  "palette": "desert",
+  "professors": [
+   {
+    "name": "Benjamin Koger",
+    "role": "Assistant Professor, School of Computing and Department of Zoology and Physiology",
+    "university": "University of Wyoming",
+    "slug": "wyoming",
+    "palette": "desert",
+    "field": "AI for wildlife ecology",
+    "works_on": "Koger builds camera and AI systems that find, count and follow wild animals in drone, aircraft and ground video. The Koger Lab uses them to study animals such as salmon, pronghorn and bats, and the landscapes they live in.",
+    "affiliation_url": "https://www.uwyo.edu/soc/people/faculty/benjamin-koger.html",
+    "settings": [
+     "chess hall",
+     "treehouse",
+     "photo darkroom",
+     "circus tent",
+     "space station",
+     "pottery studio"
+    ],
+    "papers": [
+     {
+      "key": "wyoming-koger-1",
+      "title": "Quantifying the movement, behaviour and environmental context of group-living animals using drones and computer vision",
+      "authors": "Benjamin Koger, Adwait Deshpande, Jeffrey T. Kerby, Jacob M. Graving, Blair R. Costelloe, Iain D. Couzin",
+      "position": "first",
+      "venue": "Journal of Animal Ecology, vol. 92, pp. 1357-1371",
+      "year": 2023,
+      "citations": 198,
+      "landing_url": "https://doi.org/10.1111/1365-2656.13904",
+      "pdf_url": "https://kops.uni-konstanz.de/bitstreams/c1ede7be-4e2c-4d3e-9f23-8b40c55a93df/download"
+     },
+     {
+      "key": "wyoming-koger-2",
+      "title": "An automated approach for counting groups of flying animals applied to one of the world's largest bat colonies",
+      "authors": "Benjamin Koger, Edward Hurme, Blair R. Costelloe, M. Teague O'Mara, Martin Wikelski, Roland Kays, Dina K. N. Dechmann",
+      "position": "first",
+      "venue": "Ecosphere, vol. 14, article e4590",
+      "year": 2023,
+      "citations": 25,
+      "landing_url": "https://doi.org/10.1002/ecs2.4590",
+      "pdf_url": "https://kops.uni-konstanz.de/server/api/core/bitstreams/65bb8bd5-5d7b-4105-8120-48f4f59088ed/content"
+     }
+    ]
+   },
+   {
+    "name": "Vinit Katariya",
+    "role": "Assistant Professor, Department of Electrical Engineering and Computer Science and School of Computing (joint appointment)",
+    "university": "University of Wyoming",
+    "slug": "wyoming",
+    "palette": "desert",
+    "field": "motion forecasting and edge AI",
+    "works_on": "Katariya teaches computers to predict where vehicles and people will move next from roadside and overhead camera views. The aim is small, fast models that run on devices beside the road and help make highways and work zones safer.",
+    "affiliation_url": "https://www.uwyo.edu/eecs/faculty-staff/faculty/vinit-katariya.html",
+    "settings": [
+     "kite festival",
+     "relay race track",
+     "carousel",
+     "airport control tower",
+     "pharmacy",
+     "aquarium"
+    ],
+    "papers": [
+     {
+      "key": "wyoming-katariya-1",
+      "title": "DeepTrack: Lightweight Deep Learning for Vehicle Trajectory Prediction in Highways",
+      "authors": "Vinit Katariya, Mohammadreza Baharani, Nichole Morris, Omidreza Shoghli, Hamed Tabkhi",
+      "position": "first",
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 10",
+      "year": 2022,
+      "citations": 88,
+      "landing_url": "https://doi.org/10.1109/TITS.2022.3172015",
+      "pdf_url": "https://arxiv.org/pdf/2108.00505"
+     },
+     {
+      "key": "wyoming-katariya-2",
+      "title": "Pishgu: Universal Path Prediction Network Architecture for Real-time Cyber-physical Edge Systems",
+      "authors": "Ghazal Alinezhad Noghre, Vinit Katariya, Armin Danesh Pazho, Christopher Neff, Hamed Tabkhi",
+      "position": "joint first",
+      "venue": "ACM/IEEE International Conference on Cyber-Physical Systems (ICCPS)",
+      "year": 2023,
+      "citations": 31,
+      "landing_url": "https://doi.org/10.1145/3576841.3585933",
+      "pdf_url": "https://arxiv.org/pdf/2210.08057"
+     }
+    ]
+   }
+  ]
+ },
+ "wisconsin": {
+  "slug": "wisconsin",
+  "name": "University of Wisconsin-Madison",
+  "short": "Wisconsin",
+  "name_lines": "University of Wisconsin\nMadison",
+  "palette": "glacier",
+  "professors": [
+   {
+    "name": "Yong Jae Lee",
+    "role": "Susan Beth Horwitz Professor (full professor), Department of Computer Sciences",
+    "university": "University of Wisconsin-Madison",
+    "slug": "wisconsin",
+    "palette": "glacier",
+    "field": "vision and language AI",
+    "works_on": "Lee builds AI systems that can look at pictures and video and talk about what they show. The group also works on finding and outlining objects quickly, creating images, and teaching AI with fewer labels made by people.",
+    "affiliation_url": "https://www.cs.wisc.edu/staff/lee-yong-jae/",
+    "settings": [
+     "busy restaurant",
+     "relay race track",
+     "aquarium",
+     "fire station",
+     "vending machine cutaway",
+     "observatory dome"
+    ],
+    "papers": [
+     {
+      "key": "wisconsin-lee-1",
+      "title": "Visual Instruction Tuning",
+      "authors": "Haotian Liu, Chunyuan Li, Qingyang Wu, Yong Jae Lee",
+      "position": "last",
+      "venue": "NeurIPS 2023",
+      "year": 2023,
+      "citations": 14581,
+      "landing_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/6dcf277ea32ce3288914faf369fe6de0-Abstract-Conference.html",
+      "pdf_url": "https://arxiv.org/pdf/2304.08485"
+     },
+     {
+      "key": "wisconsin-lee-2",
+      "title": "Improved Baselines with Visual Instruction Tuning",
+      "authors": "Haotian Liu, Chunyuan Li, Yuheng Li, Yong Jae Lee",
+      "position": "last",
+      "venue": "CVPR 2024",
+      "year": 2024,
+      "citations": 7568,
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2024/html/Liu_Improved_Baselines_with_Visual_Instruction_Tuning_CVPR_2024_paper.html",
+      "pdf_url": "https://arxiv.org/pdf/2310.03744"
+     }
+    ]
+   },
+   {
+    "name": "Junjie Hu",
+    "role": "Assistant Professor, Department of Computer Sciences and Department of Biostatistics and Medical Informatics",
+    "university": "University of Wisconsin-Madison",
+    "slug": "wisconsin",
+    "palette": "glacier",
+    "field": "multilingual language AI",
+    "works_on": "Hu works on language AI that serves people across many languages and cultures, not only English speakers. Recent projects also study how large language models can keep learning after release, use less memory and handle specialist tasks safely.",
+    "affiliation_url": "https://biostat.wisc.edu/staff/hu-junjie/",
+    "settings": [
+     "treehouse",
+     "puppet theater",
+     "snow globe",
+     "radio studio",
+     "concert orchestra",
+     "painter's studio"
+    ],
+    "papers": [
+     {
+      "key": "wisconsin-hu-1",
+      "title": "XTREME: A Massively Multilingual Multi-task Benchmark for Evaluating Cross-lingual Generalisation",
+      "authors": "Junjie Hu, Sebastian Ruder, Aditya Siddhant, Graham Neubig, Orhan Firat, Melvin Johnson",
+      "position": "joint first",
+      "venue": "ICML 2020",
+      "year": 2020,
+      "citations": 961,
+      "landing_url": "https://proceedings.mlr.press/v119/hu20b.html",
+      "pdf_url": "https://arxiv.org/pdf/2003.11080"
+     },
+     {
+      "key": "wisconsin-hu-2",
+      "title": "Rapid Adaptation of Neural Machine Translation to New Languages",
+      "authors": "Graham Neubig, Junjie Hu",
+      "position": "last",
+      "venue": "EMNLP 2018",
+      "year": 2018,
+      "citations": 273,
+      "landing_url": "https://aclanthology.org/D18-1103/",
+      "pdf_url": "https://arxiv.org/pdf/1808.04189"
+     }
+    ]
+   }
+  ]
+ },
+ "central-florida": {
+  "slug": "central-florida",
+  "name": "University of Central Florida",
+  "short": "Central Florida",
+  "name_lines": "University of\nCentral Florida",
+  "palette": "firefly",
+  "professors": [
+   {
+    "name": "Mubarak Shah",
+    "role": "Trustee Chair Professor of Computer Science; Director of the Institute of Artificial Intelligence and of the Center for Research in Computer Vision",
+    "university": "University of Central Florida",
+    "slug": "central-florida",
+    "palette": "firefly",
+    "field": "video understanding",
+    "works_on": "Shah teaches computers to understand video: who is moving, what they are doing, and when something unusual happens. Shah founded UCF's computer vision center and now also directs the university's Institute of Artificial Intelligence.",
+    "affiliation_url": "https://www.cecs.ucf.edu/faculty/mubarak-shah/",
+    "settings": [
+     "quilt workshop",
+     "construction site",
+     "jungle trail",
+     "parade",
+     "painter's studio",
+     "cable car over a valley"
+    ],
+    "papers": [
+     {
+      "key": "central-florida-shah-1",
+      "title": "UCF101: A Dataset of 101 Human Actions Classes From Videos in The Wild",
+      "authors": "Khurram Soomro, Amir Roshan Zamir, Mubarak Shah",
+      "position": "last",
+      "venue": "CRCV Technical Report CRCV-TR-12-01 (arXiv)",
+      "year": 2012,
+      "citations": 8255,
+      "landing_url": "https://arxiv.org/abs/1212.0402",
+      "pdf_url": "https://arxiv.org/pdf/1212.0402"
+     },
+     {
+      "key": "central-florida-shah-2",
+      "title": "Real-world Anomaly Detection in Surveillance Videos",
+      "authors": "Waqas Sultani, Chen Chen, Mubarak Shah",
+      "position": "last",
+      "venue": "CVPR 2018",
+      "year": 2018,
+      "citations": 3310,
+      "landing_url": "https://arxiv.org/abs/1801.04264",
+      "pdf_url": "https://arxiv.org/pdf/1801.04264"
+     }
+    ]
+   },
+   {
+    "name": "Yuzhang Shang",
+    "role": "Assistant Professor, Department of Computer Science; member of the Institute of Artificial Intelligence",
+    "university": "University of Central Florida",
+    "slug": "central-florida",
+    "palette": "firefly",
+    "field": "efficient AI models",
+    "works_on": "Shang makes large AI models smaller and faster so that they need less computing power. The lab trims, compresses and speeds up models that handle language, pictures and image generation.",
+    "affiliation_url": "https://www.cecs.ucf.edu/faculty/yuzhang-shang/",
+    "settings": [
+     "toy factory",
+     "fire station",
+     "busy restaurant",
+     "beehive cutaway",
+     "harbor with cranes",
+     "rainforest canopy walk"
+    ],
+    "papers": [
+     {
+      "key": "central-florida-shang-1",
+      "title": "LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models",
+      "authors": "Yuzhang Shang, Mu Cai, Bingxin Xu, Yong Jae Lee, Yan Yan",
+      "position": "joint first (listed first; equal with Mu Cai and Bingxin Xu)",
+      "venue": "ICCV 2025",
+      "year": 2025,
+      "citations": 788,
+      "landing_url": "https://arxiv.org/abs/2403.15388",
+      "pdf_url": "https://arxiv.org/pdf/2403.15388"
+     },
+     {
+      "key": "central-florida-shang-2",
+      "title": "Post-training Quantization on Diffusion Models",
+      "authors": "Yuzhang Shang, Zhihang Yuan, Bin Xie, Bingzhe Wu, Yan Yan",
+      "position": "joint first (listed first; equal with Zhihang Yuan)",
+      "venue": "CVPR 2023",
+      "year": 2023,
+      "citations": 456,
+      "landing_url": "https://arxiv.org/abs/2211.15736",
+      "pdf_url": "https://arxiv.org/pdf/2211.15736"
+     }
+    ]
+   }
+  ]
+ },
+ "virginia-tech": {
+  "slug": "virginia-tech",
+  "name": "Virginia Tech",
+  "short": "Virginia Tech",
+  "name_lines": "Virginia\nTech",
+  "palette": "spring",
+  "professors": [
+   {
+    "name": "Tu Vu",
+    "role": "Assistant Professor, Department of Computer Science",
+    "university": "Virginia Tech",
+    "slug": "virginia-tech",
+    "palette": "spring",
+    "field": "large language models",
+    "works_on": "Vu works on large language models, the technology behind chatbots, with a focus on keeping their knowledge current and adapting them cheaply to new tasks. Recent work helps AI agents learn reusable skills from their own mistakes.",
+    "affiliation_url": "https://website.cs.vt.edu/people/faculty/tu-vu.html",
+    "settings": [
+     "submarine",
+     "volcano island",
+     "radio studio",
+     "pinball machine",
+     "dance hall",
+     "orchard at harvest"
+    ],
+    "papers": [
+     {
+      "key": "virginia-tech-vu-1",
+      "title": "FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation",
+      "authors": "Tu Vu, Mohit Iyyer, Xuezhi Wang, Noah Constant, Jerry Wei, Jason Wei, Chris Tar, Yun-Hsuan Sung, Denny Zhou, Quoc Le, Thang Luong",
+      "position": "first",
+      "venue": "Findings of ACL 2024",
+      "year": 2024,
+      "citations": 654,
+      "landing_url": "https://aclanthology.org/2024.findings-acl.813/",
+      "pdf_url": "https://aclanthology.org/2024.findings-acl.813.pdf"
+     },
+     {
+      "key": "virginia-tech-vu-2",
+      "title": "SPoT: Better Frozen Model Adaptation through Soft Prompt Transfer",
+      "authors": "Tu Vu, Brian Lester, Noah Constant, Rami Al-Rfou, Daniel Cer",
+      "position": "first",
+      "venue": "ACL 2022 (long papers)",
+      "year": 2022,
+      "citations": 416,
+      "landing_url": "https://aclanthology.org/2022.acl-long.346/",
+      "pdf_url": "https://aclanthology.org/2022.acl-long.346.pdf"
+     }
+    ]
+   },
+   {
+    "name": "Pinar Yanardag",
+    "role": "Assistant Professor, Department of Computer Science; leads the Generative Modeling (GEM) Lab",
+    "university": "Virginia Tech",
+    "slug": "virginia-tech",
+    "palette": "spring",
+    "field": "generative image and video AI",
+    "works_on": "Yanardag builds AI that creates and edits images and videos, and gives people finer control over the result. Recent work from the lab aims at very long videos and interactive virtual worlds.",
+    "affiliation_url": "https://website.cs.vt.edu/people/faculty/pinar-yanardag.html",
+    "settings": [
+     "bowling alley",
+     "board game seen from above",
+     "dance hall",
+     "garden maze",
+     "jungle trail",
+     "fossil museum"
+    ],
+    "papers": [
+     {
+      "key": "virginia-tech-yanardag-1",
+      "title": "RAVE: Randomized Noise Shuffling for Fast and Consistent Video Editing with Diffusion Models",
+      "authors": "Ozgur Kara, Bariscan Kurtkaya, Hidir Yesiltepe, James M. Rehg, Pinar Yanardag",
+      "position": "last",
+      "venue": "CVPR 2024 (highlight)",
+      "year": 2024,
+      "citations": 167,
+      "landing_url": "https://arxiv.org/abs/2312.04524",
+      "pdf_url": "https://arxiv.org/pdf/2312.04524"
+     },
+     {
+      "key": "virginia-tech-yanardag-2",
+      "title": "Infinity-RoPE: Action-Controllable Infinite Video Generation Emerges From Autoregressive Self-Rollout",
+      "authors": "Hidir Yesiltepe, Tuna Han Salih Meral, Adil Kaan Akan, Kaan Oktay, Pinar Yanardag",
+      "position": "last",
+      "venue": "CVPR 2026",
+      "year": 2026,
+      "citations": 124,
+      "landing_url": "https://arxiv.org/abs/2511.20649",
+      "pdf_url": "https://arxiv.org/pdf/2511.20649"
+     }
+    ]
+   }
+  ]
+ },
+ "cornell": {
+  "slug": "cornell",
+  "name": "Cornell University",
+  "short": "Cornell",
+  "name_lines": "Cornell\nUniversity",
+  "palette": "maple-falls",
+  "professors": [
+   {
+    "name": "Kilian Q. Weinberger",
+    "role": "Professor of Computer Science, Cornell University (Ithaca)",
+    "university": "Cornell University",
+    "slug": "cornell",
+    "palette": "maple-falls",
+    "field": "deep learning methods",
+    "works_on": "Weinberger designs neural networks and learning methods, with a focus on making them accurate, efficient and clear about how sure they are. Recent work trains language models when data is limited and uses AI to help find new materials such as superconductors.",
+    "affiliation_url": "https://www.cs.cornell.edu/people/kilian-weinberger",
+    "settings": [
+     "beehive cutaway",
+     "pharmacy",
+     "marble run",
+     "castle with drawbridge",
+     "ant colony cutaway",
+     "canal locks"
+    ],
+    "papers": [
+     {
+      "key": "cornell-weinberger-1",
+      "title": "Densely Connected Convolutional Networks",
+      "authors": "Gao Huang, Zhuang Liu, Laurens van der Maaten, Kilian Q. Weinberger",
+      "position": "last",
+      "venue": "CVPR 2017 (Best Paper Award)",
+      "year": 2017,
+      "citations": 61006,
+      "landing_url": "https://arxiv.org/abs/1608.06993",
+      "pdf_url": "https://arxiv.org/pdf/1608.06993"
+     },
+     {
+      "key": "cornell-weinberger-2",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+      "position": "last",
+      "venue": "ICML 2017",
+      "year": 2017,
+      "citations": 17677,
+      "landing_url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "pdf_url": "https://arxiv.org/pdf/1706.04599"
+     }
+    ]
+   },
+   {
+    "name": "Vitaly Shmatikov",
+    "role": "Professor of Computer Science, Cornell Tech (New York City) and Cornell Bowers College of Computing and Information Science",
+    "university": "Cornell University",
+    "slug": "cornell",
+    "palette": "maple-falls",
+    "field": "AI privacy and security",
+    "works_on": "Shmatikov studies how AI systems can leak private data and how attackers can secretly change what they do. Recent work tests AI agents that browse, write code and act for people, and looks for ways to make them safer.",
+    "affiliation_url": "https://www.cs.cornell.edu/people/vitaly-shmatikov",
+    "settings": [
+     "tailor's shop",
+     "radio studio",
+     "treehouse",
+     "marble run",
+     "sailing race",
+     "origami table"
+    ],
+    "papers": [
+     {
+      "key": "cornell-shmatikov-1",
+      "title": "Membership Inference Attacks Against Machine Learning Models",
+      "authors": "Reza Shokri, Marco Stronati, Congzheng Song, Vitaly Shmatikov",
+      "position": "last",
+      "venue": "IEEE Symposium on Security and Privacy 2017",
+      "year": 2017,
+      "citations": 8338,
+      "landing_url": "https://arxiv.org/abs/1610.05820",
+      "pdf_url": "https://arxiv.org/pdf/1610.05820"
+     },
+     {
+      "key": "cornell-shmatikov-2",
+      "title": "How To Backdoor Federated Learning",
+      "authors": "Eugene Bagdasaryan, Andreas Veit, Yiqing Hua, Deborah Estrin, Vitaly Shmatikov",
+      "position": "last",
+      "venue": "AISTATS 2020 (first posted on arXiv in 2018)",
+      "year": 2020,
+      "citations": 3652,
+      "landing_url": "https://proceedings.mlr.press/v108/bagdasaryan20a.html",
+      "pdf_url": "https://proceedings.mlr.press/v108/bagdasaryan20a/bagdasaryan20a.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "uc-san-diego": {
+  "slug": "uc-san-diego",
+  "name": "University of California, San Diego",
+  "short": "UC San Diego",
+  "name_lines": "University of California\nSan Diego",
+  "palette": "lime-pop",
+  "professors": [
+   {
+    "name": "Julian McAuley",
+    "role": "Professor, Computer Science and Engineering; faculty associate, Halıcıoğlu Data Science Institute",
+    "university": "University of California, San Diego",
+    "slug": "uc-san-diego",
+    "palette": "lime-pop",
+    "field": "recommender systems",
+    "works_on": "McAuley teaches computers to guess what a person will like next, using the clicks, reviews and photos people leave on shopping and review sites. Newer projects from the same lab cover large language models and computer-made music.",
+    "affiliation_url": "https://datascience.ucsd.edu/people/julian-mcauley/",
+    "settings": [
+     "canal locks",
+     "carousel",
+     "clockmaker's shop",
+     "board game seen from above",
+     "construction site",
+     "weather station"
+    ],
+    "papers": [
+     {
+      "key": "uc-san-diego-mcauley-1",
+      "title": "Self-Attentive Sequential Recommendation",
+      "authors": "Wang-Cheng Kang, Julian McAuley",
+      "position": "last",
+      "venue": "ICDM 2018 (IEEE International Conference on Data Mining)",
+      "year": 2018,
+      "citations": 5564,
+      "landing_url": "https://arxiv.org/abs/1808.09781",
+      "pdf_url": "https://arxiv.org/pdf/1808.09781"
+     },
+     {
+      "key": "uc-san-diego-mcauley-2",
+      "title": "Image-Based Recommendations on Styles and Substitutes",
+      "authors": "Julian McAuley, Christopher Targett, Qinfeng Shi, Anton van den Hengel",
+      "position": "first",
+      "venue": "SIGIR 2015 (ACM Conference on Research and Development in Information Retrieval)",
+      "year": 2015,
+      "citations": 3330,
+      "landing_url": "https://arxiv.org/abs/1506.04757",
+      "pdf_url": "https://arxiv.org/pdf/1506.04757"
+     }
+    ]
+   },
+   {
+    "name": "Shlomo Dubnov",
+    "role": "Professor, Department of Music (computer music); affiliate, Computer Science and Engineering; Director, Center for Research in Entertainment and Learning",
+    "university": "University of California, San Diego",
+    "slug": "uc-san-diego",
+    "palette": "lime-pop",
+    "field": "music and audio AI",
+    "works_on": "Dubnov, trained as both a composer and a computer scientist, builds AI that listens to sound and makes music. Projects range from software that improvises music to models that link recordings with written descriptions.",
+    "affiliation_url": "https://music-cms.ucsd.edu/people/faculty/index.html",
+    "settings": [
+     "ice rink",
+     "painter's studio",
+     "kaleidoscope",
+     "beehive cutaway",
+     "giant domino run",
+     "circus tent"
+    ],
+    "papers": [
+     {
+      "key": "uc-san-diego-dubnov-1",
+      "title": "Large-Scale Contrastive Language-Audio Pretraining with Feature Fusion and Keyword-to-Caption Augmentation",
+      "authors": "Yusong Wu, Ke Chen, Tianyu Zhang, Yuchen Hui, Marianna Nezhurina, Taylor Berg-Kirkpatrick, Shlomo Dubnov",
+      "position": "last",
+      "venue": "ICASSP 2023 (IEEE International Conference on Acoustics, Speech and Signal Processing)",
+      "year": 2023,
+      "citations": 1703,
+      "landing_url": "https://arxiv.org/abs/2211.06687",
+      "pdf_url": "https://arxiv.org/pdf/2211.06687"
+     },
+     {
+      "key": "uc-san-diego-dubnov-2",
+      "title": "HTS-AT: A Hierarchical Token-Semantic Audio Transformer for Sound Classification and Detection",
+      "authors": "Ke Chen, Xingjian Du, Bilei Zhu, Zejun Ma, Taylor Berg-Kirkpatrick, Shlomo Dubnov",
+      "position": "last",
+      "venue": "ICASSP 2022 (IEEE International Conference on Acoustics, Speech and Signal Processing)",
+      "year": 2022,
+      "citations": 677,
+      "landing_url": "https://arxiv.org/abs/2202.00874",
+      "pdf_url": "https://arxiv.org/pdf/2202.00874"
+     }
+    ]
+   }
+  ]
+ }
+}

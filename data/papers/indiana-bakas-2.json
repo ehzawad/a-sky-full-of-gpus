@@ -1,0 +1,90 @@
+{
+ "key": "indiana-bakas-2",
+ "headline": "Rival programs trace brain tumors best as a team",
+ "title": "Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge",
+ "authors_html": "**Spyridon Bakas**, Mauricio Reyes, Andras Jakab and 424 others",
+ "venue": "arXiv preprint (report of the BraTS challenge)",
+ "year": 2018,
+ "citations": 2993,
+ "url": "https://arxiv.org/abs/1811.02629",
+ "problem": "Who is the best skater if each one has a different rink? Programs that trace the edges of brain tumors had the same trouble. Labs tested them on private scans, which differed so much that results were hard to compare.",
+ "idea": "Put everyone on the same ice. BraTS is a yearly contest in tracing brain tumors. All teams learn from the same scans, with traces checked by experts. Then new scans test each program. This paper sums up 2012 to 2018. In 2018 alone, 63 teams took part.",
+ "steps": [
+  "Share practice scans with the tumors already traced.",
+  "Let each program trace the tumors on new scans.",
+  "Score each trace against one that experts approved. Then merge the top traces and score the result."
+ ],
+ "found": [
+  {
+   "big": "First",
+   "text": "place in every tracing task of 2012 and 2013 went to merged traces."
+  },
+  {
+   "big": "0.9",
+   "text": "was the typical whole-tumor score of most teams in 2018. Perfect overlap would score 1."
+  },
+  {
+   "big": "0.6",
+   "text": "was about 2018's best score at a second task: guess short, medium or long survival. Luck gets 0.33."
+  }
+ ],
+ "assume": "The best tool is the one program that wins.",
+ "actually": "Merged traces beat every single program. They matched experts about as well as other experts did.",
+ "unknown": "how to make one program as steady as an expert, even when a scan shows blood or a blurry edge.",
+ "compute": "The paper does not say. It sums up a contest.",
+ "word": {
+  "term": "ensemble",
+  "def": "several programs giving one joint answer."
+ },
+ "caption": "Under the ice lies a giant brain scan. Each team's robot traces the tumor, and each line slips in its own place. Chip merges the lines into one gold line. It fits the experts' dots best.",
+ "alt": "An ice rink with a giant brain scan under the ice. Three robot skaters have each traced the tumor with a thin line, and each line slips in a different place. Chip drives an ice machine that turns the three lines into one thick gold line, close to the dotted trace of the experts.",
+ "topic": "health and biology",
+ "scene": "An ice rink on contest night, seen from high in the stands, under bright lights. The ONE big thing is the ice: a giant gray brain scan glows under it, seen from above, with a brighter tumor patch on one side. Skaters in different bright colors have each carved one thin line around the patch, and each line slips in a different spot. A white dotted line under the ice is the experts' own trace. Chip pushes a small cart that lays a thick gold line where most lines agree. It hugs the dotted line almost all the way. Must be true: no thin line fits everywhere, and the gold one fits best but not perfectly. Labels: Team A. Team B. Team C. Experts' trace. Merged trace.",
+ "evidence": [
+  {
+   "claim": "Problem: labs tested on private scans, which differed so much that results were hard to compare",
+   "quote": "private datasets differ so widely that it is hard to compare the different segmentation strategies that have been reported so far",
+   "page": 7
+  },
+  {
+   "claim": "Idea: the paper sums up the contests of 2012 to 2018",
+   "quote": "during the last seven instances of the International Brain Tumor Segmentation (BraTS) challenge, i.e., 2012-2018",
+   "page": 6
+  },
+  {
+   "claim": "Idea, steps 1 and 3: people traced the tumors in the shared scans, and experts approved the traces",
+   "quote": "All the imaging datasets have been segmented manually, by one to four raters, following the same annotation protocol, and their ground truth annotations were approved by experienced neuroradiologists.",
+   "page": 9
+  },
+  {
+   "claim": "63 teams took part in 2018 alone (there were 48 in 2017, same page). Computer used: the paper names no hardware anywhere, it reports on this contest",
+   "quote": "we note participation of 63 independent teams",
+   "page": 16
+  },
+  {
+   "claim": "First place for merged traces in every tracing task of 2012 and 2013 (section 3.1, 'BraTS 2012-2013')",
+   "quote": "the fused segmentation labels do consistently rank first in all tasks and both metrics",
+   "page": 16
+  },
+  {
+   "claim": "0.9: the typical (median) whole-tumor score of most teams in 2018. The score is Dice, where 1 is a full match",
+   "quote": "with a median Dice coefficient of 0.9 for most of the participating teams",
+   "page": 19
+  },
+  {
+   "claim": "0.6: about the best score of 2018 in the second task, guessing survival, which 26 of the 63 teams took on (page 16). The score is the share of patients put in the right group: short, medium or long survival (page 14), so luck gets 0.33. Figure 8 on page 21 shows the top five between about 0.56 and 0.62",
+   "quote": "the top-5 approaches obtained an accuracy around 0.6, while the rest of teams obtained an accuracy in the range of [0.15-0.55]. We should clarify that the random choice should be considered the 0.33 since this is a 3-class classification.",
+   "page": 19
+  },
+  {
+   "claim": "Actually: merged traces beat every single program. They matched experts about as well as experts match each other ('comparable to inter-rater agreement'). This is the result for 2012 and 2013",
+   "quote": "the fusion of segmentation labels from top-ranked algorithms out-performed all individual methods and was comparable to inter-rater agreement",
+   "page": 15
+  },
+  {
+   "claim": "Left open: making one program as steady as an expert (same page: 'level of robustness is still inferior to expert performance'). The page also lists what still confuses programs: 'the presence of blood products' and tumors 'featuring diffuse boundaries' (blurry edges)",
+   "quote": "We consider future research essential, in order to improve the robustness of individual approaches",
+   "page": 21
+  }
+ ]
+}

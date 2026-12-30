@@ -1,0 +1,90 @@
+{
+ "key": "texas-am-ji-1",
+ "headline": "Seven frames can show what one photo hides",
+ "title": "3D Convolutional Neural Networks for Human Action Recognition",
+ "authors_html": "**Shuiwang Ji**, Wei Xu, Ming Yang and Kai Yu",
+ "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 35, no. 1 (earlier version at ICML 2010)",
+ "year": 2013,
+ "citations": 7062,
+ "url": "https://users.eecs.northwestern.edu/~mya671/mypapers/TPAMI13_Ji_Xu_Yang_Yu.pdf",
+ "problem": "Is a relay runner giving the baton or taking it? One frozen photo cannot tell you. You need the next moment. Around 2010, AI that learned to see mostly studied one flat picture at a time, so it missed the movement.",
+ "idea": "A video is a row of still pictures called frames. Stack seven into one block. Width, height and time make it 3D. Then slide a small pattern-finder through it. It covers one spot in three frames at once, so it can learn how things move.",
+ "steps": [
+  "Take airport video. Cut the same box around a person out of seven frames, about half a second in all.",
+  "Add maps of edges and motion, made by fixed rules. Slide many pattern-finders through it all.",
+  "Boil it down to 128 numbers, then score three actions."
+ ],
+ "found": [
+  {
+   "big": "8.33%",
+   "text": "of actions caught from one frame, with just 1 false alarm per 100 other clips."
+  },
+  {
+   "big": "11.32%",
+   "text": "caught from seven frames. Best method with clues chosen by people: 10.43%."
+  },
+  {
+   "big": "14.33%",
+   "text": "with four models together. Each score is an average over three actions."
+  }
+ ],
+ "assume": "Watching movement always beats one still picture.",
+ "actually": "Not always. Seven frames clearly won at spotting phones raised to ears and objects put down. For pointing, they did slightly worse than one frame.",
+ "unknown": "how to catch more without extra false alarms. The team says most misses are hard even for people. Training also takes many clips with the answers marked.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "convolution",
+  "def": "sliding one small pattern-finder over every spot of a picture or video."
+ },
+ "caption": "Seven boards show one baton pass, moment by moment. Chip's glowing pattern-finder reaches through three boards at one spot, so it sees the hands move. One board alone cannot show that.",
+ "alt": "Seven tall film boards stand one behind the other on a red running track beside a sunflower field, each showing the same two relay runners a moment later. Chip holds a pole with a glowing see-through box that runs through the three middle boards, right where the hands pass the baton.",
+ "topic": "vision",
+ "scene": "A sunny relay race track, seen from low down beside the lanes. The ONE big thing: seven huge picture boards standing one behind the other across the red track, like a deck of cards seen at an angle. Every board shows the same two runners from the same camera spot, a moment later each time, so the baton slowly passes from one hand to the other. Chip, in a sports cap, pushes a glowing see-through box, the pattern-finder, that cuts through exactly three neighboring boards at one spot, right where the hands meet. Must be true: seven boards, in time order; the box is three boards deep and small compared with a board. Labels: \"7 frames\", \"3 frames deep\", \"Earlier\", \"Later\".",
+ "evidence": [
+  {
+   "claim": "Problem, around 2010 (the first version of this paper is from ICML 2010, reference 26 on page 10; this one was sent in on 13 April 2011, same page): networks that learned to see mostly studied flat pictures. (Same page, for the 10.43% comparison: \"Most current methods build classifiers based on complex handcrafted features\", that is, clues chosen by people)",
+   "quote": "such models are currently limited to handling 2D inputs",
+   "page": 1
+  },
+  {
+   "claim": "Seven frames, the same box in each, about half a second in all (same page: \"we extract a bounding box at the same position from frames\" numbered -6 to 6 in steps of 2, and the video runs at \"25 fps\", so 12 / 25 = 0.48 seconds). Three actions are scored (same page: \"three action classes\", CellToEar, ObjectPut and Pointing)",
+   "quote": "The temporal dimension of the cube is set to 7 in our experiments",
+   "page": 5
+  },
+  {
+   "claim": "The pattern-finder covers one spot in three frames at once. Before it, fixed rules make maps of edges and motion (same page: \"We first apply a set of hardwired kernels\", with gradient and optical flow channels)",
+   "quote": "in the spatial dimension and 3 in the temporal dimension",
+   "page": 3
+  },
+  {
+   "claim": "The result is boiled down to 128 numbers, which are used to score each action",
+   "quote": "the seven input frames have been converted into a 128D feature vector capturing the motion information in the input frames",
+   "page": 4
+  },
+  {
+   "claim": "8.33% from one frame, 11.32% from seven frames, 10.43% by the best method with clues chosen by people, all with 1 false alarm per 100 other clips. Each is the plain average of the scores for three actions, not a share of all actions. The cells of Table 2 are an image, so read them on the page: FPR 1%, Recall, Average column: 2D-CNN 0.0833; 3D-CNN s 332 0.1132; SPM cube gray+MEHI 0.1043",
+   "quote": "Performance of the Seven Methods under Multiple False Positive Rates",
+   "page": 7
+  },
+  {
+   "claim": "14.33% caught by four models combined, with the same false alarm rate (Table 3, same page, is an image: FPR 1%, Recall, method 1+2+3+4, Average column: 0.1433). Left open, part 1: most of the combined system's misses are hard even for people",
+   "quote": "most of the misclassified actions are hard to recognize even by human",
+   "page": 8
+  },
+  {
+   "claim": "Actually: a clear win for phone to ear and for putting objects down (same page: \"significantly on the action classes CellToEar and ObjectPut in all cases\"), but slightly worse for pointing than three methods, one of them the one-frame model",
+   "quote": "For the action class Pointing, the 3D CNN model achieves slightly worse performance than the other three methods.",
+   "page": 6
+  },
+  {
+   "claim": "Left open, part 2: training takes many clips with the right answer marked",
+   "quote": "it requires a large number of labeled samples",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: no hardware or training time is reported anywhere in the paper. It names only the programming language",
+   "quote": "The 3D CNN models are implemented in C++ as part of NEC’s human action recognition system",
+   "page": 4
+  }
+ ]
+}

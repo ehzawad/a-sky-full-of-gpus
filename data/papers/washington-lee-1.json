@@ -1,0 +1,86 @@
+{
+ "key": "washington-lee-1",
+ "headline": "Share the credit for an AI's answer like a team prize",
+ "title": "A Unified Approach to Interpreting Model Predictions",
+ "authors_html": "Scott M. Lundberg and **Su-In Lee**",
+ "venue": "NeurIPS",
+ "year": 2017,
+ "citations": 64505,
+ "url": "https://arxiv.org/abs/1705.07874",
+ "problem": "An AI gives you a high sickness score. Was it the fever or the cough? The most accurate AI models are often so complex that even experts struggle to make sense of them. Several tools tried to explain such models, but it was unclear how they were related, or which one to use.",
+ "idea": "Treat facts as teammates and an AI's answer as their prize. SHAP, the authors' tool, splits the prize by a 1953 recipe for team games. Only this split obeys three rules. One: the average answer plus the shares gives the AI's answer. Two: missing facts get nothing. Three: if the AI leans more on a fact, its share never drops.",
+ "steps": [
+  "Start from the average answer, with no facts known.",
+  "Reveal one fact at a time. See how the answer moves.",
+  "Try every order. A fact's average push is its share."
+ ],
+ "found": [
+  {
+   "big": "6",
+   "text": "older explaining tools turned out to share one form: add up a credit for each fact."
+  },
+  {
+   "big": "20%",
+   "text": "of a picture's dots were erased to make an AI see an 8 as a 3. Of 4 tools, SHAP chose the dots best."
+  }
+ ],
+ "assume": "The top scorer sets the team prize, so earns all of it.",
+ "actually": "Three players scored 5, 4 and 0 in a quiz, and the best score set the prize: $5. Asked to split it, 52 people most often chose $3, $2 and $0. So did SHAP. One older tool gave the top scorer all $5.",
+ "unknown": "how to get exact shares quickly. The tools here only estimate them, and may treat linked facts, such as height and weight, as unrelated.",
+ "compute": "The paper names no hardware. To explain one picture of a digit, SHAP ran the AI 50,000 times.",
+ "word": {
+  "term": "Shapley value",
+  "def": "a player's fair share of a team prize. SHAP takes its name from it."
+ },
+ "caption": "The climbers stand for facts, and the prize for an AI's answer. The team wins $1 per hold its best climber reaches. Two climbers share the first four dollars. Only one earned the fifth.",
+ "alt": "On a climbing wall with a $1 coin on each of five holds, a climber in red hangs from the top hold and one in green from the fourth, while a third waits on the mat. The lower four coins are half red, half green, and Chip sorts 3, 2 and 0 coins into three buckets.",
+ "topic": "people and AI",
+ "scene": "PLACE: a bright indoor climbing hall, seen from the mat. BIG THING: a tall, colorful climbing wall that fills the frame. Five big holds climb it, one above the other, with a gold $1 coin beside each. One climber hangs from the fifth and highest hold. A second, in another color, hangs from the fourth. A third still stands on the mat. CHIP kneels on the mat and shares out the prize, dropping coins into three buckets, one per climber. TRUE: the four lower coins on the wall are two-colored, because two climbers got that far. The top coin has only the top climber's color. The buckets hold 3, 2 and 0 coins, five in all. LABELS: Team prize: $5. $3. $2. $0. Fair shares.",
+ "evidence": [
+  {
+   "claim": "6 older tools share one form (LIME, DeepLIFT, layer-wise relevance propagation, Shapley regression values, Shapley sampling values, Quantitative Input Influence)",
+   "quote": "We show below that six current explanation methods from the literature all use the same explanation model.",
+   "page": 2
+  },
+  {
+   "claim": "idea: only this split obeys the three rules (local accuracy, missingness, consistency)",
+   "quote": "Theorem 1 Only one possible explanation model g follows Definition 1 and satisfies Properties 1, 2, and 3",
+   "page": 4
+  },
+  {
+   "claim": "idea, third rule (consistency): if the AI changes to lean more on a fact, that fact's share never drops",
+   "quote": "Consistency states that if a model changes so that some simplified input’s contribution increases or stays the same regardless of the other inputs, that input’s attribution should not decrease.",
+   "page": 4
+  },
+  {
+   "claim": "the 1953 recipe for team games",
+   "quote": "Lloyd S Shapley. “A value for n-person games”. In: Contributions to the Theory of Games 2.28 (1953)",
+   "page": 10
+  },
+  {
+   "claim": "idea, first rule, and steps: start from the average answer (the base value), add facts one at a time, average over all orders, and the shares lead from the average to the AI's answer",
+   "quote": "They explain how to get from the base value E[f (z)] that would be predicted if we did not know any features to the current output f (x). This diagram shows a single ordering. When the model is non-linear or the input features are not independent, however, the order in which features are added to the expectation matters, and the SHAP values arise from averaging the φi values across all possible orderings.",
+   "page": 5
+  },
+  {
+   "claim": "20% of the dots erased to turn an 8 into a 3; of four tools (original DeepLIFT, new DeepLIFT, SHAP, LIME), SHAP's picks moved the AI's answer most (medians over 20 pictures in Figure 5B)",
+   "quote": "we masked 20% of the pixels chosen to switch the predicted class from 8 to 3 according to the feature attribution given by each method.",
+   "page": 9
+  },
+  {
+   "claim": "actually and caption: 52 people; quiz scores of 5, 4 and 0; the best score sets the prize, $5. Most common split $3, $2 and $0, the same as SHAP; original DeepLIFT gave $5, $0 and $0 (bars of Figure 4B)",
+   "quote": "Human feature impact estimates are shown as the most common explanation given among 30 (A) and 52 (B) random individuals, respectively. (A) Feature attributions for a model output value (sickness score) of 2. The model output is 2 when fever and cough are both present, 5 when only one of fever or cough is present, and 0 otherwise. (B) Attributions of profit among three men, given according to the maximum number of questions any man got right. The first man got 5 questions right, the second 4 questions, and the third got none right, so the profit is $5.",
+   "page": 9
+  },
+  {
+   "claim": "unknown: exact shares are hard to compute, the tools estimate them and may assume that facts are unrelated",
+   "quote": "The exact computation of SHAP values is challenging. However, by combining insights from current additive feature attribution methods, we can approximate them. We describe two model-agnostic approximation methods, one that is already known (Shapley sampling values) and another that is novel (Kernel SHAP). We also describe four model-type-specific approximation methods, two of which are novel (Max SHAP, Deep SHAP). When using these methods, feature independence and model linearity are two optional assumptions simplifying the computation of the expected values",
+   "page": 5
+  },
+  {
+   "claim": "compute: no hardware is named; 50,000 runs of the network to explain one digit picture (Supplementary Figure 1 counts them as network evaluations for one example image)",
+   "quote": "SHAP and LIME were both run with 50k samples (Supplementary Figure 1)",
+   "page": 9
+  }
+ ]
+}

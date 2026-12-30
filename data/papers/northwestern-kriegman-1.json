@@ -1,0 +1,90 @@
+{
+ "key": "northwestern-kriegman-1",
+ "headline": "An AI designs a robot, and frog cells bring it to life",
+ "title": "A scalable pipeline for designing reconfigurable organisms",
+ "authors_html": "**Sam Kriegman**, Douglas Blackiston, Michael Levin and Josh Bongard",
+ "venue": "Proceedings of the National Academy of Sciences (PNAS) 117(4), 1853-1859",
+ "year": 2020,
+ "citations": 651,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6994979/",
+ "problem": "A scraped knee heals. A cracked phone does not. So why not build machines from living cells? At the time, nobody could predict how a new shape would move, so builders copied animals we know, such as a jellyfish.",
+ "idea": "Treat a body like a puzzle, with pieces of resting skin and squeezing heart muscle. There is no picture on the box, so a computer tries shape after shape in a pretend world. It keeps those that travel farthest.",
+ "steps": [
+  "Start with 50 random shapes. Copy them with small changes, keep the best, repeat 1,000 times.",
+  "Drop designs that need perfect muscle timing, are mostly muscle, or are too hard to build.",
+  "Pick one. Carve six copies by hand from frog cells."
+ ],
+ "found": [
+  {
+   "big": "5 of 6",
+   "text": "living copies crawled in the predicted direction. The sixth barely moved."
+  },
+  {
+   "big": "1 of 6",
+   "text": "clearly moved forward when turned upside down. So the design did the work, not luck."
+  },
+  {
+   "big": "10 min",
+   "text": "was all it took for cut creatures to close their wounds, in every case filmed."
+  }
+ ],
+ "assume": "What works on the computer will work in real life.",
+ "actually": "Not at first. Early designs bounced, but real creatures stayed on the floor. Adding water and sloppy muscle timing to the pretend world gave a better match.",
+ "unknown": "whether such creatures can do real jobs. They piled up specks of dye, but carried loads only on screen.",
+ "compute": "Intel processors, no GPUs. Two rounds of 100 searches, 18 to 22 hours per search.",
+ "word": {
+  "term": "evolutionary algorithm",
+  "def": "a search that copies its best tries with small random changes, again and again."
+ },
+ "caption": "Block bodies race in a pretend world, and Chip tweaks the winner: teal is skin, red is heart muscle. The dish holds its living copy, made of frog cells. Real ones are under a millimeter wide.",
+ "alt": "On a pink race mat in a playroom, Chip pushes a red heart block into a huge creature built of teal and red puzzle blocks, flagged Farthest so far. Smaller block shapes stay at the start line. In a glass dish in front stands a soft brown living copy of the same shape, with red legs.",
+ "topic": "robots",
+ "scene": "Place: a bright playroom with a jigsaw puzzle floor, seen from low down. The ONE big thing: a chunky creature, taller than Chip, built from square puzzle blocks that lock together. The upper half is teal, for skin. The lower half is red, for heart muscle, with a bite cut out below, so it stands on stubby legs. Chip pushes in the last red block. In front, the living copy crawls away: same outline, but soft, rounded and speckled brown, with a red glow where the muscle is. Behind lies a heap of smaller block shapes. Must be true: design and copy match, any block could fit anywhere, and neither has a face or looks like a frog. Labels: Skin, Heart muscle, The design, The living copy, Went nowhere.",
+ "evidence": [
+  {
+   "claim": "Problem: nobody could predict how a new shape made of cells would move, so living machines looked like known animals. The jellyfish is reference 8 on page 7, 'A tissue-engineered jellyfish with biomimetic propulsion', one of the works this sentence is about.",
+   "quote": "the inability to predict behavioral impacts of arbitrary biological construction has restricted assembly to biological machines that resemble existing organisms",
+   "page": 1
+  },
+  {
+   "claim": "Big idea, steps 2 and 3: skin (passive) and heart muscle (contractile) blocks, scored by how far they travel (page 2: 'designs were selected based on net displacement'). Step 2: the 'robustness filter' and the 'build filter' on page 2. The build filter also 'removes designs that are more than 50% muscle' (page 6). In Fig. S4 (SI Appendix page 27) the design that was built ranks 15th; all 14 above it failed the build filter, and 12 of those failed test B3, which asks for mostly passive tissue. Step 3 on page 6: 'Presumptive heart tissue was then placed between two Notch ICD injected animal caps', that is, between future skin, all from frog embryos.",
+   "quote": "configuration of passive (epidermis; green) and contractile (cardiac; red) tissues found by the evolutionary algorithm",
+   "page": 5
+  },
+  {
+   "claim": "Step 1: 50 random shapes, 1,000 rounds. Same page: 'This process of random variation and directed selection is repeated for 1000 generations.'",
+   "quote": "Each trial is initialized with a population of 50 randomly-configured designs with age zero.",
+   "page": "SI Appendix page 8 (at the end of paper.txt; https://pmc-oa-opendata.s3.amazonaws.com/PMC6994979.1/pnas.1910837117.sapp.pdf)"
+  },
+  {
+   "claim": "5 of 6, and step 3: six creatures were built to one design (page 5: 'Six reconfigurable organisms were built which embodied this'). The sixth is described just before the quote as 'more or less sessile', which means that it hardly moved. Main text, page 3: 'direction of movement matched that of the in silico design'.",
+   "quote": "The most conservative use of the data is to consider only five of the six realizations to be successful",
+   "page": "SI Appendix page 14 (at the end of paper.txt)"
+  },
+  {
+   "claim": "1 of 6 upside down. Main text, page 3, on what this shows: 'This suggests that successful transference did not result by chance but rather was due to the design itself.'",
+   "quote": "only one of the six organisms was observed to produce appreciable forward movement while inverted",
+   "page": "SI Appendix page 14 (at the end of paper.txt)"
+  },
+  {
+   "claim": "10 min: wounds closed in every filmed case. The caption of Fig. S9 says that each creature was filmed 'every five seconds, for 10 minutes'.",
+   "quote": "the biological representations were able to close the wound and survive through the remainder of the experiment",
+   "page": "SI Appendix page 32 (at the end of paper.txt)"
+  },
+  {
+   "claim": "Actually: early designs bounced ('powerful, bounding gaits'), while real creatures 'always kept part of their ventral surfaces in contact with the surface of the dish'. Two fixes: the new pretend world was 'an infinite plane submerged in water', and 'actuation was randomized' (sloppy muscle timing). All on page 6.",
+   "quote": "The behavior of designs generated on the second pass better matched the behavior of the actual living systems",
+   "page": 6
+  },
+  {
+   "claim": "Left open: carrying a load worked only in the simulation, which the paper calls in silico. In real dishes the creatures did pile up specks of dye without being designed to: 'aggregation of external particles also occurred in vivo' (SI Appendix page 17; photos in Fig. 3E and 3F on page 4). Page 5 adds: 'Beyond the applications reported here, the generality of this approach is as of yet unknown.'",
+   "quote": "This yielded evolved object transport in silico",
+   "page": 3
+  },
+  {
+   "claim": "Computer used: Intel E5-2650 v4 processors, 18 to 22 hours for each search. The two rounds had 100 searches each: Fig. S2 shows the winners of the first round, 'runs 1 through 100' (SI Appendix page 25), and those of the second round are 'the 100 designs in Fig. S3' (SI Appendix page 27). These two rounds looked for crawlers. Other goals took a few more runs, for example 16 for carrying a load. A GPU version of the simulator came out only as the team was writing (SI Appendix page 18). Caption, size: 'body diameters in the range 750±100µm at the time of initial cutting and 850±100µm after four days of healing' (SI Appendix page 12).",
+   "quote": "No trial took less than 18 wall-clock hours (432 CPU hours) or more than 22 wall-clock hours (528 CPU hours)",
+   "page": "SI Appendix page 9 (at the end of paper.txt)"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "illinois-zhang-2",
+ "headline": "Fix software bugs without letting the AI roam free",
+ "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+ "authors_html": "Chunqiu Steven Xia, Yinlin Deng, Soren Dunn and **Lingming Zhang**",
+ "venue": "Proceedings of the ACM on Software Engineering",
+ "year": 2025,
+ "citations": 1348,
+ "url": "https://arxiv.org/abs/2407.01489",
+ "problem": "A bug is a mistake in a program. Fixing one can mean finding a few wrong lines among hundreds of files. Many teams use an AI agent, which picks its own next move. But an agent can take more than 30 turns, get confused, and build on early mistakes.",
+ "idea": "Do not let the AI pick the next move. The team's tool, Agentless, leads it through the same three steps every time. Finding the bug works like a bookshop search: first the titles, then the chapter names, then the exact line.",
+ "steps": [
+  "Find: pick files, then parts of files, then lines.",
+  "Fix: ask the AI for 40 small edits that might work.",
+  "Check: run tests, keep the edits that do best, and pick the one the AI wrote most often."
+ ],
+ "found": [
+  {
+   "big": "96",
+   "text": "of 300 real bugs fixed. The next best tool with public code fixed 92."
+  },
+  {
+   "big": "$0.70",
+   "text": "average cost per bug, fixed or not. Most agents with a published cost were pricier."
+  },
+  {
+   "big": "129",
+   "text": "fixed by the best tool with private code. Eight such tools beat Agentless."
+  }
+ ],
+ "assume": "Only an AI that roams freely can fix real bugs.",
+ "actually": "A set plan can work too. On these 300 bugs it beat every agent with public code at the time.",
+ "unknown": "how to do well when a bug report gives no clue about where to look. On those bugs, the private tools, which can search freely, did better.",
+ "compute": "Not given. The AI inside was OpenAI's GPT-4o.",
+ "word": {
+  "term": "open source",
+  "def": "software whose code is public, so that anyone can read, use and change it."
+ },
+ "caption": "Each book in this shop is one file of a big program. The footprints show how far an agent roamed. Chip keeps to three steps: find the bad line, write 40 possible fixes, check them.",
+ "alt": "In a two-floor bookshop at night, Chip, in round glasses, holds a magnifying glass over a ladybug on a glowing red line in a giant open book and writes a fix on a slip of paper. The tallest pile of slips has a green check mark. A small robot with a map has left a long trail of footprints on both floors.",
+ "topic": "language",
+ "scene": "PLACE: a street bookshop at night, its front open like a doll's house, crowded shelves in many colors under a striped awning. The shop stands for one big program, and each book is one file. BIG THING: a giant open book on a front table, with one line glowing red and a red ladybug sitting on it. Chip leans over the page with a magnifying glass and a pencil. Three numbered stepping stones lead straight to the book. TRUE: a long, looping trail of footprints winds around the shelves and reaches the book too, because roaming agents also fix bugs. Beside the book lies a pile of paper slips, the top one with a green check mark. LABELS: 1. Find. 2. Fix. 3. Check. Roaming agent. 40 possible fixes.",
+ "evidence": [
+  {
+   "claim": "A few wrong lines among hundreds of files",
+   "quote": "there could be hundreds of files with thousands of lines of code each in a repository, whereas the correct locations to edit are only a few selected lines or functions",
+   "page": 6
+  },
+  {
+   "claim": "An agent can take more than 30 turns. The same page says that agents easily become confused and that an incorrect step can be amplified",
+   "quote": "an agent can take upwards of 30 or 40 turns",
+   "page": 2
+  },
+  {
+   "claim": "Agentless uses the same three steps every time and does not let the AI pick the next move",
+   "quote": "employs a simplistic three-phase process of localization, repair, and patch validation, without letting the LLM decide future actions or operate with complex tools",
+   "page": 1
+  },
+  {
+   "claim": "40 small edits, called patches in the paper, for every bug",
+   "quote": "This results in a total of 40 patches per bug",
+   "page": 9
+  },
+  {
+   "claim": "Actually: 96 of 300 bugs fixed, more than every agent with public code. Average cost $0.70 for running the tool on one bug, fixed or not (cost defined on page 10). In Table 1, 4 of the 7 agents that list a cost were pricier (CodeR, SIMA, OpenDevin, SWE-agent)",
+   "quote": "is able to achieve the highest performance of 32.00% (96 / 300) on SWE-bench Lite. Additionally, A GENTLESS only costs on average $0.70, which is less than most prior agent-based approaches",
+   "page": 11
+  },
+  {
+   "claim": "The next best tool with public code, AutoCodeRover-v2, fixed 92 (Table 1, first row of the open-source group)",
+   "quote": "92 (30.67%) 89 (29.67%) 80 (26.67%)",
+   "page": 10
+  },
+  {
+   "claim": "The best tool with private code fixed 129, and eight such tools fixed more than 96 (Table 1, top rows, lock sign)",
+   "quote": "129 (43.00%) 118 (39.33%) 115 (38.33%) 114 (38.00%) 107 (35.67%) 105 (35.00%) 102 (34.00%) 99 (33.00%)",
+   "page": 10
+  },
+  {
+   "claim": "Left open: with no clue about the place, the closed-source agents did better because they can search the code",
+   "quote": "in the case where no location clue is provided. This highlights an advantage of agent-based tools",
+   "page": 18
+  },
+  {
+   "claim": "Computer used: GPT-4o, no hardware named",
+   "quote": "using GPT-4o (gpt-4o-2024-05-13)",
+   "page": 9
+  }
+ ]
+}

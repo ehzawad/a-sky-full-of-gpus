@@ -1,0 +1,90 @@
+{
+ "key": "virginia-cheng-2",
+ "headline": "Clean a speckled photo without watching the clock",
+ "title": "A Bayesian Perspective on the Deep Image Prior",
+ "authors_html": "**Zezhou Cheng**, Matheus Gadelha, Subhransu Maji and Daniel Sheldon",
+ "venue": "Conference on Computer Vision and Pattern Recognition (CVPR)",
+ "year": 2019,
+ "citations": 182,
+ "url": "https://arxiv.org/abs/1904.07457",
+ "problem": "In 2018, another team got an AI to clean a speckled photo without studying any others. It learns to redraw that photo, real shapes first. Run it too long, and it copies the specks too. When to stop was hard to know.",
+ "idea": "Do not trust one drawing. Average many. At every learning step, the AI's settings get a small random shake, so it never settles on the specks. The average of its drawings is cleaner, and nobody has to watch the clock. Where the drawings disagree, the AI is unsure.",
+ "steps": [
+  "Give the AI random settings and one speckled photo.",
+  "Let it learn to redraw the photo, with a small random shake at every step.",
+  "Throw away the first 7,000 drawings. Average the rest."
+ ],
+ "found": [
+  {
+   "big": "30.81",
+   "text": "cleanup score on nine photos (higher is better). Same AI, other ways: 28.08 to 30.33."
+  },
+  {
+   "big": "34.51",
+   "text": "score for filling in 11 photos missing half their dots. Other ways: 31.23 to 33.77."
+  },
+  {
+   "big": "233",
+   "text": "gigabytes of memory to clean a 500 by 500 dot photo by exact math. Shaking avoids that."
+  }
+ ],
+ "assume": "Random noise can only make an AI's pictures worse.",
+ "actually": "Here it helped. The noise goes into the learning, not the photo. On every photo it beat four other ways to run this AI, even with each stopped near its peak.",
+ "unknown": "how to beat BM3D, an older tool that does no learning. It won this speckle test, 31.68 to 30.81.",
+ "compute": "The paper names no GPU or time. It thanks a funder of the University of Massachusetts GPU cluster.",
+ "word": {
+  "term": "prior",
+  "def": "a starting hunch. This AI leans toward smooth pictures. The team worked out its math."
+ },
+ "caption": "Cooking stands for learning to copy the speckled photo. Old way: cook too long, and you copy the specks. New way: Chip shakes the pan, throws out the first tries and averages the rest.",
+ "alt": "In a night kitchen, Chip, the little GPU character, shakes a giant pan with a pancake that shows a red house, a raccoon in a trash can gets the first blurry tries, and the rest pile up into one clean picture, while a shelf holds a clock and three pancakes that go from blurry to clear to covered in specks.",
+ "topic": "vision",
+ "scene": "Place: a bakery at night that makes photo cakes. The ONE big thing: two huge brick ovens side by side, glowing orange and filling most of the frame. Between them hangs a photo of a red house with black specks, which both ovens copy. Left oven: three cakes in a row. The first house is blurry, the second is clear, the third has the same specks as the photo. Right oven: Chip, in a baker's hat and mitts, gently shakes the tray, shown by wiggle lines. Its later cakes show the same clear house. A cat sleeps on the big timer. Must be true: both rows run from short to long baking, and only the left goes bad. Labels: 'Speckled photo', 'Old way', 'Stop here!', 'Too long', 'New way: shake'.",
+ "evidence": [
+  {
+   "claim": "Problem and New word: in 2018 another team (Ulyanov et al., reference 26) got a network to do this with no other pictures ('no prior training is needed', page 1), because its design leans toward smooth pictures",
+   "quote": "the output of a suitably designed convolutional network on random inputs tends to be smooth and induces a natural image prior",
+   "page": 1
+  },
+  {
+   "claim": "Problem: run too long it copies the specks ('reaches a peak but gradually degrades', page 6; 'overfits to the noise', page 6), and the stopping time is hard to know",
+   "quote": "these methods still have to rely on early stopping, which is hard to set in practice",
+   "page": 6
+  },
+  {
+   "claim": "Idea and steps: a small random shake at every step ('adding noise to all parameters', page 6), then an average after a warm-up that is thrown away. 7,000 is for speckled photos, as in step 1 ('We used 7K burn-in iterations and 20K training iterations for image denoising task', page 6); filling in dots used 20,000. Where the drawings differ, the AI is unsure ('variances of estimates as a measure of uncertainty', page 1)",
+   "quote": "adds Gaussian noise to the gradients at each step to estimate the posterior sample averages after a “burn in” phase",
+   "page": 5
+  },
+  {
+   "claim": "30.81 on nine photos ('9 colored images', page 6). The same AI run four other ways, Table 1 on page 8, column Average: 28.08, 29.10, 28.81 and 30.33. BM3D, a different kind of tool, is not in that range",
+   "quote": "SGLD improves the average PNSR to 30.81",
+   "page": 7
+  },
+  {
+   "claim": "34.51 on 11 photos with half their dots removed ('50% of the pixels are randomly dropped', '11 grayscale images', page 7). The same AI run four other ways, Table 2 on page 8, column Average: 31.23, 31.34, 33.21 and 33.77",
+   "quote": "it outperforms the baselines and improves over the results reported in [26] from 33.48 to 34.51 PSNR",
+   "page": 7
+  },
+  {
+   "claim": "233 gigabytes to work by exact math ('for exact inference where n is the number of pixels', page 7), with the formula in the New word box ('We analytically derive the kernel as a function of the network architecture and input distribution', page 1). Shaking avoids that cost ('Instead, we conduct posterior sampling based on stochastic gradient Langevin dynamics', page 1)",
+   "quote": "a 500×500 image requires 233 GB memory",
+   "page": 7
+  },
+  {
+   "claim": "Actually: best of the five ways on every photo in Table 1 and Table 2 (page 8), although the other four were stopped by hand at the step with 'essentially the best reconstruction error' (page 6)",
+   "quote": "SGLD outperforms the baseline methods across all images",
+   "page": 6
+  },
+  {
+   "claim": "Left open: BM3D, one of the 'learning-free approaches' (page 2), scored higher on average, 31.68 to 30.81 (Table 1, page 8)",
+   "quote": "BM3D [6] obtains an average PSNR of 31.68",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: the paper only thanks a funder of the UMass GPU cluster. No GPU model and no running time appear anywhere in the paper or its supplement",
+   "quote": "the MassTech Collaborative for funding the UMass GPU cluster",
+   "page": 7
+  }
+ ]
+}

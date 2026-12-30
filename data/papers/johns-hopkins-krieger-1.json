@@ -1,0 +1,90 @@
+{
+ "key": "johns-hopkins-krieger-1",
+ "headline": "A robot sews between breaths while a person watches",
+ "title": "Autonomous robotic laparoscopic surgery for intestinal anastomosis",
+ "authors_html": "Hamed Saeidi, Justin D. Opfermann, Michael Kam, **Axel Krieger** and 4 others",
+ "venue": "Science Robotics, vol. 7, no. 62",
+ "year": 2022,
+ "citations": 566,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8992572/",
+ "problem": "US surgeons join cut tubes in the body, a job called anastomosis, over a million times a year. Evenly spaced stitches help stop leaks. But an intestine is soft and shifts with each breath, so a fixed plan fails. With the well-known da Vinci surgery robot, a surgeon steered every move.",
+ "idea": "Let the robot, STAR, plan and sew. It draws two stitch plans. A person picks one, like a coach picking a play, and keeps watch. An AI follows the breathing, so the needle goes in during the pause, when the tube lies still.",
+ "steps": [
+  "Track glowing dots on the tube until it lies still.",
+  "Map it in 3D. Offer two plans: evenly spaced stitches, or the same plus extras at tricky corners.",
+  "Sew a stitch and look again. If the tube moved more than 3 millimeters, ask to plan again."
+ ],
+ "found": [
+  {
+   "big": "83%",
+   "text": "of stitches in imitation intestine were right the first time. A person adjusted the rest."
+  },
+  {
+   "big": "26%",
+   "text": "unevenness in stitch gaps. Surgeons had more: 41% steering a robot, 45% with hand tools."
+  },
+  {
+   "big": "55",
+   "text": "minutes per lab test. Surgeons took 32 steering a robot and 51 with hand tools."
+  }
+ ],
+ "assume": "A robot that operates by itself needs no help.",
+ "actually": "A person approved each plan and kept watch. In four sleeping pigs, the needle also waited for a person's OK, and about one stitch in three needed a nudge.",
+ "unknown": "how it would do on people. After a week, the pigs had healed much like one treated by a surgeon. But two of the four robot seams leaked more easily in a test.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "laparoscopic surgery",
+  "def": "an operation done through small holes, as here, with a camera and long, thin tools."
+ },
+ "caption": "The ball's halves stand in for two ends of intestine. The air ring moves them like breathing. The coach picks a stitch plan. Chip, the robot, sews only when the scoreboard shows a pause.",
+ "alt": "In a football stadium, Chip, in a yellow helmet, stands on a ladder and sews the two halves of a giant football together with even white stitches. A coach holds up one of two plan cards. The scoreboard shows a wavy line that has just gone flat.",
+ "topic": "robots",
+ "scene": "PLACE: a sunny football stadium, seen from low on the grass, with cheering stands behind. BIG THING: a giant, soft American football in two halves, end to end on an air cushion that rises and sinks like slow breathing. Chip, on a ladder at the gap, holds a huge curved needle and waits. Evenly spaced white stitches already join half of the seam. Two glowing dots mark its ends. The scoreboard shows the breathing as a wave with a flat part. TRUE: the robot sews, and a person chooses and watches. A coach points at one of two plan cards: an even row of stitches, or the same row with extras at both ends. Nothing medical, no animals. LABELS: \"Even gaps\", \"Extra at the corners\", \"Coach picks\", \"Sew now\"",
+ "evidence": [
+  {
+   "claim": "Problem: well over a million such joins a year in the US. Same page: in soft tissue, 'preoperative surgical planning such as in rigid tissues is not a viable solution', and with da Vinci, which the paper calls 'the most well-known example' of a robot without any autonomy, 'every motion of the robot during surgery is teleoperated by the surgeon via a master console'. Evenly spaced stitches: page 5 says that spacing and depth 'are known to directly affect the quality of a leak-free anastomosis'",
+   "quote": "Well over a million anastomoses are performed in the USA each year",
+   "page": 2
+  },
+  {
+   "claim": "Idea and step 2: STAR makes two plans, and a person picks one",
+   "quote": "the operator can select one of two suture plans: 1) Uniform spacing across the entire sample, or 2) uniform spacing with additional stitches in the corners of the tissue to elicit leak free closure in difficult geometry",
+   "page": 4
+  },
+  {
+   "claim": "Headline and idea: the needle goes in during the pause between breaths. Page 4: the tracker 'detects when the patient is temporarily not breathing (i.e., target tissue has reached a stop position due to a pause in the breathing cycle)'; it is an AI, a small neural network",
+   "quote": "to enforce that sutures are applied during the rest phase of the breathing cycle",
+   "page": 5
+  },
+  {
+   "claim": "Step 3: over 3 millimeters of movement, and STAR asks for a new plan. Step 1: the glowing dots are fluorescent markers on the corners of the tissue; page 10 says that the end of the breathing motion 'triggers a 3D point cloud collection'",
+   "quote": "If STAR detects a change in tissue position greater than 3mm",
+   "page": 4
+  },
+  {
+   "claim": "83% right the first time: 118 stitches in 5 tests on imitation ('phantom') bowel. For the rest, 'the operator would interrupt the suture plan to correct the positioning of the suture tool' (same page). The final journal version gives the same number",
+   "quote": "at the first attempt 83.05% of the time",
+   "page": 5
+  },
+  {
+   "claim": "26% against 41% and 45%: the coefficient of variation, which is how much the gaps between stitches spread around their average, so lower is more even. LAP is a surgeon using hand-held tools through small holes, RAS a surgeon steering a da Vinci robot, STAR the new robot",
+   "quote": "the coefficient of variance for LAP, RAS, and STAR was 45.37%, 41.42%, and 26.36% respectively",
+   "page": 6
+  },
+  {
+   "claim": "55, 32 and 51 minutes per lab test. The 55 and the 51 are 'similar' (P = 0.8091), so the page lists the times without calling STAR slower than work with hand-held tools",
+   "quote": "RAS was the fastest method for completing the task (31.96 ± 9.01 minutes), followed by LAP (51.08 ± 32.72 minutes), and STAR (55.41 ± 2.94 minutes)",
+   "page": 6
+  },
+  {
+   "claim": "Actually: in the four pigs, 29 of 86 stitches needed a nudge, about one in three. Same page: 'approval of firing the needle' was added for the pigs. Page 3: the operator 'approves a re-planning step and monitors the robot for repeating a stitch as needed'. Page 11: 'The anesthetized animal'",
+   "quote": "The total number of sutures requiring manual adjustments were 29 (66.28% correctly placed stitches in the first attempt)",
+   "page": 7
+  },
+  {
+   "claim": "Left open: only pigs were treated, four by the robot and one by a surgeon ('manual laparoscopic control (n = 1)', same page). Page 7: 'there was no observable difference in wound healing and inflammatory changes'; page 6: 'monitored for a one-week survival period'. Pressure test, Table 1: the seams of STAR 1 and STAR 2 held only 0.23 and 0.12 psi; STAR 3, STAR 4 and the surgeon's seam held 1.2, the most that was tried (page 7). The final journal version has the same table and lists the single comparison among its limitations. Computer used: neither version names a computer or a running time",
+   "quote": "STAR 1 32.7 36.4 0.23 85 STAR 2 35.4 37.3 0.12",
+   "page": 24
+  }
+ ]
+}

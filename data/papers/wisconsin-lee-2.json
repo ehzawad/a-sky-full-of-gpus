@@ -1,0 +1,90 @@
+{
+ "key": "wisconsin-lee-2",
+ "headline": "A few simple fixes beat a mountain of training photos",
+ "title": "Improved Baselines with Visual Instruction Tuning",
+ "authors_html": "Haotian Liu, Chunyuan Li, Yuheng Li and **Yong Jae Lee**",
+ "venue": "CVPR",
+ "year": 2024,
+ "citations": 7568,
+ "url": "https://arxiv.org/abs/2310.03744",
+ "problem": "LLaVA, the team's photo chatbot, chatted well but slipped on quizzes that want one word. A rival did the reverse. Asked to explain in detail if a photo was odd, it just said yes. Too much differed between the two to be sure why.",
+ "idea": "Keep LLaVA's simple design: a ready-made AI eye linked to a chatbot. Then change one thing at a time. Some fixes are better parts. One is just a sentence, added to a question, that says how long the answer should be. So the AI learns when to be brief and when to explain.",
+ "steps": [
+  "Add quick photo quizzes to its lessons. End each with a clear order, such as: use one word or phrase.",
+  "Fit better parts: a sharper eye, a link with two layers instead of one, and a bigger chatbot.",
+  "Add more kinds of photo questions. Check the scores after each change. The result: LLaVA-1.5."
+ ],
+ "found": [
+  {
+   "big": "11",
+   "text": "of 12 photo tests were won by LLaVA-1.5, against other all-round AIs."
+  },
+  {
+   "big": "67.8%",
+   "text": "of questions the photo cannot answer were caught, once the AI was told to say so. Before: 11.1%."
+  },
+  {
+   "big": "98%",
+   "text": "or more of its overall score stayed when it trained on only half of the lessons."
+  }
+ ],
+ "assume": "A photo chatbot needs a mountain of extra photos.",
+ "actually": "With 1.2 million examples, LLaVA-1.5 beat rivals that had 129 million or more. But its ready-made eye had already learned from a web-sized pile of photos.",
+ "unknown": "how to chat about several photos at once. The AI also still made things up at times.",
+ "compute": "One machine with eight A100 GPUs: about 6 hours of warm-up, then about 20 hours of lessons.",
+ "word": {
+  "term": "baseline",
+  "def": "a simple version that new ideas must beat."
+ },
+ "caption": "The machine is the AI. Its eye looks at a photo, then the chatbot mixes a fresh answer: one word in the mug, more in the bowl. Chip fits better parts. The rival needed a mountain of photos.",
+ "alt": "On a sunny ski slope, Chip, in a woolly hat, sits on a huge machine and tightens a link with two glass chambers. The link joins a giant eye, which looks at a photo of a cow on skis, to a glass chat bubble full of letters. A mug holds the word cow and a big bowl holds a longer answer. Behind, a gray rival machine is buried in a mountain of photos.",
+ "topic": "vision",
+ "scene": "Place: a bright train station hall. The ONE big thing: a giant drinks vending machine with its front cut open. It stands for the AI. A photo of a person in a yellow shirt slides in at the top. Inside, a big lens looks at it, a pipe with two chambers leads to a large mixing tank, and a spout pours. Two buttons: one fills a tiny cup, the other a huge cup. Chip, on a ladder with a wrench, fits the new pipe. The old small lens and thin pipe lie on the floor. Behind, a rival machine is half buried under a mountain of photos. Must be true: answers are mixed fresh, with no ready-made ones inside. Labels: 'Sharper eye', 'Stronger link', 'Bigger chatbot', 'One word', 'Explain', 'Rival'.",
+ "evidence": [
+  {
+   "claim": "Problem: LLaVA was good at chatting, but on one-word quizzes it did badly (page 3: “LLaVA falls short on academic benchmarks”). The rival, InstructBLIP, just said yes about a photo of a man ironing on the back of a car (page 3, Table 1: “Is this unusual? Please explain in detail. yes”). There were guesses, but nobody was sure why the two differed",
+   "quote": "Given the significant differences in the model architecture and training data between them, the root cause of the disparity in their capabilities remains elusive",
+   "page": 1
+  },
+  {
+   "claim": "Idea and step 1: one sentence at the end of the question sets the length of the answer. Quizzes were missing from LLaVA's first lessons (page 3: “due to the lack of such data in the training distribution”). Four of the added quiz sets use this order, others use their own (Table 7, page 9). The study changes things in a controlled way (page 1: “the first systematic study to investigate the design choices of LMMs in a controlled setting”)",
+   "quote": "we propose to use a single response formatting prompt that clearly indicates the output format. It is appended at the end of VQA questions when promoting short answers: Answer the question using a single word or phrase.",
+   "page": 3
+  },
+  {
+   "claim": "Steps 2 and 3: a link with two layers instead of one (page 3: “LLaVA uses a single linear layer”), a sharper eye (page 4: “We further scale up the input image resolution”), a bigger chatbot and more kinds of photo questions. Table 2 on page 4 gives the scores after each change (“+MLP VL connector”, “+Scale up resolution”, “+Scale up LLM”)",
+   "quote": "we find that improving the vision-language connector’s representation power with a two-layer MLP can improve LLaVA’s multimodal capabilities, compared with the original linear projection.",
+   "page": 3
+  },
+  {
+   "claim": "11 of 12 tests (page 5: “totalling 12 benchmarks”). On the twelfth, TextVQA, Qwen-VL did better, 63.8 against 61.3 (Table 3). The page says all-round AIs because a much larger specialist, PaLI-X, scored higher on some of these tests (Table 3)",
+   "quote": "LLaVA-1.5 achieves SoTA on a broad range of 11 tasks",
+   "page": 1
+  },
+  {
+   "claim": "67.8% of the questions that a photo cannot answer were spotted, against 11.1% before the AI was told to answer Unanswerable when the photo does not show enough (VizWiz test, prompt in Table 8, page 9)",
+   "quote": "our response format prompt (see Appendix) effectively instructs the model to do so (11.1% → 67.8% on unanswerable questions).",
+   "page": 7
+  },
+  {
+   "claim": "98% or more of the overall score kept with half of the lessons. The half is taken from the 665,000 lessons (Table 7, page 9: “Instruction-following Data Mixture of LLaVA-1.5”), not from all 1.2 million examples",
+   "quote": "with only 50% of the samples, the model still maintains more than 98% of the full dataset performance.",
+   "page": 8
+  },
+  {
+   "claim": "Headline, Assume and Actually: 1.2 million examples, 558,000 for the warm-up and 665,000 lessons (Table 3, page 5). Rivals warmed up on 129 million, 353 million or 1.4 billion pairs of photo and text (same table). This questions “the common belief that LMMs require significant amount of vision-language alignment pretraining” (page 6). The examples are extra, because the eye had been trained before by others (page 6: “are already pretrained on web-scale image-text paired data”)",
+   "quote": "Our final 13B checkpoint uses merely 1.2M publicly available data, and finishes full training in ∼1 day on a single 8-A100 node.",
+   "page": 1
+  },
+  {
+   "claim": "Left open: one photo at a time only, and it still makes things up (page 13: “is not exempt from producing hallucinations”)",
+   "quote": "LLaVA-1.5 is not yet capable of processing multiple images due to the lack of such instruction-following data, and the limit of the context length.",
+   "page": 13
+  },
+  {
+   "claim": "Computer used: eight A100 GPUs in one machine, about 6 hours of warm-up and about 20 hours of lessons",
+   "quote": "the training of LLaVA-1.5 is ∼2× as long as LLaVA: ∼6 hours of pretraining and ∼20 hours of visual instruction tuning, using 8× A100s.",
+   "page": 4
+  }
+ ]
+}

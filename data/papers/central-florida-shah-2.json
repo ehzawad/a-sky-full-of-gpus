@@ -1,0 +1,90 @@
+{
+ "key": "central-florida-shah-2",
+ "headline": "Teach AI to spot trouble without telling it when",
+ "title": "Real-world Anomaly Detection in Surveillance Videos",
+ "authors_html": "Waqas Sultani, Chen Chen and **Mubarak Shah**",
+ "venue": "CVPR",
+ "year": 2018,
+ "citations": 3310,
+ "url": "https://arxiv.org/abs/1801.04264",
+ "problem": "So many cameras watch streets and shops that police cannot keep up. An AI could help. But to teach it what trouble looks like, people had to mark the exact moment of each crash or theft in hours of video. That takes ages.",
+ "idea": "Give the AI only a rough hint: this video has trouble somewhere, that one has none. In the calm video, anything that looks odd must be harmless, so the AI learns to ignore it. In the other, what still stands out is probably the trouble.",
+ "steps": [
+  "Collect 1,900 real security camera videos: half have trouble somewhere, half are calm.",
+  "Cut each into 32 pieces, like floats in a parade. Give every piece a trouble score from 0 to 1.",
+  "Push up the top score in a trouble video. Push down the top score in a calm one. Repeat."
+ ],
+ "found": [
+  {
+   "big": "75.41%",
+   "text": "chance that trouble outscores calm. Older methods: 65.51%, 50.6%. Coin flip: 50%."
+  },
+  {
+   "big": "1.9%",
+   "text": "false alarm rate on calm videos. The older methods had 3.1% and 27.2%."
+  },
+  {
+   "big": "28.4%",
+   "text": "right when asked to name the event, such as fighting. This was the better of two AIs."
+  }
+ ],
+ "assume": "If AI knows what is normal, the rest is trouble.",
+ "actually": "It may be impossible to show AI every kind of normal. The older methods saw only normal videos, and raised more false alarms than this AI, which saw trouble too.",
+ "unknown": "darkness and harmless crowds. The AI missed a break-in at night, and people watching a street race set off a false alarm. Privacy is not discussed.",
+ "compute": "The paper does not say. An early draft online says the finished AI ran on one NVIDIA GTX 1080 GPU.",
+ "word": {
+  "term": "weak label",
+  "def": "a rough hint, such as 'trouble somewhere in this video'."
+ },
+ "caption": "Each parade is a video cut into pieces. Lit lanterns show trouble scores. Chip knows the upper parade hides trouble, but not where. Chip lifts its top score (0.8) and lowers the calm one's (0.5).",
+ "alt": "Two lantern parades cross a town at night on streets that look like film strips. Beside each float, lit lanterns show its score. In the top parade a raccoon runs off with a cake and scores highest, 0.8. In the calm parade below, a friendly dragon scores highest, 0.5. Chip lights one more lantern at the raccoon and puts one out at the dragon.",
+ "topic": "vision",
+ "scene": "PLACE: a lantern parade in a town at dusk, seen from a rooftop. BIG THING: two long parades, one above the other, that run off both sides of the frame like film strips. Equal blocks hold one float each: a band, flowers, a giant duck, a cake. In the top parade a raccoon runs off with the cake. In the bottom parade nothing is wrong, but one float looks odd: a big, friendly dragon. Chip leans out beside a street camera and hangs a score bar over each float. TRUE: one thief, in the top parade only. Its banner warns of trouble but not where. Only the two highest bars show numbers: 0.8 over the raccoon, 0.5 over the dragon. Nobody is hurt. LABELS: Trouble somewhere, All calm, 0.8, 0.5.",
+ "evidence": [
+  {
+   "claim": "Problem, idea and new word: marking exact moments takes too long, so each video gets one rough hint. Page 2: 'we only know the video-level labels, i.e. a video is normal or contains anomaly somewhere, but we do not know where.' Page 1 on the cameras, in 'streets, intersections, banks, shopping malls': 'the monitoring capability of law enforcement agencies has not kept pace'. Page 3 on the usual way to teach: 'a classifier needs temporal annotations of each segment in videos'",
+   "quote": "To avoid annotating the anomalous segments or clips in training videos, which is very time consuming, we propose to learn anomaly through the deep multiple instance ranking framework by leveraging weakly labeled training videos",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: 950 videos with trouble and 950 calm ones, 1,900 in all (128 hours, 13 kinds of trouble)",
+   "quote": "950 unedited real-world surveillance videos with clear anomalies are collected. Using the same constraints, 950 normal videos are gathered, leading to a total of 1900 videos in our dataset.",
+   "page": 5
+  },
+  {
+   "claim": "Idea, steps 2 and 3: the oddest piece of a calm video is harmless ('considered as a hard instance which may generate a false alarm', same page), so its score is pushed down. The top piece of the other video 'is most likely to be the true positive', the real trouble (page 3)",
+   "quote": "The segment corresponding to the highest anomaly score in the negative bag is the one looks most similar to an anomalous segment but actually is a normal instance.",
+   "page": 4
+  },
+  {
+   "claim": "Steps 2 and 3, caption and picture: 32 pieces per video, and only the top score of each video is compared. The example scores in Figure 1 have the top ones in red: 0.8 in the trouble video, 0.5 in the calm one. The last layer is a sigmoid (page 5), so scores run from 0 to 1",
+   "quote": "computes the ranking loss between the highest scored instances (shown in red) in the positive bag and the negative bag.",
+   "page": 4
+  },
+  {
+   "claim": "Found 1: Table 3, AUC in percent (printed without a % sign), counted over video frames (page 5): yes-or-no classifier 50.0, Hasan et al. 50.6, Lu et al. 65.51, this method 74.44, and 75.41 with two small extra rules (few high scores, no sudden jumps). AUC is the chance that a random trouble frame scores above a random normal one, so a coin flip gives 50 by definition",
+   "quote": "50.0 50.6 65.51 74.44 75.41",
+   "page": 8
+  },
+  {
+   "claim": "Found 2 and actually: Table 4, false alarm rate on normal test videos at a 50% threshold. The table prints rates without a % sign. [18] is Hasan et al., [28] is Lu et al. Both learned from normal videos only: 'to learn the normal behaviors' (page 6), 'the network on normal videos' (page 7)",
+   "quote": "Method [18] [28] Proposed False alarm rate 27.2 3.1 1.9",
+   "page": 8
+  },
+  {
+   "claim": "Assume and actually: the older idea was that whatever differs from the learned normal is trouble. Page 8 adds: 'This validates that using both anomalous and normal videos for training helps our deep MIL ranking model to learn more general normal patterns.'",
+   "quote": "this assumption may not hold true because it is very difficult or impossible to define a normal event which takes all possible normal patterns/behaviors into account",
+   "page": 2
+  },
+  {
+   "claim": "Found 3: Table 5, percent of videos given the right event name by the two AIs tried: C3D 23.0, TCNN 28.4. Page 8: 'we use 50 videos from each event'. Fighting is one of the event names (Figure 9)",
+   "quote": "Method Accuracy C3D [36] 23.0 TCNN [21] 28.4",
+   "page": 9
+  },
+  {
+   "claim": "Left open: a crowd set off a false alarm, and a burglary was missed 'because of the darkness of the scene (a night video)' (page 7). The word privacy does not appear. Computer used: the final paper (arXiv version 3, read here) names no computer. Only version 1 of 12 January 2018 (https://arxiv.org/pdf/1801.04264v1, page 8) says: 'Our method is quite fast and runs at 367 frames/sec on a Nvidia Geforce GTX 1080 GPU.' Versions 2 and 3 cut that line",
+   "quote": "our method produces false alarms due to sudden people gathering (watching a relay race in street). In other words, it fails to identify the normal group activity.",
+   "page": 8
+  }
+ ]
+}

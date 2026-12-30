@@ -1,0 +1,90 @@
+{
+ "key": "penn-loquercio-1",
+ "headline": "A drone trained on pretend trees dodges real ones",
+ "title": "Learning high-speed flight in the wild",
+ "authors_html": "**Antonio Loquercio**, Elia Kaufmann, René Ranftl, Matthias Müller, Vladlen Koltun and Davide Scaramuzza",
+ "venue": "Science Robotics 6(59)",
+ "year": 2021,
+ "citations": 671,
+ "url": "https://arxiv.org/abs/2110.05113",
+ "problem": "In 2021, most self-flying drones worked in steps: look, build a map, plan a path. Each step added delay, and at high speed a tree can arrive before the plan does. Only expert human pilots could push a drone to its limits.",
+ "idea": "Skip the map. A small AI turns the drone's view straight into a path. It learned only in a simulation, a computer-made world, by copying a teacher program with a perfect 3D map. The AI saw only rough distances, as the real drone does.",
+ "steps": [
+  "Each moment, the teacher tries 50,000 short paths past pretend trees or blocks. It keeps the best three.",
+  "The AI learns to copy those paths and rate their risk.",
+  "In real forests, snow and ruins, it offers three paths about 24 times a second. The least risky one wins."
+ ],
+ "found": [
+  {
+   "big": "10",
+   "text": "meters per second (22 mph): its top average speed in nature. 3 of 5 tries had no crash."
+  },
+  {
+   "big": "2.29",
+   "text": "meters per second: the top average speed of similar earlier drones in similar places."
+  },
+  {
+   "big": "70%",
+   "text": "of simulated 10 m/s flights reached the goal. Two earlier methods managed 20% at best."
+  }
+ ],
+ "assume": "A practice world must look real to be useful.",
+ "actually": "Distance mattered more than looks. Pictures that show distance look much the same in both worlds. In simulated tests, color pictures did far worse.",
+ "unknown": "safe flight at 10 m/s or more. At that speed, even the all-seeing teacher often found no safe path.",
+ "compute": "A small Jetson TX2 computer on the drone, and an RTX 2080 GPU in timing tests. No training time is given.",
+ "word": {
+  "term": "latency",
+  "def": "the delay between seeing something and acting on it. Gamers call it lag."
+ },
+ "caption": "The practice world is a simulation. Its teacher, Chip, draws safe paths on a full map. The drone sees only distance. Out in the real forest, it takes the safest of three paths (green).",
+ "alt": "From a dark forest we look into a bright practice world full of toy trees. A big four-rotor drone flies out, and its round eye shows trees in orange and purple. Inside, Chip draws green, safe paths on a full map. Three dotted paths lie ahead of the drone. One hits a real tree, and a green one leads clear.",
+ "topic": "robots",
+ "scene": "PLACE: a bright toy factory with a huge open gate, and a real, shadowy forest outside. The ONE big thing is a four-rotor drone, drawn large, that banks between giant toy trees, blocks and cylinders on the factory floor. Chip, the teacher, stands on a ladder and holds up a full map of the floor with three safe paths drawn on it. A dotted line shows the drone's way past the toys and out of the gate. Must be true: only Chip has the map, the drone has just a small camera, nobody steers it, and real trees stand only outside. The drone may see near things in orange and far things in purple. Labels: Practice world, Teacher sees all, Drone sees distance, Real forest.",
+ "evidence": [
+  {
+   "claim": "Problem (the page says 2021, the year of the paper): self-flying drones usually worked in steps, one after the other, and each step added delay. Page 1 also says that only expert human pilots had been able to fully use a drone's abilities. Page 7: the older methods changed course only when close to a wall, often too late.",
+   "quote": "The subtasks are executed sequentially, leading to increased processing latency and a compounding of errors through the pipeline.",
+   "page": 1
+  },
+  {
+   "claim": "Headline, idea and step 3: go straight from what the sensors see to a path, learn only in simulation by copying a teacher, then fly in real places never seen in training. Page 3: the teacher has a 3D model of the world and no time limit, and the network gets a noisy distance picture. It also gets the drone's speed and tilt and the desired direction (page 13). Ruins: page 4, Figure 2, and page 5.",
+   "quote": "The sensorimotor mapping is performed by a convolutional network that is trained exclusively in simulation via privileged learning: imitating an expert with access to privileged information. By simulating realistic sensor noise, our approach achieves zero-shot transfer from simulation to challenging real-world environments that were never experienced during training: dense forests, snow-covered terrain, derailed trains, and collapsed buildings.",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: 50,000 short paths, and the three best that hit nothing (same page). Page 12: the teacher starts from where the drone is now and plans the next second, so this happens again for every practice moment. Practice courses are made of simulated trees or simple shapes such as cylinders and cubes (pages 3 and 14).",
+   "quote": "we sample a total of 50 thousands trajectories",
+   "page": 13
+  },
+  {
+   "claim": "Steps 2 and 3: about 24 new plans a second (page 9 also says about 24 Hz). Page 12, Figure 6: the network learns by imitation to predict the three best paths, and the drone follows the one with the lowest predicted collision cost. Page 13: rating each path by its collision cost is part of the training. If several paths look equally safe, the drone takes the one that needs the least effort.",
+   "quote": "the Tensorflow node predicts trajectories at 24.7 Hz on the physical platform",
+   "page": 19
+  },
+  {
+   "claim": "Found: 2.29 m/s for earlier systems and 10 m/s for this drone, both average speeds, in similar places. 10 m/s was the highest real-world speed tested. 60% success at 10 m/s in nature is 3 of 5 flights: the bar chart in Figure 3E (page 6) shows 5 flights in nature at this speed, 2 of them crashes. 10 m/s is 22.4 miles per hour (our conversion).",
+   "quote": "state-of-the-art methods with comparable actuation, sensing, and computation [18, 31] achieve in similar environments a maximum average speed of 2.29 m s−1 . To study the limit of the system, we set the platform’s average speed to 7 m s−1 . Despite the very high-speed, the maneuver was successfully completed in 8 out of 10 experiments. The two failures happened when objects entered the field of view very late because of the high angular velocity of the platform. Given the good performance at 7 m s−1 , we push the average flight speed even higher to 10 m s−1 . At this speed, external disturbances, e.g. aerodynamics, battery power drops, and motion-blur start to play an important role and widen the simulation to reality gap. Nonetheless, we achieve a success rate of 60%",
+   "page": 5
+  },
+  {
+   "claim": "Found: 70% at 10 m/s in simulation, the average of 60% in the forest, 70% in the disaster zone and 80% in the city street (Figure 4, page 8), with 10 flights each (page 7). A flight counts as a success if it ends within 5 meters of the goal without a crash (page 5). The two older methods got 0% and 0% in the forest, 0% and 20% in the disaster zone, 0% and 20% in the city street.",
+   "quote": "our method can reliably fly at high-speeds through all environments, achieving an average success rate of 70% at 10 m s−1",
+   "page": 5
+  },
+  {
+   "claim": "Actually: training on color pictures made it much worse. Page 14, Figure 7a: at 7 m/s, success fell from 100% to 30%, and at 10 m/s from 60% to 0%. This test was run in the simulation: the 56 real flights on pages 3 and 5 (31 in nature, 19 at human-made places, 6 through the hangar gap) include no color version, and none went faster than 10 m/s. Page 11: distance pictures show 'only a negligible domain shift from simulation to the real world'. Page 10, Figure 5: they are more similar than color pictures are. Page 3: the practice courses use schematic trees and shapes such as cylinders and cubes.",
+   "quote": "When training on color images (RGB) performance drops significantly.",
+   "page": 15
+  },
+  {
+   "claim": "Left open: low success at 10 m/s or more, where even the teacher often finds no safe path.",
+   "quote": "At these speeds even our expert policy, despite having perfect knowledge of the environment, often fails to find collision-free trajectories.",
+   "page": 11
+  },
+  {
+   "claim": "Computer used: an NVIDIA Jetson TX2 on the drone. Page 7: timings were also taken on a desktop computer with a GeForce RTX 2080 GPU. No page gives a training time or says which computer trained the network.",
+   "quote": "The platform’s main computational unit is an NVIDIA Jetson TX2",
+   "page": 19
+  }
+ ]
+}

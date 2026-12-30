@@ -1,0 +1,90 @@
+{
+ "key": "utah-marino-2",
+ "headline": "A web of facts helps AI name what it sees",
+ "title": "The More You Know: Using Knowledge Graphs for Image Classification",
+ "authors_html": "**Kenneth Marino**, Ruslan Salakhutdinov and Abhinav Gupta",
+ "venue": "CVPR",
+ "year": 2017,
+ "citations": 353,
+ "url": "https://arxiv.org/abs/1612.04844",
+ "problem": "An elephant shrew looks like a mouse with a little trunk for a nose. Now you could probably spot one in the wild. Most photo AIs of the time could not use such hints. They usually needed thousands of labeled photos of each thing.",
+ "idea": "Give the AI a web of facts, such as “a person wears jeans,” taken from photos that people had labeled. In a speed test with a web of 2,000 things, an earlier method took over a minute per photo. So this AI starts from what it can spot and searches only the useful part.",
+ "steps": [
+  "Use a ready-made detector to spot, say, a person.",
+  "Pass that clue along the links, from person to jeans.",
+  "Each round, follow links from only the five most useful new things. Then name what is in the photo."
+ ],
+ "found": [
+  {
+   "big": "77.57",
+   "text": "of 100 points for naming 80 common things in photos. Without the web of facts: 73.93."
+  },
+  {
+   "big": "33",
+   "text": "of 100 points in a second test, with 316 labels. Without the web of facts: 31.4."
+  },
+  {
+   "big": "Small",
+   "text": "things, such as forks and scissors, seemed to gain the most."
+  }
+ ],
+ "assume": "The more facts you give an AI, the better it sees.",
+ "actually": "Not always. Extra facts from a word database nudged the second score from 32.83 to 33 but cut the first from 77.57 to 75.73. A small, clean web may do better.",
+ "unknown": "whether facts can reveal a rare animal like the elephant shrew. The tests used common things. With 1,000 training photos or fewer in all, facts gave no gain.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "knowledge graph",
+  "def": "a web of things joined by links such as “has,” “wears” or “looks like.”"
+ },
+ "caption": "Each house is a thing, each bridge a fact. Chip saw a mouse shape, a tail and a long nose. Each clue lights a lamp: two for the elephant, three for the elephant shrew. Chip skips the dark houses.",
+ "alt": "In a forest village at sunset, rope bridges join treehouses shaped like acorns. With a lantern and a photo, Chip walks from the mouse's house to the biggest one, home of an elephant shrew. Bridges from a house with a tail and a house with a long nose lead there too. The elephant's house has bridges only to the tail and the long nose. Far houses are dark.",
+ "topic": "vision",
+ "scene": "Place: a treehouse village high in a leafy forest in warm morning light, a wide view from the side. The ONE big thing: a web of round treehouses joined by rope bridges, filling the frame. The largest house, in the middle, holds the elephant shrew: a small, round, brown animal with big eyes, a long bendy nose and a thin tail. Three houses with lit lanterns show a mouse, a tail and a long nose. Each has a bridge to the middle house. An elephant's house has bridges to the tail and the long nose, but none to the mouse. Far houses stay dark: Chip never goes there. Chip walks the bridge from the mouse, holding a photo and a lantern. Labels: Mouse, Tail, Long nose, Elephant, Elephant shrew.",
+ "evidence": [
+  {
+   "claim": "Problem, picture and caption: the elephant shrew example. Figure 1 on this page links the shrew to tail, trunk and mouse, and the elephant to tail and trunk only. (Same page: AI 'usually requires thousands of labeled examples for each of these categories')",
+   "quote": "We might know that an elephant shrew looks like a mouse, has a trunk and a tail, is native to Africa, and is often found in bushes. With this information, we could probably identify the elephant shrew if we saw one in the wild.",
+   "page": 1
+  },
+  {
+   "claim": "Idea: the earlier method (GGNN) was too slow in a speed test with 2,000 things. That test used made-up webs (same page: 'We perform simple experiments on GGNNs on synthetic graphs'), so 2,000 is not the size of the web in this paper. The new one avoids 'performing our recurrent update over all of the nodes of the graph at once' (same page). Page 5, where the facts come from: 'we counted how often an object/object relationship or object/attribute pair occurred in the training set'",
+   "quote": "On 2,000 nodes, it takes well over a minute for a single image. Using GGNN out of the box is infeasible.",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: each round goes on from the P most useful things that are new; page 5 sets 'our expand number P to 5', and page 4 joins the result with the photo features. (Step 1, page 3: a detector 'for each of the 80 COCO categories'. Idea and step 2, page 6: 'jeans are more likely since jeans are usually on people in images')",
+   "quote": "we take the top P scoring nodes that have never been expanded and add them to our expanded set, and add all nodes adjacent to those nodes to our active set.",
+   "page": 3
+  },
+  {
+   "claim": "Found 1 and Actually: Table 2, the COCO test, with 'each of the 80 labels in COCO' (page 7). Rows: VGG, VGG+Det (without the web), GSNN-VG (smaller web), GSNN-VG+WN (web plus word database). So the extra facts cut this score from 77.57 to 75.73",
+   "quote": "69.86 73.93 77.57 75.73",
+   "page": 6
+  },
+  {
+   "claim": "Found 2 and Actually: Table 1, the Visual Genome test, with 'each of the 316 labels in VGML' (page 7). Rows: VGG, VGG+Det (without the web), GSNN-VG (smaller web), GSNN-VG+WN (web plus word database). So 33 is the score with the extra facts, just above the 32.83 without them",
+   "quote": "30.57 31.4 32.83 33",
+   "page": 6
+  },
+  {
+   "claim": "Found 3: small things seemed to gain most (same paragraph: 'Performance on some classes improves greatly', such as fork and scissors)",
+   "quote": "These and other good results on “knife” and “toothbrush” seem to indicate that the graph reasoning helps especially with small objects in the image.",
+   "page": 6
+  },
+  {
+   "claim": "Actually: why the smaller web may have won on the test with 80 things. The word database is WordNet (same page: 'we also create a version of graph by fusing the Visual Genome Graphs with WordNet')",
+   "quote": "One possible reason is that the original VGML graph is smaller, cleaner, and contains more relevant information than the combined graph.",
+   "page": 5
+  },
+  {
+   "claim": "Left open: no gain with 1,000 training photos or fewer in all, out of a full set of 'approximately 80,000' (same page). Rare animals were not tested (same page: 'we take the 200 most common objects in the dataset')",
+   "quote": "At 1,000 and 500 examples, all of the methods perform equally.",
+   "page": 5
+  },
+  {
+   "claim": "Computer used: the paper names no hardware and gives no hours. Its training section only counts rounds",
+   "quote": "All networks were trained for 20 epochs with a batch size of 16.",
+   "page": 5
+  }
+ ]
+}

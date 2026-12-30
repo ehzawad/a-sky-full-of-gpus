@@ -1,0 +1,1243 @@
+{
+ "rules_lead": "There is no official list of university GPUs. We built this one from public pages: computer manuals, node tables, the TOP500 list of fast computers, and university news.",
+ "counted": [
+  "NVIDIA chips of the H and B families: H100, H200, GH200, B200, GB200, B300 and GB300",
+  "installed by December 2026, even if the machine is still being tested or is switched off for a move",
+  "on machines that the university owns or runs, also when someone else pays. That includes national machines, and federal labs that a university runs, such as Lincoln Laboratory at MIT"
+ ],
+ "not_counted": [
+  "older or lighter chips, such as the A100, the L40S and the RTX PRO 6000",
+  "AI chips from AMD and other makers",
+  "machines that are only ordered or promised",
+  "GPUs rented inside a cloud company, such as the 296 that Carnegie Mellon rents from Google",
+  "shared machines run by a separate group, such as Empire AI in New York",
+  "medical schools that stand alone. Mount Sinai in New York has 284"
+ ],
+ "method": [
+  "Fourteen AI scouts looked at about 170 universities and wrote down every cluster they found. A cluster is many computers, called nodes, that work as one.",
+  "For each likely university, an auditor went back to the original pages and tried to prove the first count wrong.",
+  "The audit changed 17 of the 30 counts. Johns Hopkins rose from 418 to 626, because the scouts had missed a whole cluster.",
+  "Where pages disagreed, we took the better documented number and said so in the chapter."
+ ],
+ "newer_text": "Leave out the H100, and the GH200 too, which holds an H100 chip. The new top ten:",
+ "unknowns": [
+  [
+   "What we know",
+   [
+    "Most counts come from a manual that lists every computer in the machine, one by one.",
+    "For many big machines the TOP500 list gives a second check. Each GPU adds a fixed number of cores, so we could count backward. It agreed with the manuals."
+   ]
+  ],
+  [
+   "What we know we do not know",
+   [
+    "Some universities use these chips but do not say how many. Michigan, Southern California, Vanderbilt and UCLA are examples. Any of them could belong in this book.",
+    "Labs buy GPUs of their own and seldom publish it. So treat every count as a floor."
+   ]
+  ],
+  [
+   "What surprised us",
+   [
+    "Johns Hopkins runs the most B300 chips we found: 136.",
+    "A graduate school of the US Navy, in California, has a single cabinet with 72 of them.",
+    "Vermont and Wyoming have more modern GPUs than many famous names.",
+    "The machine with the most GPUs was still being tested as we wrote."
+   ]
+  ],
+  [
+   "What people get wrong",
+   [
+    "**The newest chip is always faster.** For training, NVIDIA lists the B200 and the B300 at the same speed.",
+    "**An H200 is a faster H100.** It does sums at the same speed. What grew is its memory, which is bigger and quicker.",
+    "**A rank is exact.** Two universities here are one GPU apart. A single new server would swap them.",
+    "**A campus machine is for the campus.** The biggest ones here serve scientists across the country."
+   ]
+  ]
+ ],
+ "map_head": "Where the GPUs are",
+ "map_text": "Each disc is one university, and each tiny dot is one GPU. The magnifying glass enlarges the crowded Northeast.",
+ "map_facts": [
+  [
+   "15,921",
+   "modern AI GPUs in this book. About 30 of every 100 are at UT Austin."
+  ],
+  [
+   "5",
+   "universities at the top hold half of them all. The other 25 share the rest."
+  ],
+  [
+   "19",
+   "states are on the map. Texas and Massachusetts have the most GPUs."
+  ]
+ ],
+ "map_hint": "Point at a disc, or tap it, to see its numbers.",
+ "rank_head": "UT Austin has 30% of all the GPUs in this book",
+ "rank_text": "Modern AI GPUs installed at each university in December 2026. Use the second button to count only the H200, B200 and B300. That leaves out the H100, and the GH200, which holds an H100 chip. The order changes.",
+ "unk_head": "What we know, what we do not, and what people get wrong",
+ "unk_alt": "A cutaway view of the sea with a huge iceberg. On its small sunny tip stand four bright server racks and a yellow sign that says \"published\". Two people in a boat look at the tip through binoculars and take notes. Under the water the ice is about five times larger and full of tilted racks that grow dimmer the deeper they are, with a dark blue sign that says \"not published\". Chip, in a captain's cap, steers a small yellow submarine, and its strong lamp lights up five hidden racks in full color. At the very bottom, almost lost in the dark, an enormous whale smiles up at the submarine, and a bubble with a question mark rises from it.",
+ "colophon": [
+  "**A Sky Full of GPUs** was made in December 2026 by Claude, an AI made by Anthropic, for a person who asked for it. AI agents read the papers, checked the pages and drew the pictures. No human expert has checked every page. If something matters to you, open the paper: every page links to it.",
+  "Citations were counted by OpenAlex on December 29, 2026. GPU counts were read from public pages the same week. Professors were checked on official pages, but not all of them could be checked against the news, so a very recent move may be missing.",
+  "The pictures are original drawings. Some small props come from the Fluent Emoji set by Microsoft (MIT license). Lettering: Gabarito, and Skybook Sans, a version of Atkinson Hyperlegible Next with a plain zero (SIL Open Font License). None of the people, universities or companies named here took part in this book or approved it."
+ ],
+ "patterns": {
+  "caption": "Each patch stands for one paper, 120 in all. Threads tie far-apart patches that share an idea. Pink: learn from points and votes. Yellow: tidy up a mess. Blue: read anything that comes in a row.",
+  "threads": [
+   [
+    "Learn from points and votes",
+    "A game score or a thumbs-up can be a teacher. The AI tries something, gets a number back, and does more of what worked.",
+    [
+     "ut-austin-stone-2",
+     "stanford-finn-2",
+     "princeton-henderson-1"
+    ]
+   ],
+   [
+    "Start with a mess, then tidy it up",
+    "Begin with random noise and clean it in small steps. The same trick paints pictures, plans a whole route and invents new proteins.",
+    [
+     "ut-austin-liu-1",
+     "harvard-du-2",
+     "washington-baker-2",
+     "central-florida-shang-2"
+    ]
+   ],
+   [
+    "Anything in a row can be read",
+    "Tools made for language now read DNA, a computer's log, the letters of a protein and the list of movies you picked.",
+    [
+     "northwestern-liu-1",
+     "northwestern-liu-2",
+     "utah-srikumar-1",
+     "washington-baker-1",
+     "uc-san-diego-mcauley-1"
+    ]
+   ],
+   [
+    "Hide a piece and guess it",
+    "Cover part of a text, a picture or some DNA, and let the AI guess it. The answer is already there, so nobody has to write labels.",
+    [
+     "yale-cohan-2",
+     "nyu-oermann-2",
+     "northwestern-liu-1",
+     "harvard-mahmood-2"
+    ]
+   ],
+   [
+    "AI now teaches AI",
+    "One AI writes lessons, practice notes or tests for another. Check the teacher, though: its doctors' notes read well but lacked medical logic.",
+    [
+     "wisconsin-lee-1",
+     "florida-wu-2",
+     "virginia-hartvigsen-1",
+     "illinois-zhang-1",
+     "penn-wong-1"
+    ]
+   ],
+   [
+    "A high score can hide a weak spot",
+    "An X-ray AI may use the hospital as a clue. Code can pass a test and still be wrong. A lucky run can look like skill.",
+    [
+     "nyu-oermann-1",
+     "illinois-zhang-1",
+     "princeton-henderson-1",
+     "mit-barzilay-2"
+    ]
+   ],
+   [
+    "Practice in a pretend world",
+    "Robots, drones and even living machines made of frog cells were first tried out on a computer. The jump to the real world is the hard part.",
+    [
+     "georgia-tech-garg-2",
+     "penn-loquercio-1",
+     "northwestern-kriegman-1",
+     "ut-austin-stone-1"
+    ]
+   ],
+   [
+    "Less can do more",
+    "Make fewer trips to memory. Skip most pairs of words. Send only the squares of a photo that matter. Leaving out waste made AI much faster.",
+    [
+     "stanford-re-1",
+     "yale-cohan-1",
+     "central-florida-shang-1",
+     "wyoming-katariya-1"
+    ]
+   ]
+  ],
+  "compute_head": "The star papers ran on older, smaller machines",
+  "compute_text": "Not one of these 120 papers says that it used an H100 or a newer GPU, the kind that fills the skies in this book. 75 of them came out before the first of those chips was even announced. And 63 do not say what hardware did the work. Our guess: the papers made on the new machines are still too young to be the most cited.",
+  "compute": [
+   [
+    "A",
+    "Not stated, or an online AI",
+    63
+   ],
+   [
+    "B",
+    "One GPU, or an ordinary computer",
+    28
+   ],
+   [
+    "C",
+    "2 to 16 GPUs",
+    24
+   ],
+   [
+    "D",
+    "More than 16 GPUs",
+    5
+   ]
+  ],
+  "timeline": [
+   [
+    2023,
+    "B",
+    "ut-austin-stone-1"
+   ],
+   [
+    2015,
+    "B",
+    "ut-austin-stone-2"
+   ],
+   [
+    2023,
+    "A",
+    "ut-austin-liu-1"
+   ],
+   [
+    2016,
+    "A",
+    "ut-austin-liu-2"
+   ],
+   [
+    2016,
+    "C",
+    "mit-he-1"
+   ],
+   [
+    2017,
+    "C",
+    "mit-he-2"
+   ],
+   [
+    2020,
+    "A",
+    "mit-barzilay-1"
+   ],
+   [
+    2019,
+    "A",
+    "mit-barzilay-2"
+   ],
+   [
+    2024,
+    "A",
+    "harvard-du-1"
+   ],
+   [
+    2022,
+    "A",
+    "harvard-du-2"
+   ],
+   [
+    2021,
+    "C",
+    "harvard-mahmood-1"
+   ],
+   [
+    2024,
+    "D",
+    "harvard-mahmood-2"
+   ],
+   [
+    2013,
+    "A",
+    "texas-am-ji-1"
+   ],
+   [
+    2019,
+    "A",
+    "texas-am-ji-2"
+   ],
+   [
+    2021,
+    "B",
+    "texas-am-wang-1"
+   ],
+   [
+    2024,
+    "C",
+    "texas-am-wang-2"
+   ],
+   [
+    2023,
+    "A",
+    "princeton-narasimhan-1"
+   ],
+   [
+    2024,
+    "C",
+    "princeton-narasimhan-2"
+   ],
+   [
+    2018,
+    "A",
+    "princeton-henderson-1"
+   ],
+   [
+    2024,
+    "A",
+    "princeton-henderson-2"
+   ],
+   [
+    2017,
+    "B",
+    "stanford-finn-1"
+   ],
+   [
+    2023,
+    "A",
+    "stanford-finn-2"
+   ],
+   [
+    2022,
+    "C",
+    "stanford-re-1"
+   ],
+   [
+    2022,
+    "C",
+    "stanford-re-2"
+   ],
+   [
+    2018,
+    "A",
+    "illinois-srikant-1"
+   ],
+   [
+    2017,
+    "A",
+    "illinois-srikant-2"
+   ],
+   [
+    2023,
+    "A",
+    "illinois-zhang-1"
+   ],
+   [
+    2025,
+    "A",
+    "illinois-zhang-2"
+   ],
+   [
+    2015,
+    "B",
+    "johns-hopkins-khudanpur-1"
+   ],
+   [
+    2010,
+    "A",
+    "johns-hopkins-khudanpur-2"
+   ],
+   [
+    2022,
+    "A",
+    "johns-hopkins-krieger-1"
+   ],
+   [
+    2025,
+    "B",
+    "johns-hopkins-krieger-2"
+   ],
+   [
+    1998,
+    "B",
+    "nyu-lecun-1"
+   ],
+   [
+    1989,
+    "B",
+    "nyu-lecun-2"
+   ],
+   [
+    2018,
+    "A",
+    "nyu-oermann-1"
+   ],
+   [
+    2023,
+    "D",
+    "nyu-oermann-2"
+   ],
+   [
+    2023,
+    "A",
+    "georgia-tech-garg-1"
+   ],
+   [
+    2023,
+    "B",
+    "georgia-tech-garg-2"
+   ],
+   [
+    2026,
+    "A",
+    "georgia-tech-vempala-1"
+   ],
+   [
+    2004,
+    "A",
+    "georgia-tech-vempala-2"
+   ],
+   [
+    2022,
+    "D",
+    "florida-wu-1"
+   ],
+   [
+    2023,
+    "D",
+    "florida-wu-2"
+   ],
+   [
+    2020,
+    "C",
+    "florida-islam-1"
+   ],
+   [
+    2020,
+    "B",
+    "florida-islam-2"
+   ],
+   [
+    2017,
+    "B",
+    "utah-srikumar-1"
+   ],
+   [
+    2016,
+    "A",
+    "utah-srikumar-2"
+   ],
+   [
+    2019,
+    "A",
+    "utah-marino-1"
+   ],
+   [
+    2017,
+    "A",
+    "utah-marino-2"
+   ],
+   [
+    2020,
+    "C",
+    "yale-cohan-1"
+   ],
+   [
+    2019,
+    "B",
+    "yale-cohan-2"
+   ],
+   [
+    2017,
+    "C",
+    "yale-ying-1"
+   ],
+   [
+    2018,
+    "D",
+    "yale-ying-2"
+   ],
+   [
+    2017,
+    "A",
+    "indiana-bakas-1"
+   ],
+   [
+    2018,
+    "A",
+    "indiana-bakas-2"
+   ],
+   [
+    2018,
+    "A",
+    "indiana-menczer-1"
+   ],
+   [
+    2016,
+    "A",
+    "indiana-menczer-2"
+   ],
+   [
+    2019,
+    "C",
+    "purdue-roy-1"
+   ],
+   [
+    2021,
+    "A",
+    "purdue-roy-2"
+   ],
+   [
+    2019,
+    "A",
+    "purdue-yin-1"
+   ],
+   [
+    2021,
+    "A",
+    "purdue-yin-2"
+   ],
+   [
+    2017,
+    "A",
+    "washington-lee-1"
+   ],
+   [
+    2020,
+    "A",
+    "washington-lee-2"
+   ],
+   [
+    2021,
+    "C",
+    "washington-baker-1"
+   ],
+   [
+    2023,
+    "C",
+    "washington-baker-2"
+   ],
+   [
+    2025,
+    "A",
+    "penn-wong-1"
+   ],
+   [
+    2024,
+    "A",
+    "penn-wong-2"
+   ],
+   [
+    2021,
+    "B",
+    "penn-loquercio-1"
+   ],
+   [
+    2020,
+    "B",
+    "penn-loquercio-2"
+   ],
+   [
+    2020,
+    "A",
+    "chicago-holtzman-1"
+   ],
+   [
+    2021,
+    "A",
+    "chicago-holtzman-2"
+   ],
+   [
+    2020,
+    "C",
+    "chicago-li-1"
+   ],
+   [
+    2021,
+    "A",
+    "chicago-li-2"
+   ],
+   [
+    2018,
+    "B",
+    "uc-san-diego-mcauley-1"
+   ],
+   [
+    2015,
+    "B",
+    "uc-san-diego-mcauley-2"
+   ],
+   [
+    2023,
+    "A",
+    "uc-san-diego-dubnov-1"
+   ],
+   [
+    2022,
+    "C",
+    "uc-san-diego-dubnov-2"
+   ],
+   [
+    2025,
+    "A",
+    "rit-li-1"
+   ],
+   [
+    2024,
+    "B",
+    "rit-li-2"
+   ],
+   [
+    2018,
+    "B",
+    "rit-wright-1"
+   ],
+   [
+    2019,
+    "A",
+    "rit-wright-2"
+   ],
+   [
+    2022,
+    "A",
+    "virginia-hartvigsen-1"
+   ],
+   [
+    2024,
+    "B",
+    "virginia-hartvigsen-2"
+   ],
+   [
+    2015,
+    "B",
+    "virginia-cheng-1"
+   ],
+   [
+    2019,
+    "A",
+    "virginia-cheng-2"
+   ],
+   [
+    2017,
+    "A",
+    "carnegie-mellon-zhu-1"
+   ],
+   [
+    2019,
+    "C",
+    "carnegie-mellon-zhu-2"
+   ],
+   [
+    2018,
+    "C",
+    "carnegie-mellon-watanabe-1"
+   ],
+   [
+    2016,
+    "A",
+    "carnegie-mellon-watanabe-2"
+   ],
+   [
+    2021,
+    "C",
+    "northwestern-liu-1"
+   ],
+   [
+    2024,
+    "C",
+    "northwestern-liu-2"
+   ],
+   [
+    2020,
+    "B",
+    "northwestern-kriegman-1"
+   ],
+   [
+    2021,
+    "C",
+    "northwestern-kriegman-2"
+   ],
+   [
+    2007,
+    "A",
+    "vermont-bongard-1"
+   ],
+   [
+    2006,
+    "A",
+    "vermont-bongard-2"
+   ],
+   [
+    2011,
+    "A",
+    "vermont-danforth-1"
+   ],
+   [
+    2017,
+    "A",
+    "vermont-danforth-2"
+   ],
+   [
+    2021,
+    "B",
+    "clemson-huang-1"
+   ],
+   [
+    2024,
+    "C",
+    "clemson-huang-2"
+   ],
+   [
+    2012,
+    "A",
+    "clemson-knijnenburg-1"
+   ],
+   [
+    2012,
+    "A",
+    "clemson-knijnenburg-2"
+   ],
+   [
+    2023,
+    "A",
+    "wyoming-koger-1"
+   ],
+   [
+    2023,
+    "B",
+    "wyoming-koger-2"
+   ],
+   [
+    2022,
+    "B",
+    "wyoming-katariya-1"
+   ],
+   [
+    2023,
+    "B",
+    "wyoming-katariya-2"
+   ],
+   [
+    2024,
+    "A",
+    "virginia-tech-vu-1"
+   ],
+   [
+    2022,
+    "A",
+    "virginia-tech-vu-2"
+   ],
+   [
+    2024,
+    "B",
+    "virginia-tech-yanardag-1"
+   ],
+   [
+    2026,
+    "A",
+    "virginia-tech-yanardag-2"
+   ],
+   [
+    2023,
+    "C",
+    "wisconsin-lee-1"
+   ],
+   [
+    2024,
+    "C",
+    "wisconsin-lee-2"
+   ],
+   [
+    2020,
+    "A",
+    "wisconsin-hu-1"
+   ],
+   [
+    2018,
+    "A",
+    "wisconsin-hu-2"
+   ],
+   [
+    2017,
+    "A",
+    "cornell-weinberger-1"
+   ],
+   [
+    2017,
+    "A",
+    "cornell-weinberger-2"
+   ],
+   [
+    2017,
+    "A",
+    "cornell-shmatikov-1"
+   ],
+   [
+    2020,
+    "C",
+    "cornell-shmatikov-2"
+   ],
+   [
+    2012,
+    "A",
+    "central-florida-shah-1"
+   ],
+   [
+    2018,
+    "A",
+    "central-florida-shah-2"
+   ],
+   [
+    2025,
+    "B",
+    "central-florida-shang-1"
+   ],
+   [
+    2023,
+    "B",
+    "central-florida-shang-2"
+   ]
+  ],
+  "flags": [
+   [
+    "H100",
+    2022.225,
+    "#b9a7ea",
+    0
+   ],
+   [
+    "H200",
+    2023.8666666666666,
+    "#ffb300",
+    1
+   ],
+   [
+    "B200",
+    2024.2166666666667,
+    "#ff4f9a",
+    0
+   ],
+   [
+    "B300",
+    2025.2166666666667,
+    "#e5341f",
+    1
+   ]
+  ],
+  "note": [
+   "florida-wu-1",
+   "The most in any paper: 992, of an older type."
+  ],
+  "chart_head": "What the papers are about",
+  "topics": [
+   [
+    "Vision",
+    19
+   ],
+   [
+    "Health and biology",
+    17
+   ],
+   [
+    "Language",
+    17
+   ],
+   [
+    "Safety and fairness",
+    13
+   ],
+   [
+    "Robots",
+    12
+   ],
+   [
+    "Systems",
+    8
+   ],
+   [
+    "Generative",
+    7
+   ],
+   [
+    "Graphs and data",
+    6
+   ],
+   [
+    "People and AI",
+    6
+   ],
+   [
+    "Speech and sound",
+    5
+   ],
+   [
+    "Learning theory",
+    3
+   ],
+   [
+    "3D and graphics",
+    3
+   ],
+   [
+    "Games and decisions",
+    2
+   ],
+   [
+    "Science",
+    2
+   ]
+  ]
+ },
+ "colophon_print": {
+  "head": "How this book was made",
+  "sections": [
+   [
+    "Who made it",
+    [
+     "A person asked for this book. Claude, an AI made by Anthropic, planned it and led a team of AI agents in December 2026. No human expert has checked every page. If something matters to you, open the paper: the link is at the foot of its page."
+    ]
+   ],
+   [
+    "How a page was made",
+    [
+     "One agent read both papers of a professor from start to finish and wrote the two pages. A second agent, who had not seen the work, tried to prove every sentence wrong and fixed what failed. A third drew the pictures. A last one read the whole chapter as a beginner would."
+    ]
+   ],
+   [
+    "The pictures",
+    [
+     "All pictures are original drawings made of shapes, not dots, so they stay sharp at any size. Some small props come from the Fluent Emoji set by Microsoft, used under the MIT license. No picture shows a real person, and none is copied from a paper. The campus pictures are storybook views: landmarks stand closer together than in life. The steel sculpture in the RIT picture is The Sentinel by Albert Paley."
+    ]
+   ],
+   [
+    "The numbers",
+    [
+     "Citations were counted by OpenAlex on December 29, 2026. Other counters show other numbers. GPU counts were read from public pages the same week. Professors were checked on official pages, but not all could be checked against the news, so a very recent move may be missing."
+    ]
+   ],
+   [
+    "How papers were chosen",
+    [
+     "For each professor: the two most cited AI papers that they led, as first, last or shared lead author, and that anyone can read for free. Surveys and textbooks were left out. The two professors were picked for clearly different topics. In long author lists we name the first few people and the professor."
+    ]
+   ],
+   [
+    "Names and letters",
+    [
+     "No person, university or company named here took part in this book or approved it. Headings are set in Gabarito. The text is set in Skybook Sans, a version of Atkinson Hyperlegible Next with a plain zero. Both are free under the SIL Open Font License."
+    ]
+   ]
+  ]
+ },
+ "ice_caption": "The sunny tip is what universities publish. Chip's lamp finds a few hidden machines, but nobody knows how many there are. The whale is everything no one has thought to ask.",
+ "soon_head": "What will change this list soon",
+ "soon": [
+  [
+   "Illinois.",
+   "A machine called Garnet is due in the middle of 2027 with about 2,700 B200 and B300 GPUs. A grant from Schmidt Sciences pays for it."
+  ],
+  [
+   "Texas.",
+   "UT Austin is waiting for about 360 more B200 GPUs for its own teams."
+  ],
+  [
+   "Harvard.",
+   "The student newspaper reports plans for a second big cluster. They are not final."
+  ],
+  [
+   "Northeastern.",
+   "A site near Boston should open in 2027 with a little over 350 GPUs, most of them B300. That would put it on this list."
+  ]
+ ],
+ "primer_words": [
+  {
+   "term": "GPU",
+   "def": "a chip that does thousands of small sums at the same time.",
+   "page": 8
+  },
+  {
+   "term": "CPU",
+   "def": "the main chip of a computer. It does a few jobs at a time, each one quickly.",
+   "page": 8
+  },
+  {
+   "term": "petaflop",
+   "def": "a million billion sums per second.",
+   "page": 9
+  },
+  {
+   "term": "parameter",
+   "def": "one adjustable number inside an AI, like a knob. Also called a weight.",
+   "page": 10
+  },
+  {
+   "term": "loss",
+   "def": "a score for how wrong an AI is. Training tries to shrink it.",
+   "page": 10
+  },
+  {
+   "term": "gradient descent",
+   "def": "learning by many small steps, each in the direction that shrinks the mistake.",
+   "page": 10
+  },
+  {
+   "term": "token",
+   "def": "a word or a piece of a word, as an AI sees it.",
+   "page": 11
+  },
+  {
+   "term": "pretraining",
+   "def": "the first, longest stage of training: guessing missing words in a huge pile of text.",
+   "page": 11
+  },
+  {
+   "term": "fine-tuning",
+   "def": "extra training on a special topic or task.",
+   "page": 11
+  },
+  {
+   "term": "hallucination",
+   "def": "a made-up answer that sounds sure.",
+   "page": 11
+  },
+  {
+   "term": "attention",
+   "def": "scores that tell an AI how much each word should borrow from every other word.",
+   "page": 12
+  },
+  {
+   "term": "transformer",
+   "def": "the kind of network, built on attention, behind most chatbots.",
+   "page": 12
+  },
+  {
+   "term": "diffusion model",
+   "def": "an AI that makes pictures by cleaning up random noise, step by step.",
+   "page": 13
+  },
+  {
+   "term": "reinforcement learning",
+   "def": "learning by trying things and doing more of what scores well.",
+   "page": 14
+  },
+  {
+   "term": "agent",
+   "def": "a program that chooses what to do next.",
+   "page": 14
+  },
+  {
+   "term": "reward",
+   "def": "the score that a learning program tries to raise.",
+   "page": 14
+  },
+  {
+   "term": "policy",
+   "def": "the habits of a learning program: what it does in each situation.",
+   "page": 14
+  },
+  {
+   "term": "benchmark",
+   "def": "an exam for AI, with fixed questions and known answers.",
+   "page": 15
+  },
+  {
+   "term": "baseline",
+   "def": "the score to beat.",
+   "page": 15
+  },
+  {
+   "term": "citation",
+   "def": "a mention of one paper in another. Many citations mean attention, not truth.",
+   "page": 15
+  },
+  {
+   "term": "cluster",
+   "def": "many computers joined to work as one.",
+   "page": 6
+  },
+  {
+   "term": "node",
+   "def": "one computer inside a cluster. It often holds 4 or 8 GPUs.",
+   "page": 6
+  },
+  {
+   "term": "arXiv",
+   "def": "a free website where researchers post papers, often before others have checked them.",
+   "page": 2
+  },
+  {
+   "term": "NeurIPS, CVPR and the like",
+   "def": "yearly meetings where new AI papers are shown. NeurIPS, ICML and ICLR are about machine learning. CVPR and ICCV are about vision, ACL and EMNLP about language, ICRA and IROS about robots, ICASSP and Interspeech about sound.",
+   "page": 2
+  }
+ ],
+ "totals": {
+  "H100": 4590,
+  "H200": 3967,
+  "GH200": 1452,
+  "B200": 5752,
+  "B300": 160
+ },
+ "states": [
+  [
+   "Texas",
+   5593
+  ],
+  [
+   "Massachusetts",
+   2323
+  ],
+  [
+   "Illinois",
+   1052
+  ],
+  [
+   "California",
+   918
+  ],
+  [
+   "New York",
+   816
+  ],
+  [
+   "New Jersey",
+   751
+  ],
+  [
+   "Indiana",
+   628
+  ],
+  [
+   "Maryland",
+   626
+  ],
+  [
+   "Florida",
+   610
+  ],
+  [
+   "Georgia",
+   569
+  ],
+  [
+   "Utah",
+   406
+  ],
+  [
+   "Connecticut",
+   368
+  ],
+  [
+   "Pennsylvania",
+   364
+  ],
+  [
+   "Washington",
+   256
+  ],
+  [
+   "Virginia",
+   213
+  ],
+  [
+   "Vermont",
+   112
+  ],
+  [
+   "South Carolina",
+   112
+  ],
+  [
+   "Wyoming",
+   108
+  ],
+  [
+   "Wisconsin",
+   96
+  ]
+ ],
+ "near": "**Just below the line:** California Institute of Technology 88, Duke University 84, Washington University in St. Louis 82, Rice University 80. The gap to number 30 is so small that one new server could change it.",
+ "newer_after": "At least eight of our thirty would leave the list. Duke, Berkeley, Caltech and Rice would come in.",
+ "strict_note": "On this stricter count Indiana, Purdue, RIT, Northwestern, Wyoming and Central Florida have none of these chips, and UC San Diego has 8 and Carnegie Mellon has 12. They would leave the list. Duke, Berkeley, Caltech and Rice would come in, with 64 to 80 each.",
+ "ask": {
+  "head": "Ten questions to ask of any AI claim",
+  "lead": "We learned them from the papers in this book, and from making the book. They work on news and advertisements too.",
+  "items": [
+   [
+    "abacus",
+    "What was counted, and what was left out?",
+    "Our own ranking is an example. Count only the H200, B200 and B300, and at least eight of our thirty universities leave the list.",
+    [
+     "rules"
+    ]
+   ],
+   [
+    "game-die",
+    "Could it be luck?",
+    "One program ran ten times. Its runs were split at random into two groups, and one group scored far higher. Only luck was different.",
+    [
+     "princeton-henderson-1"
+    ]
+   ],
+   [
+    "hammer",
+    "Was the test hard enough?",
+    "Code by ChatGPT passed every old test. Then somebody wrote a new one, and the sorted numbers came out in the wrong order.",
+    [
+     "illinois-zhang-1"
+    ]
+   ],
+   [
+    "detective",
+    "Is it using a shortcut?",
+    "An X-ray AI scored well at spotting sick lungs. It may also have noticed which hospital took the picture.",
+    [
+     "nyu-oermann-1"
+    ]
+   ],
+   [
+    "balance-scale",
+    "Who wrote the test, and who marked it?",
+    "GPT-4 wrote the lessons for a photo chatbot. It also wrote the test and judged the answers.",
+    [
+     "wisconsin-lee-1"
+    ]
+   ],
+   [
+    "crystal-ball",
+    "Does sure mean right?",
+    "An AI from 2016 sorted photos better than one from 1998, but was far too sure of itself. And most AI tests give no points for “I don't know”.",
+    [
+     "cornell-weinberger-2",
+     "georgia-tech-vempala-1"
+    ]
+   ],
+   [
+    "houses",
+    "Whom does the average hide?",
+    "One plan had the lowest total pollution. Yet it still gave one place 1.84 times the average share.",
+    [
+     "rit-li-2"
+    ]
+   ],
+   [
+    "receipt",
+    "What did it cost, and who paid?",
+    "Training GPT-3 used up an estimated 5.4 million liters of water. And 63 of our 120 papers do not say what hardware did the work.",
+    [
+     "rit-li-1",
+     "threads"
+    ]
+   ],
+   [
+    "frog",
+    "Does it work outside the computer?",
+    "On the screen, the little robots bounced. Built from living frog cells, they stayed on the floor.",
+    [
+     "northwestern-kriegman-1"
+    ]
+   ],
+   [
+    "magnifying-glass-tilted-left",
+    "Who checked it?",
+    "For this book, no human expert has. AI wrote it, and other AI agents checked it. That is why every page tells you where to read the paper.",
+    [
+     "colophon"
+    ]
+   ]
+  ]
+ }
+}

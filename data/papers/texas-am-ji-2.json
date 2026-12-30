@@ -1,0 +1,90 @@
+{
+ "key": "texas-am-ji-2",
+ "headline": "Shrink a web of links, then build it back up",
+ "title": "Graph U-Nets",
+ "authors_html": "Hongyang Gao and **Shuiwang Ji**",
+ "venue": "International Conference on Machine Learning (ICML 2019)",
+ "year": 2019,
+ "citations": 1007,
+ "url": "https://proceedings.mlr.press/v97/gao19a.html",
+ "problem": "Friends form a web of links. So do the parts of a protein, and papers that mention each other. A photo is a grid of dots. AI can shrink it to see the whole scene, then enlarge it to label each dot. For webs, this trick was missing.",
+ "idea": "Score every item and keep the top ones, but note where each one sat. On this smaller web, items once far apart can learn from each other. Then put every item back and refill the gaps. Down and up: that is the U in the title.",
+ "steps": [
+  "Measure every item with a yardstick learned from examples. Keep the top ones.",
+  "Let linked items share what they know. Repeat: four rounds took one web from 2,708 items to 200.",
+  "Climb back up: return items to their places, add copies saved on the way down, then label each one."
+ ],
+ "found": [
+  {
+   "big": "84.4%",
+   "text": "of papers sorted into the right one of 7 groups. Best older method: 83.0%."
+  },
+  {
+   "big": "82.43%",
+   "text": "of proteins sorted into the right one of 2 groups. Best older method: 80.64%."
+  },
+  {
+   "big": "0.12%",
+   "text": "more adjustable numbers: that is all the shrinking steps added in one test."
+  }
+ ],
+ "assume": "If you throw items away, the answers must get worse.",
+ "actually": "Here it helped. Without shrinking and regrowing, the network scored 0.5 to 2.3 points lower on all three tests that sort papers.",
+ "unknown": "why one rival did much better at sorting webs of scientists who work together. It scored 82.13% there, against 77.56% for this method.",
+ "compute": "The paper does not say. The network in one test had 75,737 adjustable numbers.",
+ "word": {
+  "term": "graph",
+  "def": "a web of items joined by links. It is not a chart with bars or lines."
+ },
+ "caption": "Lamps are items, strings are links. Down the U-shaped ride, only top scorers stay. Chip's map keeps every place. Going up, each lamp returns, refilled from photos sent straight across.",
+ "alt": "At a fairground at dusk, a giant U-shaped coaster carries round webs of glowing lamps: nine lamps at the top left, five on the way down, three at the bottom beside Chip, who holds a map, five on the way up and all nine at the top right. Photos of the webs cross on two straight cables.",
+ "topic": "graphs and data",
+ "scene": "A fairground at dusk. The ONE big thing: a giant U-shaped coaster track that fills the frame, high at the left, deep in the middle, high again at the right. Webs of colored lamps joined by strings hang at five stops. Top left: nine lamps. Halfway down: five. Bottom: three. Halfway up: five. Top right: all nine, in exactly the same places as at the top left. Lamps that just came back are pale and starting to glow. Straight light cables cross from left to right at the two upper levels: these are the saved copies. Chip rides a coaster car at the bottom, holding a map of the lamp places. Labels: \"All the items\", \"Keep the top scores\", \"Small web\", \"Back in place\", \"Saved copies\".",
+ "evidence": [
+  {
+   "claim": "Problem: networks that shrink and then enlarge again worked on images, but were missing for webs of links. (Page 2 names earlier ways to shrink a web. Page 4 says that ways to enlarge one again \"are not currently available on graph data\")",
+   "quote": "similar methods are lacking for graph data",
+   "page": 1
+  },
+  {
+   "claim": "Items go back to their old places; empty places are refilled with saved copies (skip connections, same page), and a last layer gives each item its label (same page: \"we employ a GCN layer for final predictions\"). The yardstick is learned (page 3: \"the gate operation makes the projection vector p trainable by back-propagation\")",
+   "quote": "use this information to place nodes back to their original positions in the graph",
+   "page": 4
+  },
+  {
+   "claim": "One web of 2,708 papers (Cora, Table 1, same page) shrinks in four rounds to 2,000, 1,000, 500 and then 200 items. (The protein and scientist tests keep 90%, 70%, 60% and 50% instead, same page)",
+   "quote": "We sample 2000, 1000, 500, 200 nodes in the four gPool layers, respectively.",
+   "page": 6
+  },
+  {
+   "claim": "84.4% on Cora, 83.0% for the best older method (Table 3, Cora column, rows GAT and g-U-Nets; 7 classes and 1,000 test papers in Table 1, page 6)",
+   "quote": "83.0 ± 0.7% 84.4 ± 0.6%",
+   "page": 7
+  },
+  {
+   "claim": "82.43% on the protein set D&D, 80.64% for the best older method (Table 4, D&D column, rows DiffPool and g-U-Nets; 2 classes in Table 2, page 6)",
+   "quote": "80.64% 82.43%",
+   "page": 7
+  },
+  {
+   "claim": "The shrinking steps add only 0.12% more adjustable numbers, measured on one test, Cora (Table 8, same page: 75,643 without them, 75,737 with them)",
+   "quote": "gPool layers in U-Net model only adds 0.12% additional parameters",
+   "page": 8
+  },
+  {
+   "claim": "Actually: without the shrink and regrow steps the scores on the three paper-sorting tests fall by 0.5 to 2.3 points",
+   "quote": "g-U-Nets have better performance over g-U-Nets without gPool or gUnpool layers by margins of 2.3%, 1.6% and 0.5% on Cora, Citeseer, and Pubmed datasets",
+   "page": 7
+  },
+  {
+   "claim": "Left open: on the science collaboration set COLLAB the rival DiffPool-DET got 82.13%, g-U-Nets 77.56% (Table 4), and the paper gives no reason",
+   "quote": "the result obtained by DiffPool-DET on COLLAB is significantly higher than all other methods",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: no hardware or training time is reported; 75,737 adjustable numbers in the Cora network (Table 8, #Params, g-U-Nets)",
+   "quote": "75,737",
+   "page": 8
+  }
+ ]
+}

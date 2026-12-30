@@ -1,0 +1,90 @@
+{
+ "key": "central-florida-shang-2",
+ "headline": "Shrink a picture AI by studying its rough drafts",
+ "title": "Post-training Quantization on Diffusion Models",
+ "authors_html": "**Yuzhang Shang**, Zhihang Yuan, Bin Xie, Bingzhe Wu and Yan Yan",
+ "venue": "CVPR",
+ "year": 2023,
+ "citations": 456,
+ "url": "https://arxiv.org/abs/2211.15736",
+ "problem": "Some picture AIs start with random fuzz and clean it up, in as many as 4,000 small steps. A big network runs at every step, so this is slow. Rounding off the network's numbers would save work. But the usual way of rounding spoiled the pictures, and training the AI again costs a fortune.",
+ "idea": "Rounding is like using a ruler with fewer marks. With 8 bits (zeros and ones) per number, not 32, only 256 marks are left. Where should they go? The numbers change as a picture gets clearer. So the team let the AI's own rough drafts decide, from many steps, mostly the clearer ones.",
+ "steps": [
+  "Let the AI start 1,024 pictures. Stop each partway.",
+  "Feed in these drafts. Note how big its numbers get.",
+  "Set the marks so that rounding changes those numbers least. No new training is needed."
+ ],
+ "found": [
+  {
+   "big": "2x",
+   "text": "the original AI's speed, roughly. One step: 4.99 thousandths of a second, not 9.80."
+  },
+  {
+   "big": "23.96",
+   "text": "error score after rounding. The original AI got 21.63. Lower is closer to real photos."
+  },
+  {
+   "big": "49.37",
+   "text": "was the lowest error when the marks were set with pictures from just one step."
+  }
+ ],
+ "assume": "Real photos are the best guide for setting the marks.",
+ "actually": "Real photos did worst, with an error of 128.63. The network's job is to clean up fuzz, and a real photo has none. The AI's own drafts are a better match.",
+ "unknown": "whether it works for big pictures, or with fewer than 8 bits. The largest tested were 64 by 64 dots.",
+ "compute": "An NVIDIA RTX A6000 GPU for the speed test. The paper names no other computer and no setup time.",
+ "word": {
+  "term": "quantization",
+  "def": "rounding an AI's numbers so that each one takes less memory."
+ },
+ "caption": "Random fuzz turns into a clear tiger, step by step. Chip measures drafts from many steps to choose where the few marks go on a simpler ruler. The old ruler, along the stairs, has far more marks.",
+ "alt": "In a workshop at night, framed pictures walk down a staircase and change from colored fuzz to a clear tiger. The side of the stairs is a long ruler with countless fine marks. Under the stairs, Chip measures half-clear drafts on a pin board and paints a few bold marks on a chunky ruler.",
+ "topic": "generative",
+ "scene": "Place: a bright toy factory with high windows, paint pots and shelves of wooden toys. The ONE big thing: a long conveyor belt that crosses the whole frame. Five big picture blocks ride on it. The first shows random gray fuzz, the last a clear orange tiger, and each one between is a little clearer. In front, Chip sits at a bench, looks at four half-clear blocks taken from different stops, most of them nearly clear, and paints a few bold marks on a chunky ruler. An old, long ruler with countless fine marks leans on the wall, dusty. Must be true: no clean picture lies on the bench. Labels: \"Random fuzz\", \"Finished\", \"Rough drafts\", \"Fine: 32 bits\", \"Simple: 8 bits\"",
+ "evidence": [
+  {
+   "claim": "Problem: up to 4,000 steps, with a big network at every one",
+   "quote": "DDPM [11] requires 4000 steps for generating a sample from noise",
+   "page": 4
+  },
+  {
+   "claim": "Problem and idea: the usual way of rounding spoiled the pictures, because the numbers inside the network change from step to step. Training again is costly: for big picture AIs it 'consumes hundreds of thousands of GPU hours' (same page)",
+   "quote": "simple generalizations of previous PTQ methods to DMs lead to huge performance drops due to output distribution discrepancies w.r.t.time-step in the denoising process",
+   "page": 2
+  },
+  {
+   "claim": "Idea: from 32 bits to 8 for each number, with no new training. Step 1: 1,024 drafts ('to generate 1024 calibration samples', same page). 256 marks: arithmetic, because 8 zeros or ones can be combined in 2 to the power of 8 = 256 ways",
+   "quote": "PTQ4DM can directly output an 8-bit diffusion with the pre-trained 32-bit diffusion model as input in a training-free manner.",
+   "page": 8
+  },
+  {
+   "claim": "Headline, idea and step 1: the drafts come from the original AI's own cleaning process, are stopped at many different steps, and lie closer to the clear end (x0) than to the fuzzy end (xT)",
+   "quote": "(2) relatively close to x0 , far away from xT ; (3) covered by various time-steps",
+   "page": 7
+  },
+  {
+   "claim": "Step 3: the marks are chosen so that rounding changes the numbers least (smallest squared error, MSE). Page 3 explains it: 'select the quantization parameters that minimize the MSE of the tensors before and after quantization'. Step 2: drafts are fed in to see the numbers inside the network. Page 4: 'In order to collect the full-precision activation tensor, a number of unlabeled input samples (calibration dataset) are used as input'",
+   "quote": "we take MSE as the metric for quantizing the diffusion model",
+   "page": 8
+  },
+  {
+   "claim": "2x and Computer used. Table 7 (milliseconds, FP32 against INT8): 9.80 against 4.99 for one pass through the network with one 64 by 64 picture. The other three rows give 64.42 against 28.16, 5.92 against 2.98 and 23.15 against 14.13, so 1.6 to 2.3 times as fast. No other hardware and no time for setting the marks appear in the paper",
+   "quote": "We test the latency(ms) of the original network (provided checkpoint) and the quantized network on Nvidia RTX A6000 GPU. The results in Table 7 show that the 8-bit quantization achieves about 2x speedup.",
+   "page": 11
+  },
+  {
+   "claim": "23.96 against 21.63: Table 5, FID column (lower is better), ImageNet 64x64, DDIM 250 steps, rows FP (original, 32 bits) and PTQ4DM (8 bits). FID got worse by 2.3 to 4.1 points in five of the six tests in this table and stayed about the same in the sixth (7.10 against 7.14). Left open: only 32 by 32 and 64 by 64 pictures were made ('CIFAR10 [16] 32 × 32 images or ImageNet [7] down-sampled 64×64 images', same page), and only 8 bits were scored",
+   "quote": "FP 14.88 21.63 17.66 | PTQ4DM 15.88 23.96 17.67",
+   "page": 8
+  },
+  {
+   "claim": "49.37 when the marks are set with pictures from one step only: Table 3, FID column, row Baseline in Observation 2. Page 6 explains it: 'calibrated with samples at time-step t'. It is the lowest of the six single steps in Figure 4 (step 0, the AI's own finished pictures); the others rise to about 101. With pictures from many steps the same table gives 26.19 (spread evenly) and 24.26 (the new method)",
+   "quote": "Baseline in Observation 2 11.92 49.37 41.33",
+   "page": 7
+  },
+  {
+   "claim": "Actually: real photos (Image Samples) gave the worst error, 128.63 in the FID column of Table 2. No other row in the paper is higher. Why: 'the training dataset in the diffusion model is x0 , which is not the network’s input' (page 5)",
+   "quote": "Image Samples 6.90 128.63 90.04",
+   "page": 6
+  }
+ ]
+}

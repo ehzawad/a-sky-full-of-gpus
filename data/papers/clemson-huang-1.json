@@ -1,0 +1,90 @@
+{
+ "key": "clemson-huang-1",
+ "headline": "Repaint a photo 20 times without wearing it out",
+ "title": "ArtFlow: Unbiased Image Style Transfer via Reversible Neural Flows",
+ "authors_html": "Jie An, **Siyu Huang**, Yibing Song, Dejing Dou, Wei Liu and Jiebo Luo",
+ "venue": "CVPR",
+ "year": 2021,
+ "citations": 370,
+ "url": "https://arxiv.org/abs/2103.16877",
+ "problem": "AI tools can repaint your photo in the style of a painting. The result looks good, but each time a bit of the photo gets lost. To show this, the team fed each result back in, 20 times in a row. With older tools, you could then hardly tell what the photo had shown.",
+ "idea": "In older tools, one part turns the photo into numbers, and another guesses the way back to a picture. The new tool, ArtFlow, uses one network that runs both ways. Going back, it undoes each step exactly, like climbing down the same ladder you went up. Only the style changes.",
+ "steps": [
+  "Let a network turn photo and painting into numbers.",
+  "Swap in the painting's style numbers, nothing else.",
+  "Run the same network backward to get a picture."
+ ],
+ "found": [
+  {
+   "big": "20",
+   "text": "rounds of repainting, and ArtFlow's photo stayed clear. Four older tools lost it."
+  },
+  {
+   "big": "314",
+   "text": "of 799 votes for the favorite picture went to ArtFlow. Second place of 7 tools got 257."
+  },
+  {
+   "big": "0.408",
+   "text": "seconds per picture for ArtFlow's faster version. Older tools took from 0.064 to 9.129."
+  }
+ ],
+ "assume": "A photo that an AI painted over is gone for good.",
+ "actually": "Not with ArtFlow. Told to copy the look of the original photo, it turned a painted-over cat back into that very photo, with every detail. Two older tools could not.",
+ "unknown": "a fix for every way of swapping styles. ArtFlow was tried with three. With one of them the photo still faded, though less than before.",
+ "compute": "One RTX 2080 Ti GPU, for about 12 hours.",
+ "word": {
+  "term": "style transfer",
+  "def": "giving one picture the look of another, while keeping what it shows."
+ },
+ "caption": "Each round, a volcano photo climbs the ladder and gets new paint. The old way returns by the slide, and bits fall off. ArtFlow climbs back down, so after 20 rounds the volcano is still there.",
+ "alt": "On a playground tower at dusk, Chip climbs down a ladder with a framed, brightly painted picture of a volcano, whole and clear. At the foot of the slide, a second picture shows only swirls, and jigsaw bits of the volcano lie around it.",
+ "topic": "generative",
+ "scene": "Place: a playground at dusk. The ONE big thing: a tall, colorful play tower that fills the middle. Ladder on the right, curvy slide on the left, pots of paint on the top platform. Chip, in a painter's cap, climbs down the ladder with a big framed picture: a snow-capped volcano in bold swirls of color, whole and clear. On the slide, a second framed picture rushes down and sheds bits like puzzle pieces. Two easels stand in front. Left: only swirls, no volcano. Right: the same swirls, volcano easy to see. Must be true: both pictures went up the same ladder and got the same paint; only the way down differs; bits fall only from the slide. Labels: New style, Old way, ArtFlow, Round 20, Round 20.",
+ "evidence": [
+  {
+   "claim": "The problem: the team repainted each result 20 times, and with older tools almost nothing of the photo could be recognized (three tools in Figure 1). The sentences before this one say: 'We then take the stylized image as the new content and repeatedly perform the style transfer process for 20 times'",
+   "quote": "when we perform style transfer for 20 rounds, we can hardly recognize any detail of the content image",
+   "page": 3
+  },
+  {
+   "claim": "Found: after 20 rounds, four older tools had lost the photo (Figure 10, page 8; the text on page 7 says: 'the Content Leak appears in vanilla AdaIN, WCT, Avatar-Net, and Self-Content'), and with ArtFlow it was still clear in the two versions the paper settles on (AdaIN and WCT style steps). The volcano in the picture is from the paper's own 20-round test: Figure 22 (page 21) repaints a photo of a snow-capped mountain",
+   "quote": "In contrast, when we replace the VGG19 based auto-encoder with the proposed PFN in AdaIN/WCT, the Content Leak disappears completely",
+   "page": 7
+  },
+  {
+   "claim": "Found: 314 votes for ArtFlow and 257 for second place, LinearWCT (Table 2; order of the seven tools: StyleSwap, AdaIN, WCT, LinearWCT, OptimalWCT, Avatar-Net, ArtFlow). Same page: 'We eventually collect 799 effective votes', and each user chose 'ONE most preferable style transfer result'",
+   "quote": "7 19 64 257 60 78 314",
+   "page": 8
+  },
+  {
+   "claim": "Found: 0.408 seconds for ArtFlow with the AdaIN style step (0.428 with WCT). Of the seven older tools in Table 1, the fastest is AdaIN ('AdaIN 0.29 3.10 0.00127 0.064') and the slowest is Avatar-Net ('Avatar-Net 0.31 3.35 0.00099 9.129'). Times are the bottom row of the printed table; in the text file, the last number after the name of each tool; pictures of 512 by 512 dots",
+   "quote": "ArtFlow+AdaIN 0.45 2.58 0.00098 0.408",
+   "page": 7
+  },
+  {
+   "claim": "The big idea: older tools have one part that turns a picture into numbers and a second part that leads back to a picture. Page 3 says that this second part is 'far from perfect', because detail is lost on the way in",
+   "quote": "the first part is a fixed encoder for image embedding, the second part is a learnable decoder to remap deep features back to images",
+   "page": 1
+  },
+  {
+   "claim": "The big idea and How it works: one network (called PFN) runs forward and backward and loses nothing. Page 8 describes the style swap: 'replacing the style factor of the content image with the style factor of the style image'",
+   "quote": "All the components of PFN are reversible, making PFN fully reversible that the information is lossless during the forward and reverse propagation.",
+   "page": 4
+  },
+  {
+   "claim": "Actually: ArtFlow can undo its own work, if it gets the original photo as the new style. Figure 14 shows a painted cat turned back into the photo. The two older tools shown there, AdaIN and WCT, give back a cat, but a blurred one with lost detail",
+   "quote": "only the proposed ArtFlow can reverse the style transfer process and recover all the details of the original content image",
+   "page": 13
+  },
+  {
+   "claim": "Left open: with the third style step it was tested with (the Style Decorator of Avatar-Net), some of the photo is still lost, though less. The next sentence says that the leak is then 'still significantly alleviated'. Figure 10 shows the faded face after 20 rounds",
+   "quote": "Decorator as the transfer module cannot achieve unbiased style transfer.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used (this is the time for training the tool)",
+   "quote": "The training of ArtFlow takes about 12 hours on a single RTX 2080Ti GPU.",
+   "page": 6
+  }
+ ]
+}

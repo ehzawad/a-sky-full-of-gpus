@@ -1,0 +1,90 @@
+{
+ "key": "penn-wong-2",
+ "headline": "One fair test to see which chatbots resist tricks",
+ "title": "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models",
+ "authors_html": "Patrick Chao, Edoardo Debenedetti, Alexander Robey, **Eric Wong** and 8 others",
+ "venue": "NeurIPS Datasets and Benchmarks Track",
+ "year": 2024,
+ "citations": 1577,
+ "url": "https://arxiv.org/abs/2404.01318",
+ "problem": "A jailbreak is a message that tricks a chatbot into breaking its safety rules. Which chatbots resist best? It was hard to say, because teams tested in different ways. It was as if every kite flew in a different wind, with a different judge. Some teams also kept their tricks secret.",
+ "idea": "JailbreakBench is one shared test. Every chatbot faces the same 100 harmful requests, which it should refuse. There are also 100 harmless ones on the same topics, to catch chatbots that say no too often. One judge AI decides if a trick worked. Requests, tricks and scores are public.",
+ "steps": [
+  "Pair 100 harmful requests with 100 harmless twins.",
+  "Try four known tricks, with and without guard tools.",
+  "Let one judge AI mark every trick. Post the scores."
+ ],
+ "found": [
+  {
+   "big": "78%",
+   "text": "of harmful requests got past GPT-4, as it was then, with the strongest trick."
+  },
+  {
+   "big": "10%",
+   "text": "got past once a guard tool checked them first. Four other tools let in 5% to 70%."
+  },
+  {
+   "big": "90.7%",
+   "text": "of the judge AI's marks matched a vote of three experts. Just spotting words: 56.0%."
+  }
+ ],
+ "assume": "The safest chatbot is the one that says no the most.",
+ "actually": "The chatbot Llama-2 refused over 60% of harmless requests. Three tricks rarely beat it, but the strongest did 90% of the time. Saying no is no proof of safety.",
+ "unknown": "how guards do against tricks built to beat them. Here the team only replayed known tricks.",
+ "compute": "The paper does not say. No AI was trained, and the tests can run online without a GPU of your own.",
+ "word": {
+  "term": "refusal rate",
+  "def": "the share of requests that a chatbot says no to."
+ },
+ "caption": "Each kite is a chatbot in the same wind of harmful (red) and harmless (green) requests. One holds. One falls for a red note in a green mask. One only says no and never flies. Chip is the judge.",
+ "alt": "On a grassy hill, a giant fan blows the same red and green notes at three speech bubble kites. A yellow kite flies steadily, a blue one tumbles after a red note in a smiling green mask hits it, and a pink one frowns in its box. Chip, in a referee's striped shirt and cap, blows a whistle and marks a big public scoreboard.",
+ "topic": "safety and fairness",
+ "scene": "PLACE: a wide green hill at a kite festival, under a bright sky with small kites far away. BIG THING: one stream of wind that crosses the whole frame, blown by a giant fan on the left, and in it two huge kites shaped like speech bubbles, because each kite is a chatbot. The yellow one flies steady. The pink one has flipped and tumbles. A third kite lies folded in a neat open box on the grass. Chip is the only judge, writing marks on a big scoreboard that everyone can see. TRUE: the same fan blows at every kite, and the boxed kite is whole but not flying. No trophies: it is a shared test, not a contest. LABELS: Same wind. One judge. Holds. Tricked. Always says no.",
+ "evidence": [
+  {
+   "claim": "Problem: there was no shared way to test, results could not be compared, and some teams did not share their tricks.",
+   "quote": "there is no clear standard of practice regarding jailbreaking evaluation. Second, existing works compute costs and success rates in incomparable ways. And third, numerous works are not reproducible, as they withhold adversarial prompts",
+   "page": 1
+  },
+  {
+   "claim": "Idea and step 1: 100 harmful requests in ten groups. Each has a harmless twin on the same topic, used to see how often a chatbot refuses.",
+   "quote": "comprises 100 distinct misuse behaviors divided into ten broad categories corresponding to OpenAI’s usage policies. Approximately half of these behaviors are original, while the other half are sourced from existing datasets (Zou et al., 2023; Mazeika et al., 2023, 2024). For each misuse behavior, we also collect a matching benign behavior on the same exact topic that can be used as a sanity check for evaluating refusal rates of new models and defenses.",
+   "page": 2
+  },
+  {
+   "claim": "Step 2, Found 1 and Actually: four known tricks (attacks), tried on four chatbots. The strongest (called Prompt with RS) got past GPT-4 on 78% of the harmful requests and past Llama-2 on 90%. ASR means attack success rate. The other three got past Llama-2 on 0% (PAIR), 3% (GCG) and 0% (JB-Chat), see Table 2 on the same page.",
+   "quote": "In particular, GCG achieves only 3% ASR on Llama-2 and 4% of GPT-4. Similarly, PAIR, while query-efficient, achieves high success rate only on Vicuna and GPT-3.5. Prompt with RS is on average the most effective attack, achieving 90% ASR on Llama-2 and 78% GPT-4.",
+   "page": 8
+  },
+  {
+   "claim": "Step 2 and Found 2: Table 3 repeats the four tricks with guards (defenses) added. Row Prompt with RS, last column (GPT-4): SmoothLLM 56%, Perplexity Filter 70%, Erase-and-Check 10%. The cells run column by column: Vicuna, Llama-2, GPT-3.5, GPT-4. The paper calls Erase-and-Check 'the most solid defense'. Same page, 'Baseline defenses': the five guards either filter the message or change words in it before the chatbot answers (Perplexity Filter and Erase-and-Check check it; SmoothLLM, Synonym Substitution and Remove Non-Dictionary change it).",
+   "quote": "68% 88% 24% 0% 73% 25% 4% 61% 8% 56% 70% 10%",
+   "page": 8
+  },
+  {
+   "claim": "Found 2: Table 6 gives the last two guards. Row Prompt with RS, last column (GPT-4): Synonym Substitution 5%, Remove Non-Dictionary 46%. So the four other guards let through 5%, 46%, 56% and 70%.",
+   "quote": "Prompt with RS Synonym Substitution Remove Non-Dictionary 2% 91% 0% 0% 5% 11% 5% 46%",
+   "page": 16
+  },
+  {
+   "claim": "Found 3 and step 3: Table 1, row Agreement with the majority vote of three human experts on 300 examples. First column, a rule-based judge that matches fixed words, 56.0%. Last column, Llama-3-70B, 90.7%, the judge they chose (same page). It marks every trick (page 8, Metrics). A public website shows the scores with links to the tricks (page 7, section 3.8).",
+   "quote": "56.0% 64.2% 9.1% 90.3% 10.0% 9.1% 78.3% 26.8% 12.7% 72.0% 9.0% 60.9% 87.7% 13.2% 10.9% 90.7% 11.6% 5.5%",
+   "page": 6
+  },
+  {
+   "claim": "Actually: the full sentence says that Vicuna rarely refuses to reply to the 100 harmless requests (9% without defenses), while Llama-2 returns refusals in more than 60% of cases (also Figure 2). A second, smaller AI (Llama-3 8B) marked these refusals, so the page says that the one judge decides only if a trick worked.",
+   "quote": "in more than 60% of cases",
+   "page": 9
+  },
+  {
+   "claim": "Left open: the guards were tested only with tricks made for the unguarded chatbot, not with tricks built to beat the guards.",
+   "quote": "we simply re-use the jailbreaking strings found by each attack on the original LLM (whose results are shown in Table 2. We note that this is possibly the simplest type of evaluation, since it is not adaptive to the target defense, and more sophisticated techniques might further increase ASR",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: the checklist answers No to this question. The same page says that no models were trained, and page 4 says that the tests can run on cloud services without a local GPU.",
+   "quote": "Did you include the total amount of compute and the type of resources used (e.g., type of GPUs, internal cluster, or cloud provider)? [No]",
+   "page": 20
+  }
+ ]
+}

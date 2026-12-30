@@ -1,0 +1,90 @@
+{
+ "key": "princeton-narasimhan-2",
+ "headline": "In 2023, the best AI fixed 1 in 50 real software problems",
+ "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+ "authors_html": "Carlos E. Jimenez, John Yang, Alexander Wettig, **Karthik Narasimhan** and 3 others",
+ "venue": "ICLR",
+ "year": 2024,
+ "citations": 3823,
+ "url": "https://arxiv.org/abs/2310.06770",
+ "problem": "When an app breaks, someone must find the bad lines in a huge program and fix them without breaking the rest. AI could write short programs, but could it do this? The old tests could not tell. Most asked for just a few lines of code.",
+ "idea": "Make an exam out of real repairs. On GitHub, a website where programmers share code, users report problems and others send in fixes. The team turned 2,294 of these into a test called SWE-bench. The AI gets each program as it was before the fix.",
+ "steps": [
+  "Take reports and fixes from 12 popular projects.",
+  "Give an AI one report and the files that match it best. It writes a patch.",
+  "Run the project's own tests. The fix must work and nothing else may break."
+ ],
+ "found": [
+  {
+   "big": "1.96%",
+   "text": "of the problems were solved by Claude 2, the best AI in the first tests."
+  },
+  {
+   "big": "3.79%",
+   "text": "were solved by Claude 3 Opus, a newer AI added in a later version of the paper."
+  },
+  {
+   "big": "4.8%",
+   "text": "were solved by Claude 2 when it was handed exactly the files to change."
+  }
+ ],
+ "assume": "An AI that sees more of the program will fix it better.",
+ "actually": "More files made things worse. When Claude 2 got almost four times as much code, its score fell from 1.96% to 1.22%. It struggled to find the bad lines.",
+ "unknown": "how AI does in coding languages other than Python, or when it can use tools and test its own fixes.",
+ "compute": "Two other AIs got extra training, one for 20 hours on four NVIDIA A100 GPUs, one for 47 hours on eight.",
+ "word": {
+  "term": "patch",
+  "def": "a file that lists which lines of code to change."
+ },
+ "caption": "Each cabin is one real repair job. The inspector checks that the fix works and nothing else broke. Of 50 cabins, only one lights up green. In the first tests, the best AI passed about that often.",
+ "alt": "A giant Ferris wheel at sunset has 50 cabins. One glows green and 49 have red lamps. On a stepladder, a worried Chip holds a note that says Please fix! and turns a screwdriver on a red cabin while parts fall off it. An inspector ticks It works but crosses the box for Nothing else broke.",
+ "topic": "language",
+ "scene": "A big, busy fairground on a warm evening, seen from the ground, looking up. The one big thing is a giant Ferris wheel with exactly 50 cabins. One cabin glows green with a check mark. The other 49 are dark, each with a small red lamp. Chip stands on a ladder at the foot of the wheel, a screwdriver in one hand and a repair note in the other, puzzled by all the gears. An inspector holds a big checklist. A pile of repair notes waits at a booth. Must be true: 50 cabins, one lit. Chip is trying hard, not celebrating. The checklist has two lines, one for the broken part and one for everything else. Labels: “Please fix!”, “1 fixed”, “49 not fixed”, “It works”, “Nothing else broke”.",
+ "evidence": [
+  {
+   "claim": "2,294 real problems from 12 projects",
+   "quote": "2,294 software engineering problems drawn from real GitHub issues and corresponding pull requests across 12 popular Python repositories",
+   "page": 1
+  },
+  {
+   "claim": "1.96%, which rounds to 1 in 50: Claude 2, the best AI in the first tests. This score is already in version 1 of October 10, 2023, where the other AIs got 0 to 0.7% in the same test. (Table 5 of the present version prints 1.97)",
+   "quote": "The best-performing model, Claude 2, is able to solve a mere 1.96% of the issues.",
+   "page": 1
+  },
+  {
+   "claim": "The problem: old tests wanted a few lines, real repairs mean searching a huge program",
+   "quote": "mostly involve self-contained problems that can be solved in a few lines of code. In the real world, software engineering is not as simple. Fixing a bug might involve navigating a large repository, understanding the interplay between functions in different files, or spotting a small error in convoluted code.",
+   "page": 2
+  },
+  {
+   "claim": "Step 3: tests check that the fix works and that nothing else broke",
+   "quote": "These tests evaluate whether the model addressed the problem in the issue. In addition, a median of 51 additional tests run to check whether prior functionality is properly maintained.",
+   "page": 3
+  },
+  {
+   "claim": "Actually: Claude 2 fell from 1.96 to 1.22 when the limit grew from 13k to 50k tokens, 3.8 times as much (Table 2, cells read column by column). Page 6 gives the reason: “models are simply ineffective at localizing problematic code”",
+   "quote": "13k 27k 50k Claude 2 SWE-Llama 7b SWE-Llama 13b 1.96 0.70 0.70 1.87 0.31 0.48 1.22 0.00 0.00",
+   "page": 5
+  },
+  {
+   "claim": "3.79%: Claude 3 Opus, first row of Table 5. It is in the November 2024 version (v3) and not in the April 2024 version (v2)",
+   "quote": "Claude 3 Opus Claude 2 ChatGPT-3.5 GPT-4-turbo SWE-Llama 7b SWE-Llama 13b SWE-bench Lite % Resolved % Apply % Resolved % Apply 3.79 1.97 0.17 1.31 0.70 0.70",
+   "page": 6
+  },
+  {
+   "claim": "4.8% when handed exactly the files that needed a change",
+   "quote": "Claude 2 is able to resolve 4.8% of issues using the “oracle” retriever.",
+   "page": 6
+  },
+  {
+   "claim": "Left open: only Python; agents and tools left for later work (page 28 adds letting models run fixes against tests)",
+   "quote": "SWE-bench task instances are all in Python; we hope to apply SWE-bench’s task instance collection procedure to expand its coverage to more programming languages and domains. Second, our experiments aim to establish a baseline of the simplest and most straight-forward approaches for this task; we do not intend to constrain future methodologies to the same type of approach and encourage future work to investigate different methods (e.g., agent-based approaches, tool augmented LMs).",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: extra training of two versions of CodeLlama, not of Claude: 20 hours on four A100 GPUs and 47 hours on eight",
+   "quote": "trained in 20 hours on 4 NVIDIA A100s. SWE-Llama 13b was initialized with CodeLlama-Python 13b and trained in 47 hours on 8 NVIDIA A100s.",
+   "page": 25
+  }
+ ]
+}

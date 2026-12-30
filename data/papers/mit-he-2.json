@@ -1,0 +1,90 @@
+{
+ "key": "mit-he-2",
+ "headline": "Teach AI to color inside the lines",
+ "title": "Mask R-CNN",
+ "authors_html": "**Kaiming He**, Georgia Gkioxari, Piotr Dollár and Ross Girshick",
+ "venue": "ICCV",
+ "year": 2017,
+ "citations": 36783,
+ "url": "https://arxiv.org/abs/1703.06870",
+ "problem": "Picture teddy bears squashed together on a shelf at a fair. One kind of AI could draw a box around each bear, but a box also catches bits of its neighbors. Another kind could color in the bears, but as one blob. At the time, giving each bear, person or car its own outline took complicated systems. Overlaps still caused mistakes.",
+ "idea": "Take an AI that already boxes and names things in photos. Add one small extra job: for every dot inside a box, answer yes or no. Does this dot belong to the thing? This part does not have to pick the name, because another part takes care of that.",
+ "steps": [
+  "Draw a box around every spot that may hold a thing.",
+  "Keep each box in its exact place, or the color slips.",
+  "For each box, pick a name and color in the thing."
+ ],
+ "found": [
+  {
+   "big": "35.7",
+   "text": "points out of 100 for its outlines. The 2016 contest winners' best single AI got 33.6."
+  },
+  {
+   "big": "5",
+   "text": "photos a second on one NVIDIA M40 GPU."
+  },
+  {
+   "big": "20%",
+   "text": "more computing, roughly, than the same AI without the coloring job."
+  }
+ ],
+ "assume": "Nudging a box by a few dots does no harm.",
+ "actually": "It may not hurt the naming, but it hurts the outline. Older AIs nudged each box to fit a coarse grid. Without that, the outline score rose by up to 7.3 points, from 23.6 to 30.9 out of 100.",
+ "unknown": "how to handle rare things. In street photos, trucks, buses and trains had only about 200 to 500 examples each. Their scores fell sharply on the final test.",
+ "compute": "Eight GPUs in one machine, for 44 hours.",
+ "word": {
+  "term": "mask",
+  "def": "a map that says, dot by dot, which part of a photo belongs to one object."
+ },
+ "caption": "At this prize booth every bear has the same name, but each gets its own box and its own color. Where bears overlap, the color stops exactly at the outline. Chip fills in the last one, dot by dot.",
+ "alt": "At a fairground prize booth, four overlapping teddy bears each have a thin frame, the name tag teddy and a bright color of their own. A child in front has a frame, the tag person and a color too. Chip stands on a stool and paints the last bear, dot by dot, up to its outline.",
+ "topic": "vision",
+ "scene": "Place: a fairground at dusk, with a Ferris wheel and strings of lights behind. The ONE big thing is a prize booth with a striped awning. Five giant teddy bears sit squashed together on its shelf, so that they overlap. Each bear has its own thin, bright frame and is filled with its own flat color. The color stops exactly at the bear's outline, never at the frame. Chip stands on a stool and paints the fifth bear, half done, with a wide brush. A child in front has a frame, a different name and a color too. Must be true: the bears share one name but never a color, and hidden parts stay unpainted. Labels: 'teddy', 'teddy', 'teddy', 'person', 'box', 'color'.",
+ "evidence": [
+  {
+   "claim": "Idea: the new part only answers yes or no for each dot, and another part picks the name (page 6: it is enough 'to predict a binary mask without concern for the categories')",
+   "quote": "we predict a binary mask for each class independently, without competition among classes, and rely on the network’s RoI classification branch to predict the category",
+   "page": 2
+  },
+  {
+   "claim": "Found: 35.7 for Mask R-CNN (ResNet-101-FPN) and 33.6 for FCIS+++, the best single AI of the 2016 contest winners, which used extra tricks. Table 1, mask AP; its caption says 'All entries are single-model results.' Do not call 33.6 the winning contest score: that entry mixed six networks and got 37.6 (FCIS paper, arXiv 1611.07709). Problem: this winner 'exhibits systematic errors on overlapping instances' (page 2). The quote is the AP column: MNC, FCIS, FCIS+++, then three Mask R-CNN versions",
+   "quote": "24.6 29.2 33.6 33.1 35.7 37.1",
+   "page": 5
+  },
+  {
+   "claim": "Found: 5 photos a second on one NVIDIA M40 GPU (the paper rounds this speed to 5 fps on pages 1 and 5)",
+   "quote": "runs at 195ms per image on an Nvidia Tesla M40 GPU",
+   "page": 7
+  },
+  {
+   "claim": "Found: roughly 20% more computing than the same AI without the coloring job",
+   "quote": "Mask R-CNN adds a small overhead to its Faster R-CNN counterpart (e.g., ∼20% on typical models)",
+   "page": 5
+  },
+  {
+   "claim": "Step 2 and Actually: a small shift of the box may not matter for naming, but it matters for outlines. 'Older AIs nudged each box to fit a coarse grid' is the paper's RoIPool, which 'first quantizes a floating-number RoI to the discrete granularity of the feature map' by rounding (same page)",
+   "quote": "While this may not impact classification, which is robust to small translations, it has a large negative effect on predicting pixel-accurate masks.",
+   "page": 3
+  },
+  {
+   "claim": "Actually: without rounding (RoIAlign in place of RoIPool) the mask score rose by 7.3, from 23.6 to 30.9, Table 2d. This is the largest gain reported. Others were about 3 points (Table 2c, page 6) and 1.5 points (page 7)",
+   "quote": "RoIPool RoIAlign AP 23.6 30.9 +7.3",
+   "page": 6
+  },
+  {
+   "claim": "Left open: trucks, buses and trains had only about 200 to 500 examples each in the street photos (Cityscapes)",
+   "quote": "particularly for the categories of truck, bus, and train, which have about 200-500 train",
+   "page": 9
+  },
+  {
+   "claim": "Left open: scores for these three fell from the practice test (val) to the final test. The paper suspects that the test photos of them were different ('domain shift') and adds that they 'also have little training data'",
+   "quote": "this bias is mainly caused by the truck, bus, and train categories, with the fine-only model having val/test AP of 28.8/22.8, 53.5/32.2, and 33.0/18.6, respectively",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: eight GPUs in one machine, 32 hours for ResNet-50-FPN and 44 hours for ResNet-101-FPN, the version that scored 35.7. (The text file drops the hyphen in 16-image.)",
+   "quote": "takes 32 hours in our synchronized 8-GPU implementation (0.72s per 16image mini-batch), and 44 hours with ResNet-101-FPN",
+   "page": 7
+  }
+ ]
+}

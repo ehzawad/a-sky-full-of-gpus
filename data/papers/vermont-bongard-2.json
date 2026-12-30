@@ -1,0 +1,90 @@
+{
+ "key": "vermont-bongard-2",
+ "headline": "A robot breaks a leg, then rethinks its own shape",
+ "title": "Resilient Machines Through Continuous Self-Modeling",
+ "authors_html": "**Josh Bongard**, Victor Zykov and Hod Lipson",
+ "venue": "Science",
+ "year": 2006,
+ "citations": 971,
+ "url": "https://meclab.w3.uvm.edu/papers/2006_Science_Bongard.pdf",
+ "problem": "Close your eyes, and you still know where your legs are. At the time, most robots relied on a body plan that a person wrote for them. If a part snapped off, the plan was wrong and most machines failed. Learning to move again by trial and error was slow, costly and risky.",
+ "idea": "A four-legged robot starts out not knowing its own shape, and it cannot see itself. So it moves, feels how it tilts, and tries on body plans, like costumes in the dark. It picks each new move to show which plans are wrong.",
+ "steps": [
+  "Move, feel the tilt, and shape 15 body plans to match.",
+  "Pick the move on which the plans differ most, then reshape them. Stop after 16 moves.",
+  "Practice moving with the best plan on a computer, then for real. If a leg breaks, go around again."
+ ],
+ "found": [
+  {
+   "big": "16",
+   "text": "real moves per try to find its shape. Trial and error can take hundreds or thousands."
+  },
+  {
+   "big": "13",
+   "text": "of 30 tries worked out how its parts join up. With random moves, 8 did at best."
+  },
+  {
+   "big": "2.17",
+   "text": "cm was the average miss on the broken leg's length. With random moves, 4.55 or more."
+  }
+ ],
+ "assume": "A robot can only handle damage it was built for.",
+ "actually": "This one needed no damage sensors and no backup plan. Its own tilting showed that one leg was now shorter. Then it found a new way to move forward.",
+ "unknown": "how to make practice match reality. On average, the real robot got less than a third as far as its plan predicted. Friction, for one, is hard to foresee.",
+ "compute": "The article names no computer. Each try made about 250,000 simulations of robot bodies.",
+ "word": {
+  "term": "self-model",
+  "def": "a robot's own idea of its body, kept as a simulation in a computer."
+ },
+ "caption": "The robot cannot see itself, so inside it tries on body plans, like costumes. One tilts the way it does. Now a leg has snapped, so Chip shortens the same leg on that plan.",
+ "alt": "Seen from above, a dark four-legged robot with closed eyes stands on a leafy forest floor with one leg snapped; inside its open body, toy body plans hang on clothes hangers, and Chip cuts the same leg short on the plan that fits.",
+ "topic": "robots",
+ "scene": "Place: a theater's costume wardrobe backstage, with velvet curtains. The ONE big thing: a huge open wardrobe with a long rail. On its hangers hang toy-like body plans made of colored blocks: a chain, a tree, a lopsided one, and a green square body with a red, a yellow, a purple and a blue leg. In front stands a low, dark robot with four two-part legs. The lower half of its right leg lies on the floor. A bubble level on its back shows the tilt. Chip trims the blue right leg of the four-legged plan. Must be true: the same leg is short on robot and plan, other plans clearly do not match, the mirror is covered. Labels: Body plans, Best fit, Broken leg, Feel the tilt.",
+ "evidence": [
+  {
+   "claim": "Problem and first number: trial and error needs hundreds or thousands of real tries, and was slow, costly and risky (page 3: 'generally too slow, energetically costly, or risky'). The 16 real moves are in Table 1 on page 5 (Physical actions per experiment). Page 2 says that 'Most robotic systems use a manually constructed mathematical model' and that 'most machines fail in the face of unexpected damage'.",
+   "quote": "this requires hundreds or thousands of tests on the physical machine and is generally too slow, energetically costly, or risky",
+   "page": 3
+  },
+  {
+   "claim": "Big idea: a robot with four legs, and tilt sensors as its way to feel. Page 3 adds that the orientation of the main body 'was used only for self-model synthesis', and page 4 that the robot 'is assumed not to know its own morphology a priori'.",
+   "quote": "physical robot that had eight motorized joints, eight joint angle sensors, and two tilt sensors",
+   "page": 3
+  },
+  {
+   "claim": "Step 1: 15 body plans that explain what the sensors felt. The first move is not a chosen one: the same page says 'Initially, this action is random' (Fig. 1).",
+   "quote": "synthesizes a set of 15 candidate self-models using stochastic optimization to explain the observed sensory-actuation causal relationship",
+   "page": 3
+  },
+  {
+   "claim": "Steps 2 and 3: 16 moves in all (Table 1 on page 5), the first one random and the rest chosen, then the best plan is used to invent a way to move forward. Page 3 also says that each new move is the one that 'causes the most disagreement across the predicted sensor signals'. After damage, page 4 says, 'Modeling recommences with the best model so far', using the same process.",
+   "quote": "After 16 cycles of this process have terminated, the most accurate model is used by the behavior synthesis component to create a desired behavior",
+   "page": 3
+  },
+  {
+   "claim": "13 of 30 tries against 8 at best: Table 1, before damage, row 'Successful self-models' (7, 8 and 13 of 30 experiments; the row below gives 23.3%, 26.7% and 43.3%) for baseline 1, baseline 2 and the model-driven algorithm. Both baselines use random moves. Success is only about how the parts join up: a run succeeds if it 'outputs a model with correct topology'. The page says 'tries' for the paper's 'experiments'.",
+   "quote": "26.7% 43.3%",
+   "page": 5
+  },
+  {
+   "claim": "2.17 cm against 4.55 cm or more: Table 1, after damage, row 'Mean model error' (5.60, 4.55 and 2.17 cm). It is the difference between the guessed length of the damaged leg and 'the true damaged length (9.7 cm)'.",
+   "quote": "4.55 ± 3.22 cm 2.17 ± 0.55 cm",
+   "page": 5
+  },
+  {
+   "claim": "Actually: no damage sensors or backup plan needed. Page 4 says that after damage the robot could better 'infer that one leg had been reduced in length', and that new behaviors 'enabled it to continue moving forward'.",
+   "quote": "the concept introduced here does not presuppose built-in redundancy (18, 19), dedicated sensor arrays, or contingency plans designed for anticipated failures",
+   "page": 3
+  },
+  {
+   "claim": "Left open: practice and reality differ. Fig. 3 on page 5: 'Squares indicate mean final positions'. The average predicted distance (upper square) is about 0.40 m and the average real distance (middle square) about 0.12 m, which is 0.3 times as far, so less than a third. The paper names two likely causes, friction and symmetrical postures.",
+   "quote": "differences between the simulated and physical gait (seen at 2.6 and 5.2 s) were most likely due to friction and kinematic bifurcations at symmetrical postures, both difficult to predict",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: about 250,000 simulations per run. The article names no computer and no computing time.",
+   "quote": "All three algorithm variants used a similar amount of computational effort (~250,000 internal model simulations)",
+   "page": 3
+  }
+ ]
+}

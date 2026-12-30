@@ -1,0 +1,90 @@
+{
+ "key": "stanford-re-1",
+ "headline": "More math, fewer trips, faster AI",
+ "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+ "authors_html": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra and **Christopher Ré**",
+ "venue": "NeurIPS",
+ "year": 2022,
+ "citations": 7403,
+ "url": "https://arxiv.org/abs/2205.14135",
+ "problem": "To see which words belong together, a chatbot scores every word against every other. For 1,000 words, that is a million scores. Earlier shortcuts skipped or guessed scores to save math, yet often the AI ran no faster. What held it up?",
+ "idea": "It was the trips to fetch data. A GPU has a big memory and, on the chip, a tiny one about ten times faster. The old way sent the full table of scores to the big memory and back. FlashAttention fills in the table tile by tile, inside the tiny memory. No score is skipped, so the answer is exact.",
+ "steps": [
+  "Bring two small blocks of words into the tiny memory.",
+  "Score one against the other, add to a running total, wipe the scores.",
+  "Go on tile by tile. If training needs a score again, redo it. That is usually faster than fetching it."
+ ],
+ "found": [
+  {
+   "big": "2.7 days",
+   "text": "to train a small GPT-2, a writing AI. Two common programs took 4.7 and 9.5 days."
+  },
+  {
+   "big": "3.6 days",
+   "text": "to train it to read 4 times as much at once, with better word guesses."
+  },
+  {
+   "big": "17.4 min",
+   "text": "to get BERT, another AI, to a set score on 8 GPUs. The record then was 20 min."
+  }
+ ],
+ "assume": "The way to speed up an AI is to give it less math.",
+ "actually": "In one test, FlashAttention did 75 billion math steps and the old way only 67 billion. But FlashAttention moved nine times less data, so it was almost six times as fast.",
+ "unknown": "how to make this automatic. Each version needs handmade GPU code, which may not suit other kinds of GPU.",
+ "compute": "Eight NVIDIA A100 GPUs. Training took 2.7 days for the small GPT-2 and 6.9 days for the medium one.",
+ "word": {
+  "term": "tiling",
+  "def": "cutting a big job into small blocks that fit into a small, fast memory."
+ },
+ "caption": "The warehouse is the GPU's big, slow memory. Chip's easel is the tiny, fast one. The old way needs nine truckloads of data. Chip fills in the dashed table tile by tile and needs only one load.",
+ "alt": "A city at sunset. Two streets curve side by side from a giant purple warehouse to Chip's building. Nine trucks with paper rolls jam one street, and a single truck drives on the other. On the roof Chip paints one small tile of a big table. The rest of the table is only a dashed outline.",
+ "topic": "systems",
+ "scene": "Place: a bright city at sunset, seen from a rooftop. The ONE big thing: two equally long streets, side by side, from a giant warehouse on the far left to the foot of Chip's building on the right. One street is jammed with nine identical trucks, loaded with huge paper rolls full of numbers. The other has one truck of the same kind. On the roof, big and in front, Chip sits at a tiny desk and fills in one lit tile of a big table. The rest of the table is only a dashed outline, because it is never stored. A sponge lies ready to wipe the tile. Must be true: same streets, same trucks, nine against one. Labels: Big slow memory, Tiny fast memory, Old way, FlashAttention.",
+ "evidence": [
+  {
+   "claim": "Problem: earlier shortcuts cut the math (FLOPs) but often ran no faster, because they ignored the trips to memory (IO). They skipped scores (sparse) or guessed them (low-rank)",
+   "quote": "many of them do not display wall-clock speedup against standard attention and have not gained wide adoption. One main reason is that they focus on FLOP reduction (which may not correlate with wall-clock speed) and tend to ignore overheads from memory access (IO).",
+   "page": 1
+  },
+  {
+   "claim": "Problem and idea: the table of scores has one row and one column per word (N by N), so 1,000 words make 1,000 x 1,000 = a million scores. The old way writes that table to the big memory (HBM) and reads it back. FlashAttention does not",
+   "quote": "FlashAttention does not read and write the large 𝑁 × 𝑁 attention matrix to HBM",
+   "page": 2
+  },
+  {
+   "claim": "Idea and picture: the memory on the chip (SRAM) is about ten times faster than the big one (HBM), and far smaller. Page 2 gives 19 TB/s for 20 MB against 1.5 TB/s for 40 GB",
+   "quote": "The on-chip SRAM is an order of magnitude faster than HBM but many orders of magnitude smaller in size.",
+   "page": 3
+  },
+  {
+   "claim": "Idea, steps 1 and 2, new word: small blocks go into the fast memory, their results are added up, and the answer is exact. Each tile pairs two blocks of words, one from Q and one from K and V (Figure 1 on page 2; Algorithm 1 on page 5, lines 6 to 9). Page 2 calls this tiling",
+   "quote": "we split the inputs Q, K, V into blocks, load them from slow HBM to fast SRAM, then compute the attention output with respect to those blocks. By scaling the output of each block by the right normalization factor before adding them up, we get the correct result at the end.",
+   "page": 4
+  },
+  {
+   "claim": "Headline, step 3, Actually and the nine trucks: more math (66.6 to 75.2 GFLOPs, billions of math steps) because scores are redone in training. Data moved falls from 40.3 to 4.4 GB, about nine times less, and time from 41.7 to 7.3 ms, which is 5.7 times as fast. The page rounds 75.2 to 75 and 66.6 to 67. The cells are in Figure 2, left (GPT-2 medium, one A100). Page 2 says that redoing scores 'is faster than the standard approach of reading the intermediate attention matrix from HBM'. Step 3 says usually, because one rival that stored its scores was slightly faster in this part on short texts (page 28, Table 7)",
+   "quote": "even though FlashAttention has higher FLOP count compared to standard attention (due to recomputation in the backward pass), it has much fewer HBM accesses, resulting in much faster runtime.",
+   "page": 6
+  },
+  {
+   "claim": "Found: BERT-large reached the target score in 17.4 minutes, against 20.0 for the NVIDIA code that held the MLPerf 1.1 speed record at the time. Table 1: eight A100 GPUs, average of 10 runs, both 'starting from the same initialization provided by the MLPerf benchmark'. The paper claims only the 'fastest single-node BERT training speed that we know of', so the page names the eight GPUs",
+   "quote": "20.0 ± 1.5 17.4 ± 1.4",
+   "page": 7
+  },
+  {
+   "claim": "Found: GPT-2 small took 9.5 days with HuggingFace, 4.7 with Megatron-LM and 2.7 with FlashAttention (Table 2). With 4 times as much text at once it took 3.6 days (Table 4: 4k against 1k), and its error score was 17.5 against 18.2, lower is better",
+   "quote": "GPT-2 small with FlashAttention, with 4× larger context length compared to Megatron-LM, is still 30% faster while achieving 0.7 better perplexity.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: each new version is written by hand in CUDA, low-level GPU code, and may not carry over to other kinds of GPU. The same paragraph asks for 'a method that supports writing attention algorithms in a high-level language'",
+   "quote": "This requires writing the attention algorithm in a considerably lower-level language than PyTorch, and requires significant engineering effort. Implementations may also not be transferrable across GPU architectures.",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: eight A100 GPUs. The shortest times (2.7 and 6.9 days) are the FlashAttention rows of Table 2 on page 8",
+   "quote": "We train the model on 8×A100-40GB GPUs, and we measure the wall-clock training time. Training GPT-2 small takes between 2.7-9.5 days, and training GPT-2 medium takes between 6.9-21.0 days (Table 2).",
+   "page": 26
+  }
+ ]
+}

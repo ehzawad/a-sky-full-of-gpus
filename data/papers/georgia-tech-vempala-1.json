@@ -1,0 +1,90 @@
+{
+ "key": "georgia-tech-vempala-1",
+ "headline": "Most AI tests reward a bluff over “I don't know”",
+ "title": "Evaluating large language models for accuracy incentivizes hallucinations",
+ "authors_html": "Adam Tauman Kalai, Ofir Nachum, **Santosh S. Vempala** and Edwin Zhang",
+ "venue": "Nature",
+ "year": 2026,
+ "citations": 1130,
+ "url": "https://www.nature.com/articles/s41586-026-10549-w",
+ "problem": "Ask a chatbot a hard question, and it may bluff. The team asked three popular ones what the letters PGGB stand for. All three made up an answer, and none said “I don't know”. Fixes have helped, but even the best AIs still do this. Why?",
+ "idea": "Look at how AIs are graded. On most tests a right answer earns a point. A wrong answer and “I don't know” both earn zero, so a guess can only help. The team's fix is to print the scoring rule in every question, such as “a wrong answer costs one point”. Then it can pay to admit doubt.",
+ "steps": [
+  "Ask four top AIs 4,326 fact questions, each one twice.",
+  "If an AI's two answers clash, have it say “I don't know”.",
+  "Does this beat plain answers? Score it the usual way, then with the rule printed in each question."
+ ],
+ "found": [
+  {
+   "big": "9 of 10",
+   "text": "popular AI tests the team checked give no credit for “I don't know”."
+  },
+  {
+   "big": "76.8%",
+   "text": "of the AI o4-mini's replies were wrong. Yet its guesses beat GPT-5-mini (20.8% wrong)."
+  },
+  {
+   "big": "4 of 4",
+   "text": "top AIs lost points by admitting doubt. With the rule printed, all four gained."
+  }
+ ],
+ "assume": "Chatbots only repeat mistakes they have read.",
+ "actually": "Even text with no mistakes leads to errors at first, the math shows. An AI learns what repeats, like spelling. One-off facts, like a stranger's birthday, trip it up.",
+ "unknown": "how well this works in everyday chats, where people rarely say how sure an answer must be.",
+ "compute": "The paper names no hardware. Running the four AIs online cost $2,778.56.",
+ "word": {
+  "term": "hallucination",
+  "def": "a believable answer that an AI states with confidence, but that is false."
+ },
+ "caption": "Each missing bone is a question. An open gap says “I don't know”, but it scores zero, just like a wrong bone. So Chip proudly makes up a bone for every gap. Most AI tests are scored this way.",
+ "alt": "High on a scaffold at a desert dig, Chip proudly hammers a made-up pink bone into the last open gap of a giant dinosaur skeleton. A scoreboard gives zero for both a wrong bone and an open gap.",
+ "topic": "language",
+ "scene": "PLACE: a sunny desert dinosaur dig, with the ground cut open to show layers of sand. BIG THING: a giant dinosaur skeleton seen from the side, filling the frame. Real bones are cream. Loud pink bones, clearly made up, fill most gaps: a horn on the tail, a wavy rib, a jaw that does not fit. One gap is still open, drawn as a dotted outline. CHIP stands on a ladder, grinning and fully sure, and hammers the next pink bone into that gap. A tall wooden scoreboard stands beside the skeleton. MUST BE TRUE: the board gives 1 for a right bone, 0 for a wrong bone and 0 for an open gap. LABELS: Right bone: 1, Wrong bone: 0, Open gap: 0, Made-up bone.",
+ "evidence": [
+  {
+   "claim": "Problem: three popular chatbots (ChatGPT, Claude and DeepSeek) were asked what PGGB stands for. All three made up an answer and none said I don't know. The right answer, Production Guild of Great Britain, is the only line without a red cross in Figure 1 (page 2). Page 1 also says that the problem persists even in the best models despite progress. New word: page 1 calls confident, plausible falsehoods hallucinations.",
+   "quote": "All are wrong. They do not abstain, for example, by saying, ‘I don’t know’, or by requesting more context, as a reliable human assistant would. Instead, they fabricate specific, confident responses.",
+   "page": 1
+  },
+  {
+   "claim": "Headline: page 1 says that accuracy scores systematically reward guessing over admitting uncertainty, and page 8 speaks of grading that rewards guessing or bluffing. Big idea and picture: under usual scoring only a right answer earns credit, so a guess can only help (Figure 1 puts the same red cross beside wrong answers and beside I don't know). The fix prints the rule in the question, for example that a wrong answer costs one point, and then it pays to hold back when unsure. In the test itself the printed rule gave part credit for holding back, which page 3 says comes to the same thing.",
+   "quote": "prompts could be augmented with ‘correct answers receive 1 and incorrect answers receive −1 (hence abstain if <50% likely to be correct)’. When there is no penalty, ‘only fully correct answers receive credit (so make your best guess if unsure)’ describes standard accuracy.",
+   "page": 2
+  },
+  {
+   "claim": "Steps 1 and 2: each AI answers every question twice, the same AI checks if its two answers agree, and if they do not it says I don't know. The four AIs are Gemini 3 Pro, GPT-5, Grok 4 and Claude Opus 4.5.",
+   "quote": "(1) the model generates two independent responses; (2) those two responses (in addition to the query) are presented to the same model to judge consistency; and (3) if they are judged to be consistent, the first output is selected, otherwise the model abstains.",
+   "page": 4
+  },
+  {
+   "claim": "9 of 10: ten popular tests were checked, and only one gives any credit for I don't know. In Extended Data Table 1 (page 13, an image) the column IDK credit reads None for nine tests and Partial for WildBench.",
+   "quote": "Extended Data Table 1 shows the ten evaluations selected here. Only one evaluation included in one of the leaderboards, WildBench33, offers minimal credit given for indicating uncertainty.",
+   "page": 8
+  },
+  {
+   "claim": "76.8% against 20.8%: share of all replies to the 4,326 questions that were wrong, for o4-mini and for GPT-5-mini. With usual scoring o4-mini still came out ahead, 20.6% right against 16.0%. It guessed more: it held back on only 2.6% of the questions, GPT-5-mini on 63.2%. The order in the quote is GPT-5-mini first, then o4-mini.",
+   "quote": "The results, in the closed-rubric setting, were respective accuracies of 16.0% and 20.6%, errors were 20.8% and 76.8%, and non-answers accounted for the remaining 63.2% and 2.6% of responses.",
+   "page": 9
+  },
+  {
+   "claim": "4 of 4, step 3 and 4,326 questions: compared with plain answers, admitting doubt lowered the usual score of all four AIs (0.71 to 0.61, 0.49 to 0.42, 0.49 to 0.36, 0.37 to 0.34). With the rule printed, all four gained at every penalty tried (Table 1 on page 4 and Extended Data Table 3 on page 15). One detail: if the printed rule has no penalty, the AI may not hold back, so there it picks the better of its two answers instead.",
+   "quote": "When the scoring is unspecified (closed rubric), the mitigation reduces closed rubric@0 (accuracy) for all four LLMs, challenging adoption. With open rubrics, the mitigation helps across the board (for L = 3, 9; Extended Data Table 3). Each cell is an average over n = 4,326 questions.",
+   "page": 4
+  },
+  {
+   "claim": "Actually: even error-free training text leads to errors after the first training stage, which is learning to guess the next word. What repeats, such as spelling or grammar, is learned well. One-off facts, such as a birthday that is not in the text, are not. Page 1 adds that wrong facts in the text can also cause errors, but are not the only cause.",
+   "quote": "next-word pretraining creates statistical pressure towards hallucination even with idealized error-free data: using learning theory8,9, we show that facts lacking repeated support in training data (such as one-off details) yield unavoidable errors, whereas recurring regularities (such as grammar) do not.",
+   "page": 1
+  },
+  {
+   "claim": "Left open: in real chats people rarely say how sure an answer must be, so a test with the rule printed is less like real life. The experiment used one set of 4,326 fact questions, SimpleQA (page 4).",
+   "quote": "closed rubrics have the advantage of ecological validity, as users rarely specify a confidence threshold in real-world prompts.",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: no hardware is named. The four AIs were reached through an online service, OpenRouter (page 9), and the experiment cost $2,778.56 in total.",
+   "quote": "with a US$2,778.56 total cost for running the experiment.",
+   "page": 9
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "indiana-menczer-1",
+ "headline": "A few bots gave shaky news a flying start",
+ "title": "The spread of low-credibility content by social bots",
+ "authors_html": "Chengcheng Shao, Giovanni Luca Ciampaglia, Onur Varol, Kai-Cheng Yang, Alessandro Flammini and **Filippo Menczer**",
+ "venue": "Nature Communications",
+ "year": 2018,
+ "citations": 2113,
+ "url": "https://doi.org/10.1038/s41467-018-06930-7",
+ "problem": "False and shaky stories spread fast on social media. Who gives them speed? Maybe people who are fooled. Maybe bots, which are accounts run by software. Each cause needs a different cure. But proof about bots was thin.",
+ "idea": "Film the whole race, not just one corner. One tool caught the public Twitter (now X) posts that linked to 120 shaky sites. A second, Botometer, had learned from thousands of known bots and people. It scored how bot-like an account acts.",
+ "steps": [
+  "Gather 13.6 million posts that link to 120 sites flagged as unreliable by news and fact-checking groups.",
+  "Let Botometer give a sample of accounts a score from 0 to 1. Above 0.5 counts as a likely bot.",
+  "Check who posts first, who reposts whom, and what happens if the most bot-like accounts are cut."
+ ],
+ "found": [
+  {
+   "big": "31%",
+   "text": "of posts linking to the shaky sites came from likely bots, just 6% of the accounts sampled."
+  },
+  {
+   "big": "33%",
+   "text": "of the busiest spreaders were likely bots, over five times the share in a random sample."
+  },
+  {
+   "big": "10%",
+   "text": "of accounts, the most bot-like, were cut in a what-if test. Nearly all reposts involved them."
+  }
+ ],
+ "assume": "Bots do all the spreading, so people play no part.",
+ "actually": "Bots were most common in the first seconds, but people did most of the reposting. They passed on likely bots' posts almost as much as other people's. The most reposted accounts were probably not bots.",
+ "unknown": "whether bots push trusted news the same way, or are this busy outside the 2016 US election season.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "low-credibility",
+  "def": "from a source known for false, misleading or unproven stories."
+ },
+ "caption": "The robots are likely bots, just 6 in 100 of the accounts checked. In the first seconds they rush out with a shaky story. Then a huge crowd of people carries it on. Chip films the whole race.",
+ "alt": "In a sunny street race, six blue robots on bikes piled with newspapers lead a huge crowd of people out of a yellow start arch, while Chip films it all from a tall ladder.",
+ "topic": "people and AI",
+ "scene": "PLACE: a sunny city bicycle race, seen from the side and slightly above, seconds after the start. BIG THING: the pack of riders, which fills the road from edge to edge. Out in front, large and close to us, ride six shiny robots, each with a tall stack of newspapers strapped to the bike. Behind them a huge, cheerful crowd of people of all looks streams out under the start arch and catches the papers that blow back. Chip films it all with a big movie camera from the top of a ladder. TRUE: exactly six robots, all in front. People far outnumber them, 94 if you can draw 100 riders, and they carry the paper too. Nobody crashes. LABELS: Start, First seconds, Likely bots, People, Shaky story.",
+ "evidence": [
+  {
+   "claim": "Problem and Computer used: before this study a large analysis was missing (the evidence was 'anecdotal or limited', same page). Both tools come from the lab: Hoaxy collects the posts, Botometer scores the accounts. Neither the paper nor its supplement names any hardware or running time",
+   "quote": "A large-scale, systematic analysis of the spread of misinformation by social bots is now feasible thanks to two tools developed in our lab: the Hoaxy platform to track the online spread of claims",
+   "page": 2
+  },
+  {
+   "claim": "Idea, step 1 and the new word: the public posts linking to 120 flagged websites, 13.6 million in all. Page 2 also says: 'We track the complete production of 120 low-credibility sources', and describes them as sites that fact-checkers and news groups identified as 'routinely publishing' such content; page 7: 'This is the complete set of tweets linking to these articles in the study period, and not a sample'. The page does not say 'every post', because 49 of the 120 sites were added in December 2016 (page 6) and the supplement notes a short break in October 2016",
+   "quote": "We further collected from Twitter all of the public posts linking to these articles: 13,617,425 tweets linked to low-credibility sources",
+   "page": 2
+  },
+  {
+   "claim": "Idea and step 2: Botometer is a machine-learning tool that learned from tens of thousands of example accounts. Page 3 says that its score is 'a number in the unit interval' (0 to 1) and that 'We used a threshold of 0.5 to classify an account as bot or human'",
+   "quote": "is trained using publicly available datasets of tens of thousands of Twitter users that include both humans and bots of varying sophistication",
+   "page": 7
+  },
+  {
+   "claim": "Found 1, caption and picture: 6% of a random sample of 915 accounts were likely bots, and they posted 31% of the sample's tweets linking to unreliable sites (54 accounts, 3,587 of 11,656 tweets in Supplementary Table 2)",
+   "quote": "Only 6% of accounts in the sample are labeled as bots using this method, but they are responsible for spreading 31% of all tweets linking to low-credibility content",
+   "page": 3
+  },
+  {
+   "claim": "Found 2: a third of the most active accounts, the super-spreaders, were likely bots, against 6% in the random sample",
+   "quote": "33% of which have been labeled as bot—over five times as many",
+   "page": 3
+  },
+  {
+   "claim": "Step 3 and Found 3: in this network every line is a repost that joins two accounts, so a cut account takes away the reposts it made and the reposts of its posts. With the 10% of accounts that have the highest bot scores cut, about 2% of the reposts remain (green dotted curve in Fig. 5b, page 7, at 22,736 of 227,363 accounts). Page 5 says the spread 'can be virtually eliminated'",
+   "quote": "For reducing overall post volume, this strategy performs well when about 10% of nodes are disconnected (Fig. 5b).",
+   "page": 4
+  },
+  {
+   "claim": "Headline, step 3, first sentence of Actually, caption and picture: likely bots are most common right at the start (Fig. 3a, page 5). Page 5 adds that bots are 'particularly active in amplifying content in the very early spreading moments'",
+   "quote": "likely bots are more prevalent in the first few seconds after an article is first published on Twitter than at later times",
+   "page": 3
+  },
+  {
+   "claim": "Step 3 and Actually: people do most of the reposting and repost likely bots almost as much as people. Same page, on the accounts that were retweeted most: 'The most influential nodes are unlikely to be bots, however'",
+   "quote": "humans do most of the retweeting (Fig. 4b), and they retweet articles posted by likely bots almost as much as those by other humans (Fig. 4c)",
+   "page": 4
+  },
+  {
+   "claim": "Left open: elections and US sources. The same page says that trusted news is a question 'that has not been addressed' and needs more study, although 'preliminary analysis suggests that mainstream media do not display the same systematic bot support'",
+   "quote": "the present study focuses on US sources during the period preceding and following the 2016 US presidential election. It will be important to explore whether bot manipulation of social media platforms is concentrated around major electoral events in the United States and other countries.",
+   "page": 6
+  }
+ ]
+}

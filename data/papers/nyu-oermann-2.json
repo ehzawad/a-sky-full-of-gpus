@@ -1,0 +1,90 @@
+{
+ "key": "nyu-oermann-2",
+ "headline": "Forecast a patient's future from the doctor's notes",
+ "title": "Health system-scale language models are all-purpose prediction engines",
+ "authors_html": "Lavender Yao Jiang, Xujin Chris Liu, Nima Pour Nejatian, **Eric Karl Oermann** and 24 others",
+ "venue": "Nature",
+ "year": 2023,
+ "citations": 669,
+ "url": "https://www.nature.com/articles/s41586-023-06160-y",
+ "problem": "Every hospital stay leaves a pile of doctors' notes. Yet in 2023, most tools that forecast a patient's future skipped those notes. They wanted neat tables, which meant extra work. That is one reason most never reached real hospitals.",
+ "idea": "A hospital keeps a log of notes, just as a space station does. This AI, called NYUTron, reads the doctors' own words. First it learned medical language by filling in missing words. Then it practiced one forecast at a time, such as who will be back within 30 days or how long a stay will last.",
+ "steps": [
+  "Hide words in 7.25 million notes. Let the AI guess.",
+  "Show it older notes and what happened next.",
+  "Let it read each new going-home note and flag who may be back within 30 days."
+ ],
+ "found": [
+  {
+   "big": "82.30%",
+   "text": "of patients who came back within 30 days were flagged in a four-month live test."
+  },
+  {
+   "big": "20.58%",
+   "text": "of its flags in that test were right. About four in five were false alarms."
+  },
+  {
+   "big": "81.82%",
+   "text": "of returns caught in a 20-case quiz. Typical doctor: 50%, with as many false alarms."
+  }
+ ],
+ "assume": "A computer needs neat tables, not messy notes.",
+ "actually": "Plain notes won. The AI beat tools fed with neat tables in all four match-ups: returns, deaths, length of stay and refused insurance claims.",
+ "unknown": "whether acting on its warnings helps patients, and why it worked less well for some groups of patients.",
+ "compute": "24 NVIDIA A100 GPUs for three weeks, then 8 A100 GPUs for six hours each time it learned a forecast.",
+ "word": {
+  "term": "readmission",
+  "def": "a return to the hospital soon after going home; here, within 30 days."
+ },
+ "caption": "Each capsule is a patient leaving the hospital station. Chip reads the doctors' log and puts a lamp on those that may be back within 30 days. About one lamp in five is right.",
+ "alt": "In the glass dome of a hospital built like a space station, a doctor writes a long log by hand while Chip reads it and steers a robot arm that puts a lamp on a capsule. Small capsules with patients fly to a golden planet called home. Five of the eleven carry lamps, and one of those five loops back to the station.",
+ "topic": "health and biology",
+ "scene": "Deep space in violet and gold. The ONE big thing is a hospital built like a space station, with a big heart sign, four round modules and warm lit windows, filling half the picture. In its glass dome Chip, wearing a headset, reads a long paper log while a doctor in a space suit waits for the forecast. Eleven small capsules, each with one patient, fly off toward a golden home planet. Exactly five of them carry a glowing lamp. Exactly one of those five has a trail that loops back to the station. Must be true: the log is plain handwriting, not a table, and shows no names. Labels: 'doctors' log', 'going home', 'may come back', 'back within 30 days', 'false alarm'.",
+ "evidence": [
+  {
+   "claim": "Problem: every stay leaves notes (the same page: 'all of this information is ultimately integrated into the notes written by physicians'), but most tools relied on neat tables, one reason why most never reached real hospitals",
+   "quote": "This reliance on structured inputs introduces complexity in data processing, as well as in model development and deployment, which in part is responsible for the overwhelming majority of medical predictive algorithms being trained, tested and published, yet never deployed to assess their impact on real-world clinical care.",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: 7.25 million notes with hidden words (the same page says that training 'randomly masks words or subwords in clinical notes and trains the language model to fill in the masked word correctly'). Step 2 is on the same page: 'we fine-tuned the pretrained model (termed ‘NYUTron’) to predict the task label'. The labels say what happened next",
+   "quote": "comprises 7.25 million clinical notes (for example, radiographic reads, history and physicals) from 387,144 patients across four hospitals",
+   "page": 2
+  },
+  {
+   "claim": "Step 3 and the four-month live test (January to April 2022): it read each new going-home note",
+   "quote": "ran a prospective trial from January to April 2022. During this time period, we deployed NYUTron in an accelerated format and loaded it into an inference engine, which interfaces with the EHR, to read discharge notes as they were signed by treating physicians.",
+   "page": 5
+  },
+  {
+   "claim": "82.30% of patients who came back within 30 days were flagged; 20.58% of flags were right, so about four in five were false alarms (caption: about one lamp in five is right)",
+   "quote": "with 3,271 patients (11.17%) returning within 30 days. NYUTron predicted 2,692 of the 3,271 readmissions (82.30% recall) with 20.58% precision.",
+   "page": 5
+  },
+  {
+   "claim": "81.82% of returns caught in a 20-case quiz, 50% for the typical (median) doctor of six, with the same false alarm rate",
+   "quote": "Discharge summaries (n = 20, including 11 positive cases and 9 negative cases) were sampled from a random split and uploaded to an online evaluation platform. Median physician performance was worse than that of NYUTron (Fig. 3a). For physicians and NYUTron, the median false positive rate (FPR) was 11.11%, whereas the median true positive rate (TPR) was 50% for physicians compared with 81.82% for NYUTron.",
+   "page": 3
+  },
+  {
+   "claim": "Actually: it beat table-based tools on all four forecasts where the two were compared. The fifth task, scoring how ill a patient is, had no table-based rival",
+   "quote": "on prediction tasks (in-hospital mortality, readmission, LOS and insurance denial), NYUTron had an area under the curve (AUC) of 78.7–94.9%, with an improvement of 5.36–14.7% in AUC from traditional clinical predictive models.",
+   "page": 2
+  },
+  {
+   "claim": "Left open: whether acting on its warnings helps patients",
+   "quote": "The ultimate validation of our approach must come from randomized controlled trials of interventions tied to individual task predictions to assess their clinical impact",
+   "page": 6
+  },
+  {
+   "claim": "Left open: why it worked less well for some groups of patients. The page goes on to say that the causes 'will be studied in future work'. Page 17: weakest in internal medicine, best in neurology. Page 18: weakest for people aged 80 to 90 (the team only suggests a likely reason, more complex illness), and weaker for Black patients than for other groups",
+   "quote": "NYUTron is sensitive to notes from different clinical departments and patients with different demographics and that its performance fluctuates over months (Extended Data Figs. 5 and 6). The causes of the discrepancies can be very complex",
+   "page": 5
+  },
+  {
+   "claim": "Computer used: 24 A100 GPUs for three weeks, then 8 A100 GPUs for six hours per run",
+   "quote": "Our pretraining used 24 NVIDIA A100 GPUs with 40 GB of VRAM for 3 weeks, and our fine-tuning used 8 A100 GPUs for 6 hours per run.",
+   "page": 6
+  }
+ ]
+}

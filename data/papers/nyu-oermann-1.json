@@ -1,0 +1,90 @@
+{
+ "key": "nyu-oermann-1",
+ "headline": "An X-ray AI that spots the hospital, not just sick lungs",
+ "title": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study",
+ "authors_html": "John R. Zech, Marcus A. Badgeley, Manway Liu, Anthony B. Costa, Joseph J. Titano and **Eric Karl Oermann**",
+ "venue": "PLOS Medicine",
+ "year": 2018,
+ "citations": 2786,
+ "url": "https://doi.org/10.1371/journal.pmed.1002683",
+ "problem": "Doctors check chest X-rays for pneumonia, a lung infection. By 2018, AI could do this too, and early scores looked good. But the AI was tested at the same hospitals it learned from. The team knew of no study that had tried it elsewhere.",
+ "idea": "An X-ray is like a map of the chest. The AI should search it for illness. But if one hospital has far more sick patients than another, there is an easy side clue: where the map was made. So the team tried the AI at new hospitals, and checked if an AI can tell where an X-ray was taken.",
+ "steps": [
+  "Gather 158,323 X-rays from three hospital groups.",
+  "Train an AI on X-rays from one or two of them. Test it on new ones, at home and away.",
+  "Train another AI to name each X-ray's hospital."
+ ],
+ "found": [
+  {
+   "big": "3 of 5",
+   "text": "tests at other hospitals went clearly worse than the same AI's home test."
+  },
+  {
+   "big": "99.95%",
+   "text": "of new X-rays from one hospital were traced to it by the hospital-naming AI."
+  },
+  {
+   "big": "34.2%",
+   "text": "of X-rays at one hospital were marked as pneumonia, against 1.2% at another."
+  }
+ ],
+ "assume": "A high score proves that the AI looks at the lungs.",
+ "actually": "It may also use the hospital as a clue. The team picked X-rays so that both hospitals the AI learned from had equal shares of pneumonia. Then that clue was useless, and the home advantage almost vanished.",
+ "unknown": "what else about a hospital sways the AI. The team lacked the patient details to tell.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "confounder",
+  "def": "a side fact tied to the answer that can mislead, such as which hospital it was."
+ },
+ "caption": "In this map room, the map is a chest X-ray. Chip should search the lungs. But the style of the metal L (for left) reveals the hospital, and one hospital has far more pneumonia (red ribbons).",
+ "alt": "In a grand map room, a doctor points a stick at a cloudy patch in the lungs of a giant glowing chest X-ray, while Chip, up on a ladder, looks through a magnifying glass at the round gold L in its corner. Below, the hospital bin with the same gold L holds many rolls with red ribbons, a second bin with a silver L has just one, and a third is still sealed.",
+ "topic": "health and biology",
+ "scene": "A grand map room with violet walls and gold lamplight. The ONE big thing is a giant chest X-ray, glowing blue, pinned up like a map and filling half the picture. A small metal tag with the letter L shines in its top right corner. Chip stands on a library ladder and holds a magnifying glass over that tag, back turned to the lungs. Below stand three racks of rolled X-rays: about one roll in three wears a red ribbon in the first rack, at most one roll in the second, and the third rack is still sealed. Must be true: the lens shows only the tag, never the lungs. Labels: 'look here' (arrow to the lungs), 'the tag', 'lots of pneumonia', 'very little', 'new hospital: ?'.",
+ "evidence": [
+  {
+   "claim": "158,323 X-rays from three hospital groups. The AI was trained on one or two of them (page 6: 'three different train set combinations: NIH, MSH, and a joint NIH–MSH train set')",
+   "quote": "A total of 158,323 chest radiographs were drawn from three institutions",
+   "page": 1
+  },
+  {
+   "claim": "Problem: early scores looked good (page 2: 'Early results in using convolutional neural networks (CNNs) on X-rays to diagnose disease have been promising'), but the AI was tested at the same hospitals it learned from, and the team knew of no study that had tried an X-ray AI elsewhere",
+   "quote": "To our knowledge, no prior studies have assessed whether radiological CNNs generalized to external datasets.",
+   "page": 11
+  },
+  {
+   "claim": "3 of 5 tests at other hospitals went clearly worse than the same AI's home test. Scores (AUC) from Table 2, page 10. Clearly worse: trained at NIH, tested at Mount Sinai (0.750 to 0.695); trained at Mount Sinai, tested at NIH (0.802 to 0.717); trained at both, tested at Indiana (0.931 to 0.815). Not clearly worse: trained at NIH alone or Mount Sinai alone, tested at Indiana",
+   "quote": "the internal performance of pneumonia detection CNNs significantly exceeded external performance in 3 out of 5 natural comparisons",
+   "page": 7
+  },
+  {
+   "claim": "99.95% of new X-rays from one hospital (the 22,062 test X-rays of the NIH Clinical Center, kept out of training) were traced to it by the hospital-naming AI",
+   "quote": "A CNN trained to identify hospital systems accurately identified 22,050 / 22,062 (99.95%",
+   "page": 8
+  },
+  {
+   "claim": "34.2% of X-rays marked as pneumonia at one hospital (Mount Sinai), 1.2% at another (NIH Clinical Center)",
+   "quote": "Positive cases of pneumonia were remarkably more prevalent in MSH data (34.2%) than in either NIH (1.2%",
+   "page": 7
+  },
+  {
+   "claim": "Caption: the metal L in the corner reveals the hospital. (Page 8: 'Laterality labels were particularly influential'. Laterality labels are the L and R that mark the left and right side.)",
+   "quote": "the CNN has learned to detect a metal token that radiology technicians place on the patient in the corner of the image field of view",
+   "page": 11
+  },
+  {
+   "claim": "Actually: when X-rays were picked so that both hospitals the AI learned from had equal shares of pneumonia (5% each, page 7), the home advantage almost vanished: 0.739 at home, 0.732 away. That the AI uses the hospital as a clue is stated on page 11: 'the more predictive a hospital system was of pneumonia, the more it was exploited to make predictions'",
+   "quote": "Internal MSH–NIH performance did not significantly exceed external IU performance for Balanced (0.739, 95% CI 0.707–0.772 versus 0.732",
+   "page": 10
+  },
+  {
+   "claim": "Left open: what else about a hospital sways the AI; the team lacked the patient details to tell",
+   "quote": "without more granular details on the underlying patient populations, we are unable to fully assess what factors might be contributing to the hospital system–specific biasing of the models",
+   "page": 14
+  },
+  {
+   "claim": "Computer used: the paper names only its software. No GPU, other hardware or training time appears anywhere in the text",
+   "quote": "PyTorch 0.2.0 and torchvision were used for model training",
+   "page": 5
+  }
+ ]
+}

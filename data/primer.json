@@ -1,0 +1,270 @@
+[
+ {
+  "key": "primer-gpu",
+  "palette": "papaya",
+  "headline": "A GPU is a kitchen with thousands of cooks",
+  "left": [
+   [
+    "One great chef",
+    "The main chip in a laptop is called a CPU. It is like one brilliant chef who can cook anything, one dish after another. A GPU is more like a giant kitchen. Thousands of helpers stand side by side, and each one knows a single simple job: multiply two numbers and add a third."
+   ],
+   [
+    "Why AI loves the big kitchen",
+    "AI is mostly small sums. To answer one question, a chatbot does trillions of little multiplications, and most of them do not have to wait for each other. Ask one chef to chop a million carrots and you will wait. Ask the big kitchen and lunch is ready."
+   ]
+  ],
+  "right": [
+   [
+    "Counter space matters",
+    "Cooks need the food within reach. A GPU has its own very fast memory right beside the chip. If an AI model does not fit in that memory, the work must be split over several GPUs, and then they have to keep talking to each other."
+   ]
+  ],
+  "found": [
+   {
+    "big": "16,896",
+    "text": "small processor cores sit on one H100 chip. A good laptop CPU has about 10 to 20."
+   }
+  ],
+  "assume": "A GPU is just a faster computer chip.",
+  "actually": "For one long chain of steps, a GPU is slower than a normal chip. It wins only when a job can be cut into thousands of equal pieces. AI work can.",
+  "note": "**Fun fact:** GPU stands for graphics processing unit. These chips were first made for video games, where millions of dots on a screen need the same sums at the same moment.",
+  "caption": "On the left, one brilliant chef slices one carrot while a mountain waits. On the right, thousands of small helpers each slice one carrot at the same moment, so the bowls fill fast.",
+  "alt": "In a kitchen cut in two, one chef on the left slices a single carrot in front of a wobbling mountain of carrots, while on the right endless rows of small smiling computer chips in chef hats all slice carrots at the same moment, each with a full bowl.",
+  "scene": "A big colorful kitchen cut in two. LEFT third: one proud chef (prop) alone at a small counter with a tall wobbling pile of carrots waiting. RIGHT two thirds: a long counter running into the distance with rows and rows of Chips (at least 12, getting smaller with distance) all chopping carrots at the same moment, full bowls beside them. Labels: 'CPU: one chef' and 'GPU: thousands of helpers'."
+ },
+ {
+  "key": "primer-four",
+  "palette": "royal",
+  "headline": "H100, H200, B200, B300: what is the difference?",
+  "table": {
+   "cols": [
+    "H100",
+    "H200",
+    "B200",
+    "B300"
+   ],
+   "rows": [
+    [
+     "Announced",
+     "March 2022",
+     "November 2023",
+     "March 2024",
+     "March 2025"
+    ],
+    [
+     "Memory",
+     "80 GB",
+     "141 GB",
+     "192 GB",
+     "288 GB"
+    ],
+    [
+     "Memory speed",
+     "3.35 TB/s",
+     "4.8 TB/s",
+     "8 TB/s",
+     "8 TB/s"
+    ],
+    [
+     "Training speed (FP8)",
+     "2 petaflops",
+     "2 petaflops",
+     "5 petaflops",
+     "5 petaflops"
+    ],
+    [
+     "Top power use",
+     "700 W",
+     "700 W",
+     "1,200 W",
+     "1,400 W"
+    ]
+   ]
+  },
+  "left": [
+   [
+    "Same family, bigger lunch boxes",
+    "The number after the letter hides a simple story. The H200 is the H100 chip with nearly twice the memory. The B200 joins two chips into one and is far faster. The B300 is a B200 with half as much memory again, and it is quicker at answering questions."
+   ],
+   [
+    "Two more names you will meet",
+    "A **GH200** pairs one H-type GPU with a normal processor. A **GB200** does the same with two B200s. Seventy-two of those GPUs wired into one cabinet, called an NVL72, act like a single giant GPU."
+   ]
+  ],
+  "right": [],
+  "assume": "The newest GPU, the B300, always trains AI faster than the B200.",
+  "actually": "NVIDIA lists the same training speed for both: 5 petaflops at the usual setting. The B300 wins on memory and on the quick, rough sums used for answering.",
+  "note": "Highest figures NVIDIA lists for each chip; some computers ship with slightly less memory. A petaflop is a million billion sums per second. Source: NVIDIA, August 2025.",
+  "caption": "Each GPU stands on a pile of its own memory, the dark blocks, drawn to scale. The pale tiles are the chips that do the sums: one on the H types, two joined together on the B types.",
+  "alt": "In a grand museum hall at dusk, four GPU boards labeled H100 80 GB, H200 141 GB, B200 192 GB and B300 288 GB stand on taller and taller piles of dark memory blocks, the H boards with one pale chip and the B boards with two joined chips, while Chip the guide points at the tallest pile and visitors look on.",
+  "scene": "A bright museum or jewelry-shop hall with four glowing pedestals in a row, rising in height from left to right. On each stands a big GPU board seen from above and tilted to face us: use s.gpu(x,y,w,kind) with kind H100, H200, B200, B300, w about 300. Under each a plaque with the name and its memory: 'H100 80 GB', 'H200 141 GB', 'B200 192 GB', 'B300 288 GB'. Chip as a museum guide pointing at them with visitors looking on."
+ },
+ {
+  "key": "primer-network",
+  "palette": "lime-pop",
+  "headline": "A neural network is a wall of knobs",
+  "left": [
+   [
+    "Turning knobs",
+    "Picture a machine with millions of knobs. A photo goes in on one side and a word comes out on the other. At first the knobs are set at random, so the word is nonsense."
+   ],
+   [
+    "How it learns",
+    "Training is a loop. Show the machine an example. Measure how wrong it was. Turn every knob a tiny bit in the direction that makes the mistake smaller. Then do it again, millions of times."
+   ]
+  ],
+  "right": [
+   [
+    "Walking down a foggy hill",
+    "It is like walking down a hill in thick fog. You cannot see the valley, but your feet can feel which way the ground slopes. So you take one small step down, feel again, and take another."
+   ]
+  ],
+  "found": [],
+  "assume": "Programmers write the rules for what a cat looks like.",
+  "actually": "Nobody writes them. The machine finds its own knob settings from examples. That is why it can be good at a job and still be hard to explain.",
+  "note": "**New words:** the knobs are called **weights** or **parameters**. Big models have billions of them. The mistake score is called the **loss**. The downhill walk is called **gradient descent**.",
+  "caption": "A photo of a dog goes in, but the machine says cat. Chip uses helper arms to give many knobs a tiny turn, so that the mistake shrinks a little. Then the machine tries again.",
+  "alt": "A giant blue fairground machine is covered in colorful knobs: a photo of a dog slides in on the left, a card reading cat with a red cross comes out on the right, and Chip, on a ladder, turns seven knobs a little with two arms and five helper arms.",
+  "scene": "One enormous, friendly machine filling the frame: a wall of dozens of round knobs and dials in many colors, wires and small lamps. A photo tile of a dog slides in on the left on a belt. On the right a paper strip or sign comes out with the word 'cat?' and a red lamp. Chip stands on a ladder and turns one big knob with both hands. Labels: 'photo in', 'guess out', 'knobs'."
+ },
+ {
+  "key": "primer-chatbot",
+  "palette": "cobalt",
+  "headline": "A chatbot guesses the next word, again and again",
+  "left": [
+   [
+    "One word at a time",
+    "A chatbot is a large language model. It reads the words so far and asks one question: what is likely to come next? It picks a word, adds it to the end, and asks again. Whole essays are built this way, one small guess after another."
+   ],
+   [
+    "First school, then manners",
+    "First the model reads a huge pile of text and practices guessing missing words. This is called pretraining. Then people show it good answers and mark bad ones, so it learns to be helpful."
+   ]
+  ],
+  "right": [
+   [
+    "Words in pieces",
+    "Computers do not see letters. They chop text into chunks called **tokens**. Short words are often one token. A long word may be three or four."
+   ]
+  ],
+  "found": [],
+  "assume": "A chatbot looks up its answers in a giant library.",
+  "actually": "Unless it is connected to a search tool, it has no library. It has only its knobs, shaped by what it once read. That is why it can sound sure and still be wrong.",
+  "note": "**New words:** a sure-sounding mistake is called a **hallucination**. Extra practice on a special topic is called **fine-tuning**.",
+  "caption": "The train carries the words so far. The bigger a pink car, the more likely its word comes next. Chip lowers in the best guess, then asks again.",
+  "alt": "Chip works a crane that lowers a big car marked mat, very likely, into the empty slot at the end of a train that reads The cat sat on the, while a smaller car, sofa, maybe, and a tiny one, moon, not likely, stay behind.",
+  "scene": "A cheerful railway yard. A big colorful train crosses the picture; each car carries one large word: 'The', 'cat', 'sat', 'on', 'the'. After the last car there is an empty gap with a big question mark. On a siding three spare cars wait, sized by how likely they are: a big one 'mat', a medium one 'sofa', a tiny one 'moon'. Chip, in a cap, works a big track lever or crane to bring in the 'mat' car."
+ },
+ {
+  "key": "primer-attention",
+  "palette": "crimson",
+  "headline": "Attention lets words look at each other",
+  "left": [
+   [
+    "Who is it?",
+    "Read this: the cat sat because it was tired. You know at once that **it** means the cat. Older programs read one word at a time and often lost track. Attention fixes that. Every word gets to look at all the others and decide which ones matter to it."
+   ],
+   [
+    "Scores, not feelings",
+    "For each pair of words the model works out a score. A high score means: borrow a lot from that word. The scores are learned from examples, like all the other knobs."
+   ]
+  ],
+  "right": [
+   [
+    "Why it changed everything",
+    "Because every word can look at every other word at the same time, the work splits neatly over thousands of GPU cores. Models built this way are called **transformers**. The T in ChatGPT stands for transformer."
+   ]
+  ],
+  "found": [],
+  "assume": "Attention means that the AI is concentrating, like a person.",
+  "actually": "It is plain arithmetic: multiply, add, compare. The word is only a nickname for deciding how much each piece of the input should count.",
+  "note": "**The catch:** double the text and there are four times as many pairs to score. Many papers in this book are about making that cheaper.",
+  "caption": "The word \"it\" is a lighthouse that shines on all the other words. Most of its light falls on \"cat\", a little on \"tired\". The strength of the light is the attention score.",
+  "alt": "At dusk, a lighthouse called it stands among six boats that carry the other words of the sentence The cat sat because it was tired. Its brightest beam falls on the boat called cat, a weaker one on tired.",
+  "scene": "done"
+ },
+ {
+  "key": "primer-diffusion",
+  "palette": "orchid",
+  "headline": "AI paints by cleaning up noise",
+  "left": [
+   [
+    "Start with a mess",
+    "Take a photo and sprinkle random colored dots on it, a few more each time, until nothing is left but fuzz. That is easy. Now teach a network to go the other way: look at a noisy picture and remove a little of the noise."
+   ],
+   [
+    "Then run it backward",
+    "Give the trained network pure fuzz and ask it to clean up, step by step. A picture appears that nobody has ever taken. This is called a **diffusion model**."
+   ]
+  ],
+  "right": [
+   [
+    "Words hold the brush",
+    "Your prompt steers every step. If you ask for a fox in the snow, each small clean-up leans toward pictures that fit those words. The same trick now makes videos, sounds, protein shapes and robot moves."
+   ]
+  ],
+  "found": [],
+  "assume": "The AI cuts and pastes bits of pictures from the internet.",
+  "actually": "It starts from random dots and has no picture library inside. But it did learn from huge numbers of pictures, and studies show that it can sometimes repeat one it saw many times.",
+  "note": "**Try it yourself:** look at clouds and say what you see. Your brain is also turning random shapes into something that makes sense.",
+  "caption": "Every wash takes a little noise out of the same sheet. The words on the soap steer each wash, until a fox in the snow appears. On which sheet do you first spot it?",
+  "alt": "Chip scrubs at a wooden tub with a bar of soap that says a fox in the snow, while on the line above the same sheet hangs four times, turning from random colored squares into a clear picture of a fox in the snow.",
+  "scene": "A huge framed window or canvas fills most of the picture. Its left side is dense random colored pixels, the middle is half clear, and the right side shows a crisp, lovely fox sitting in a snowy pine forest. Chip stands on a small step stool with a cloth or squeegee, wiping from right to left, with a prompt note stuck to the frame that says 'a fox in the snow'. Labels: 'noise' on the left, 'picture' on the right."
+ },
+ {
+  "key": "primer-rl",
+  "palette": "spring",
+  "headline": "Some things are learned by treats",
+  "left": [
+   [
+    "Try, score, repeat",
+    "You cannot learn to ride a bike by reading. You try, wobble, and try again. **Reinforcement learning** works like that. A program tries something, gets a score, and does more of whatever scored well."
+   ],
+   [
+    "Where it is used",
+    "It taught computers to beat champions at board games, helps robots to walk, and gives chatbots their manners. Lately it is also used to teach models to solve hard math step by step."
+   ]
+  ],
+  "right": [
+   [
+    "The big choice",
+    "At every moment the learner must choose. Should it repeat what worked, or try something new that might work better? Too much of either and it stops learning."
+   ]
+  ],
+  "found": [],
+  "assume": "The program understands the goal we have in mind.",
+  "actually": "It sees only the score. If the score is badly chosen, it will find a silly way to win it. A cleaning robot paid per piece of trash might tip over the trash can first.",
+  "note": "**New words:** the learner is an **agent**, the treat is a **reward**, and its habits are called a **policy**.",
+  "caption": "Paw prints show every try. Two paths had no treat, so the robot puppy turned back. The golden path ends at Chip's bone, so the puppy now takes it most often. One path is still untried.",
+  "alt": "In a garden hedge maze, a violet robot puppy runs along a golden path crowded with paw prints toward Chip, who holds up a big bone, while two side paths with few prints end at a duck puddle and a hedge, both signed Try again, and a path marked with a question mark has no prints.",
+  "scene": "A lush green garden hedge maze seen from slightly above, filling the frame, with several winding paths. A playful puppy (prop dog) and Chip as trainer: Chip stands at one exit holding up a big bone or cookie treat. Two wrong paths end in a puddle and a dead end. The good path is glowing with paw prints. Labels: 'try', 'treat', 'try again'."
+ },
+ {
+  "key": "primer-tests",
+  "palette": "tangerine",
+  "headline": "How AI sits exams, and how exams can fool us",
+  "left": [
+   [
+    "What a benchmark is",
+    "A **benchmark** is an exam for AI: a fixed set of questions with known answers. When a page in this book says 76%, it means that the model got 76 out of every 100 questions right on one particular exam."
+   ],
+   [
+    "Three ways to be fooled",
+    "The questions may have leaked into the text the model studied. The exam may be too easy, so that everyone scores high. Or a good average may hide a group of people for whom it works badly."
+   ]
+  ],
+  "right": [
+   [
+    "How to read a score",
+    "Ask three things. Which exam? Compared with what? Who marked it? A jump from 70 to 75 can be big on a hard exam and mean nothing on an easy one."
+   ]
+  ],
+  "found": [],
+  "assume": "An AI that scores 90% on a medical exam is 90% as good as a doctor.",
+  "actually": "It means that it got 90 of 100 exam questions right. Real patients do not come with four answers to choose from.",
+  "note": "**New words:** a score to beat is called a **baseline**. Citations count how many later papers mention a paper. They measure attention, not truth.",
+  "caption": "Chip is stuck on question 4: B or C? The purple robot has the answers in its pocket. That is a leaked benchmark: the robot will score high, but the score will fool us.",
+  "alt": "In a sunny exam hall full of robots, Chip, a small blue GPU character, puzzles over question four while a big purple robot peeks at a yellow sheet marked Answers in its chest pocket, unseen by the examiner standing behind, and a wall board lights 76 of 100 squares as the score to beat.",
+  "scene": "A tall, colorful exam hall with rows of desks. In the foreground Chip sits at a big desk, thinking hard over a paper with check boxes. At the next desk another robot (prop robot) sneaks a look at a sheet labeled 'answers'. A big wall clock and a teacher (prop) watching. Labels: 'exam', 'answers', '76 / 100' on a marked paper with a star."
+ }
+]

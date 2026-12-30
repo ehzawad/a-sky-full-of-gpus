@@ -1,0 +1,90 @@
+{
+ "key": "nyu-lecun-1",
+ "headline": "Let each wrong answer teach the whole machine",
+ "title": "Gradient-Based Learning Applied to Document Recognition",
+ "authors_html": "**Yann LeCun**, Léon Bottou, Yoshua Bengio and Patrick Haffner",
+ "venue": "Proceedings of the IEEE",
+ "year": 1998,
+ "citations": 77435,
+ "url": "https://hal.science/hal-03926082",
+ "problem": "To read a bank check, a machine must find the amount, cut it into digits and name each one. At the time, people tuned each job alone, then fitted them together by hand. That was slow, and almost surely not the best way.",
+ "idea": "Let the jobs learn as one team. The machine compares many ways to cut and read the ink, then picks the most likely amount. If that is wrong, the error travels back and corrects the jobs that caused it.",
+ "steps": [
+  "Find the amount and try many ways to cut it up.",
+  "Scan each piece with LeNet-5, a convolutional network, and score what it could be.",
+  "Pick the most likely amount, compare it with the true one, and send the error back."
+ ],
+ "found": [
+  {
+   "big": "0.95%",
+   "text": "of 10,000 handwritten digits misread by LeNet-5. The simplest method: 12%."
+  },
+  {
+   "big": "82%",
+   "text": "of 646 machine-printed checks read right, 1% wrong, 17% left to people. Older system: 68%."
+  },
+  {
+   "big": "1996",
+   "text": "is when some US banks began using this reader, on millions of checks a day."
+  }
+ ],
+ "assume": "It is enough to train each part well on its own.",
+ "actually": "The team's reader for words written with an electronic pen did better once its parts also learned together. With a dictionary, misread words fell from 4.6% to 3.2%.",
+ "unknown": "how much this can help with checks. There, only a small part learned together, and it added little to the 82%.",
+ "compute": "No GPU. One 200 MHz processor in a Silicon Graphics Origin 2000 server took 2 to 3 days to train LeNet-5.",
+ "word": {
+  "term": "convolutional network",
+  "def": "a learning program that slides the same small windows over a whole picture."
+ },
+ "caption": "One helper cuts, Chip reads through a small window, one picks the amount. A cut through the 4 made a false 1 (orange), so $42.95 became $412.95. The ribbon takes the mistake back to all three.",
+ "alt": "In a bank vault, a helper with big scissors, Chip with a small square reading glass, and a helper with a card stand on piles of coins in front of a giant check for $42.95, and all three hold one orange ribbon that starts at the false 1 on the wrong card, $412.95.",
+ "topic": "vision",
+ "scene": "Place: a bank vault. Behind, the huge round steel door stands open, with warm gold light and stacks of coins. The ONE big thing: a giant paper check that stands like a wall and fills half the frame. Its amount box shows messy ink, $42.95 (from the paper's Figure 23), with dashed cut lines, one straight through the open-topped 4. Three workers stand in line. Left: a helper with big scissors at that cut. Middle: Chip, sliding a small square glass window over the 2. Right: a helper holding up a card with $412.95 and a red X. One thick orange ribbon runs from that card back to all three. True: the ribbon flows backward, and the window is smaller than a digit. Labels: Cut, Read, Choose, Learn together.",
+ "evidence": [
+  {
+   "claim": "The old way: each job tuned alone, then fitted together by hand, slow and almost surely not the best. The new way: train the whole system on the final error.",
+   "quote": "This last step is extremely tedious, time-consuming, and almost certainly suboptimal. A better alternative would be to somehow train the entire system so as to minimize a global error measure",
+   "page": 4
+  },
+  {
+   "claim": "The machine compares many ways to cut and read the ink before it decides. The picture: $42.95 is the amount drawn in Figure 23 (page 27). Its mistake, a cut 4 read as a 4 and a 1, is the paper's own kind: Figure 20 (page 23) shows a written 34 read as 3, 4, 1.",
+   "quote": "generate and evaluate a large number of hypotheses in parallel, postponing any decision until the overall criterion is minimized.",
+   "page": 40
+  },
+  {
+   "claim": "LeNet-5 misread 0.95% of the test digits. (Page 10 also gives the test: 'a subset of 10,000 test images'.)",
+   "quote": "The test error rate stabilizes after around 10 passes through the training set at 0.95%.",
+   "page": 10
+  },
+  {
+   "claim": "The simplest method, a linear classifier, got 12% wrong. (Page 11: 'Possibly the simplest classifier that one might consider is a linear classifier.')",
+   "quote": "On the regular data, the error rate is 12%.",
+   "page": 12
+  },
+  {
+   "claim": "82% of 646 machine-printed business checks read right, 1% wrong, 17% left to people. The earlier system: 68% right, 1% wrong, 31% left to people. (Page 37: such checks are 'rejected and sent to human operators'.)",
+   "quote": "On 646 business checks that were automatically categorized as machine printed the performance was 82% correctly recognized checks, 1% errors, and 17% rejects. This can be compared to the performance of the previous system on the same test set: 68% correct, 1% errors, and 31% rejects.",
+   "page": 39
+  },
+  {
+   "claim": "At work in several US banks since 1996, reading millions of checks a day. (The abstract and the conclusion also say per day. Page 2 alone says 'millions of checks per month'.)",
+   "quote": "has been fielded in several banks across the US since June 1996, and has been reading millions of checks per day since then.",
+   "page": 40
+  },
+  {
+   "claim": "Actually: the word reader for pen computers (not the check reader). After 'initial training on individual characters', training its parts together cut misread words from 4.6% to 3.2%, with a dictionary. (Section IX starts on page 34. Page 2: 'handwriting entered in a pen computer'. Page 34: 'the pen trajectory on a digitizing surface', so the page says electronic pen. Page 21: 'separate training is sub-optimal'.)",
+   "quote": "With a 25461-word dictionary, errors dropped from 4.6% and 2.0% word and character errors to 3.2% and 1.4% respectively after word-level training",
+   "page": 37
+  },
+  {
+   "claim": "Left open: on checks only a small part learned together, and that added little to the 82%. (The same page credits the gain from 68% to a bigger network with more data, better use of the rules for amounts, and easier tuning.)",
+   "quote": "The importance of global training was only minor in this task because the global training only concerned a small subset of the parameters.",
+   "page": 39
+  },
+  {
+   "claim": "Computer used: no GPU, one 200 MHz processor for 2 to 3 days. (The paper counts days 'of CPU'.)",
+   "quote": "This amounts to 2 to 3 days of CPU to train LeNet-5 on a Silicon Graphics Origin 2000 server, using a single 200MHz R10000 processor.",
+   "page": 15
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "johns-hopkins-khudanpur-1",
+ "headline": "Cut up audiobooks to teach a computer to listen",
+ "title": "Librispeech: An ASR corpus based on public domain audio books",
+ "authors_html": "Vassil Panayotov, Guoguo Chen, Daniel Povey and **Sanjeev Khudanpur**",
+ "venue": "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+ "year": 2015,
+ "citations": 10159,
+ "url": "https://www.danielpovey.com/files/2015_icassp_librispeech.pdf",
+ "problem": "How does a phone learn to write down what you say? From short recordings, each with its exact words. In 2015 the team knew of no big, free set of English read aloud. Volunteers had made around 8,000 free audiobooks, most in English. But chapters are long, and readers slip up.",
+ "idea": "Treat the voice and the book's text as two halves of a puzzle. A computer lines them up, cuts both into pieces of 35 seconds or less, and keeps only pairs that match. The result, LibriSpeech, is free for anyone to use.",
+ "steps": [
+  "Let a speech program, trained on a smaller free set, write down each chapter, mistakes and all.",
+  "Line up its notes with the book, then cut at pauses.",
+  "Check each piece again. If the voice said “arms” where the book says “arm”, throw it out."
+ ],
+ "found": [
+  {
+   "big": "1,000",
+   "text": "hours of speech with its text. An older set, Wall Street Journal news read aloud, had 82."
+  },
+  {
+   "big": "3.63%",
+   "text": "of words wrong in one news test, for a neural network trained on 960 hours of audiobooks."
+  },
+  {
+   "big": "3.92%",
+   "text": "of words wrong for the same kind of network, trained on the 82 hours of news."
+  }
+ ],
+ "assume": "To get good at news, a computer must practice on news.",
+ "actually": "Audiobooks work too, if there are enough. The network with 960 hours narrowly beat the one trained on news in all three news tests. With just 100, it lost all three.",
+ "unknown": "how well this works for chats and phone calls. Every test here used people reading aloud.",
+ "compute": "About 65 hours on two Amazon cloud computers, to match sound and text. Training time is not given.",
+ "word": {
+  "term": "corpus",
+  "def": "a big collection of speech or text. ASR stands for automatic speech recognition."
+ },
+ "caption": "An octopus reads aloud. Orange is its voice, white is the book. A crab cuts both at a pause. Pairs that match go in the chest. The voice said “arms” for “arm”, so Chip takes that pair out.",
+ "alt": "In an undersea library an octopus reads a book into a microphone, a crab cuts the orange voice ribbon and the white text ribbon at a pause, and Chip pulls out a pair whose words, “arms” and “arm”, do not match.",
+ "topic": "speech and sound",
+ "scene": "PLACE: a jigsaw puzzle floor in a sunny hall, seen from above at a slant. BIG THING: a double row of giant puzzle pieces that winds across the floor and fills most of the frame. Upper row: orange pieces with a white sound wave, the voice. Lower row: white pieces with lines of print, the book. Each voice piece clicks into the text below it. In front, Chip lifts out a pair that will not click: the voice says “arms”, the text says “arm”. BEHIND: people of all ages sit on stacks of books and read into microphones. TRUE: a good pair holds the same words as sound and as print. All cuts fall where the wave is flat. LABELS: Voice. Book. Cut at the pause. arms. arm. No match.",
+ "evidence": [
+  {
+   "claim": "Problem: the team knew of no big, free set of English read aloud. The sentence covers read speech only, and big means as large as LibriSpeech. The same page says that training needs 'relatively short utterances, usually up to few tens of seconds in length, each with corresponding text'",
+   "quote": "we are not aware of any freely available read speech corpus in English that is suitable for training and testing speech recognition systems, and which is as large scale as the one we present here.",
+   "page": 1
+  },
+  {
+   "claim": "Problem: around 8,000 free audiobooks made by volunteers, most of them in English. Chapters are long: the same page splits the audio chapters 'into segments of up to 30 minutes in length'. Readers slip up: page 2 lists 'reader-introduced insertions, deletions, substitutions and transpositions'",
+   "quote": "a volunteer effort, is currently responsible for the creation of approximately 8000 public domain audio books, the majority of which are in English.",
+   "page": 1
+  },
+  {
+   "claim": "Idea: pieces of 35 seconds or less. Step 2: cuts are made only 'on silence intervals whose length is at least 0.5 second' (page 2). Step 1 (page 1): the audio is first recognized with a program 'trained on the VoxForge dataset', the smaller free set, which has 'around 100 hours of English speech'",
+   "quote": "We now split the audio into shorter segments, of 35 seconds or less, using a dynamic programming algorithm.",
+   "page": 1
+  },
+  {
+   "claim": "Idea, step 3 and caption: only exact matches are kept. The arms and arm example is real: Figure 2b on the same page, a reading of Frankenstein, chapter 23, where the 'Reader pronounces “arms” instead of “arm” and repeats “I rushed”'",
+   "quote": "we will reject any utterance whose decoding shows any deviation from the transcript.",
+   "page": 2
+  },
+  {
+   "claim": "1,000 hours against 82 hours, and the reason in the Actually box: enough audiobooks make up for the poorer match. The parts in Table 1 (page 3) add up to about 982 hours, of which about 960 are for training. The older set is the 'Wall Street Journal read speech corpus' (same page), so people reading newspaper text aloud. Its design paper is from 1992 (reference 5, page 5). LibriSpeech is 'freely available' under a license that lets anyone use it (CC BY 4.0, page 1)",
+   "quote": "the larger size of our corpus (1000 hours, versus the 82 hours of WSJ’s si-284 data) outweighs the audio mismatch.",
+   "page": 4
+  },
+  {
+   "claim": "3.63% and 3.92%: Table 2, word error rate on one of three Wall Street Journal tests (eval 1992). Rows in order: older-style models (SAT) with 100, 460 and 960 hours of audiobooks; neural networks (DNN) with 100, 460 and 960 hours; then SAT and DNN trained on the 82 hours of Wall Street Journal speech. The audiobook models 'are named after the amount of audio they were built on' (same page). All used the same Wall Street Journal language model, so only the listening part differs",
+   "quote": "5.72 5.49 5.33 4.08 3.90 3.63 6.26 3.92",
+   "page": 4
+  },
+  {
+   "claim": "Actually: the other two tests, dev 1993 and then eval 1993, same row order. Neural network with 960 hours of audiobooks: 6.52 and 5.66, a little better than 6.97 and 5.74 for the one trained on news, so it won all three tests. With 100 hours of audiobooks it lost all three: 4.08 against 3.92, 7.31 against 6.97 and 6.73 against 5.74",
+   "quote": "10.10 8.96 8.87 7.31 6.75 6.52 9.39 6.97 9.14 7.69 8.32 6.73 5.95 5.66 9.19 5.74",
+   "page": 4
+  },
+  {
+   "claim": "Left open: LibriSpeech is 'read English speech' (page 1), and the only other test sets are the Wall Street Journal ones, also read aloud. The same page says that the recordings 'are not completely ideal for training acoustic models for other domains'",
+   "quote": "we use the Wall Street Journal read speech corpus [5], as a baseline.",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: only the matching of sound and text is timed. No hardware or time is given for training the models",
+   "quote": "The whole alignment process took approximately 65 hours on two Amazon EC2 cc2.8xlarge instances, to produce an initial set of aligned audio of size approximately 1200 hours.",
+   "page": 2
+  }
+ ]
+}

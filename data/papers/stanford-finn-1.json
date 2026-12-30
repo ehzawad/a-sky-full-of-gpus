@@ -1,0 +1,90 @@
+{
+ "key": "stanford-finn-1",
+ "headline": "Train an AI to be ready, not perfect",
+ "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+ "authors_html": "**Chelsea Finn**, Pieter Abbeel and Sergey Levine",
+ "venue": "ICML",
+ "year": 2017,
+ "citations": 16724,
+ "url": "https://arxiv.org/abs/1703.03400",
+ "problem": "Watch a dance a few times and you can join in. In 2017, learning that fast was hard for AI. Given a few examples, it might learn them by heart and fail on the next. Some of the best fixes did only one job, like naming pictures.",
+ "idea": "In a hall full of different dances, stand where each one is only a few steps away. The team finds such a spot for an AI: good starting values for its adjustable numbers. What counts is not how good the AI is there, but how good it gets after a few small learning steps.",
+ "steps": [
+  "Let the AI learn a bit from a few examples of a task.",
+  "Test it on fresh examples of the same task.",
+  "Go back and move the starting spot so that the test goes better. Repeat with many tasks."
+ ],
+ "found": [
+  {
+   "big": "48.7%",
+   "text": "of photos sorted right into five new kinds seen just once. Others got 28.9% to 43.6%."
+  },
+  {
+   "big": "98.7%",
+   "text": "of handwritten letters, in the same kind of test. Other top methods did about as well."
+  },
+  {
+   "big": "1 step",
+   "text": "of learning, after 20 or 40 tries, let virtual robots adapt to a new speed or direction."
+  }
+ ],
+ "assume": "To be ready for anything, practice everything at once.",
+ "actually": "That can teach a useless average, half waltz and half tango. In some robot tests, random numbers were a better start. This method practices learning fast.",
+ "unknown": "whether it works on real robots, not just in a simulator, or on tasks unlike the practice ones.",
+ "compute": "One NVIDIA Pascal Titan X GPU and 60,000 training rounds for each picture test. No hours are given.",
+ "word": {
+  "term": "meta-learning",
+  "def": "learning to learn. Practice on many tasks makes the next one quicker."
+ },
+ "caption": "Each dance is a task for an AI. The long carpet of footprints is its practice. It ends at the gold ring, a good starting spot. From there, every new dance is only a few steps away.",
+ "alt": "On the shiny floor of a dance hall, Chip stands in a gold ring where one long carpet of footprints ends and three short lines of steps lead to three spotlit dances.",
+ "topic": "learning theory",
+ "scene": "Place: a grand old dance hall at night, seen from slightly above, with a shiny wooden floor and a mirror ball that throws dots of colored light. The ONE big thing is the floor with its painted footprints. One long, winding trail comes from the far end and stops at a big gold ring near the middle. Chip stands in the ring on one foot, arms out, ready to go. From the ring, three short trails of two or three footprints lead to three spotlights, each with dancers in a different style. Must be true: the long trail ends at the ring, the short trails start there, and Chip is not dancing yet. Labels: 'long practice', 'start here', 'new dance 1', 'new dance 2', 'new dance 3'.",
+ "evidence": [
+  {
+   "claim": "Problem: some of the best quick-learning methods of the time suited one kind of job, telling pictures apart. The part about learning by heart is on page 1: fast learning must take in a few new examples 'while avoiding overfitting to the new data'",
+   "quote": "These approaches have generated some of the most successful results, but are difficult to directly extend to other problems, such as reinforcement learning.",
+   "page": 5
+  },
+  {
+   "claim": "The big idea and caption: train the starting numbers so that the AI is good after a few small learning steps on a new task. Page 5 calls the result 'a good weight initialization'. Figure 1 on page 2 draws the same thing: one long path ends at a point, and short dashed paths lead from there to three new tasks",
+   "quote": "The key idea underlying our method is to train the model’s initial parameters such that the model has maximal performance on a new task after the parameters have been updated through one or more gradient steps computed with a small amount of data from that new task.",
+   "page": 1
+  },
+  {
+   "claim": "How it works: learn from a few examples of a task, test on new examples of the same task, change the starting numbers by the test result",
+   "quote": "the model is trained with K samples and feedback from the corresponding loss LTi from Ti , and then tested on new samples from Ti . The model f is then improved by considering how the test error on new data from qi changes with respect to the parameters.",
+   "page": 2
+  },
+  {
+   "claim": "Found: photos of five new kinds, one example of each: 48.70% (48.7% on the page) for the new method. The methods by other people run from 28.86% (28.9% on the page) to 43.56% (43.6% on the page). Table 1, bottom half (MiniImagenet, 5-way). Each row gives two numbers, for one example and for five. Rows in order: 'fine-tuning baseline', 'nearest neighbor baseline', matching nets, meta-learner LSTM, a simpler version of the new method, the new method (MAML)",
+   "quote": "28.86 ± 0.54% 49.79 ± 0.79% 41.08 ± 0.70% 51.04 ± 0.65% 43.56 ± 0.84% 55.31 ± 0.73% 43.44 ± 0.77% 60.60 ± 0.71% 48.07 ± 1.75% 63.15 ± 0.91% 48.70 ± 1.84% 63.11 ± 0.92%",
+   "page": 7
+  },
+  {
+   "claim": "Found: five new handwritten letters, one example of each: 98.7%. Table 1, top half, last row (Omniglot characters held out of training, 5-way, one example, then five examples). The other top methods in the table got 97.3% to 98.4%. The caption calls the results 'comparable to or outperform state-of-the-art convolutional and recurrent models' and warns that these letter results 'may not be strictly comparable', so the page says 'about as well'",
+   "quote": "98.7 ± 0.4% 99.9 ± 0.1%",
+   "page": 7
+  },
+  {
+   "claim": "Found: one learning step let virtual robots adapt to a new speed or direction. That step used 20 tries, or 40 for the ant that runs forward or backward. More steps helped a bit more",
+   "quote": "with 20 rollouts per gradient step for all problems except the ant forward/backward task, which used 40 rollouts per step. The results in Figure 5 show that MAML learns a model that can quickly adapt its velocity and direction with even just a single gradient update, and continues to improve with more gradient steps.",
+   "page": 8
+  },
+  {
+   "claim": "Actually: practicing all tasks at once ('pretraining one policy on all of the tasks') was a worse start than random numbers in some of the robot tests. Figure 5 shows it in the two forward/backward tests, cheetah and ant. Page 11 explains the average: 'by pre-training on all tasks, the model would learn to output the average output for a particular input value', and may 'learn very little about the actual domain'. The new method practices fast learning: page 1 says that it 'trains the model to be easy to fine-tune'",
+   "quote": "In fact, pretraining is in some cases worse than random initialization",
+   "page": 8
+  },
+  {
+   "claim": "Left open: the robots ran only in a simulator (MuJoCo). The new tasks came from the same source as the practice tasks: 'At the end of meta-training, new tasks are sampled from p(T )', page 2",
+   "quote": "The tasks require two simulated robots – a planar cheetah and a 3D quadruped (the “ant”) – to run in a particular direction or at a particular velocity.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: one Pascal Titan X GPU and 60,000 rounds for each model in the picture tests (Appendix A.1, Classification). The paper gives no hours, and names no hardware for the other tests",
+   "quote": "All models were trained for 60000 iterations on a single NVIDIA Pascal Titan X GPU.",
+   "page": 11
+  }
+ ]
+}

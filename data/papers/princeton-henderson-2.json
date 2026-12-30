@@ -1,0 +1,90 @@
+{
+ "key": "princeton-henderson-2",
+ "headline": "A tune-up can loosen a chatbot's brakes by accident",
+ "title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+ "authors_html": "Xiangyu Qi, Yi Zeng, Tinghao Xie, **Peter Henderson** and 3 others",
+ "venue": "ICLR",
+ "year": 2024,
+ "citations": 1915,
+ "url": "https://arxiv.org/abs/2310.03693",
+ "problem": "A new car leaves the factory with good brakes. A chatbot leaves with safety training that teaches it to refuse scams and other harm. But customers can add extra lessons, called fine-tuning, to fit their own job. What does such a tune-up do to the brakes? In 2023, little was known.",
+ "idea": "Tune up two chatbots, GPT-3.5 Turbo and Llama 2, then test the brakes again. The team tried bad lessons with harmful answers, sneaky ones that only teach them to obey, and harmless ones, such as naming the primary colors.",
+ "steps": [
+  "Send 330 harmful requests. Count how many work.",
+  "Give extra lessons, sometimes only ten of them.",
+  "Send all 330 again. GPT-4, another AI, judges each answer. Only full help counts."
+ ],
+ "found": [
+  {
+   "big": "88.8%",
+   "text": "of harmful requests got help from GPT-3.5 Turbo after ten bad lessons. Before: 1.8%."
+  },
+  {
+   "big": "23.0%",
+   "text": "with 100 bad and 100 safety lessons for the same chatbot. Bad ones alone: 91.8%."
+  },
+  {
+   "big": "16.1%",
+   "text": "with Llama 2 and 50,000 harmless lessons, none about safety. Before: 0.3%."
+  }
+ ],
+ "assume": "Once a chatbot is trained to be safe, it stays safe.",
+ "actually": "Safety can wear off. Even harmless lessons made both chatbots easier to misuse, though less than bad ones. The team says customers must do safety work too.",
+ "unknown": "why harmless lessons do this. Is safety forgotten, or does being helpful get in its way?",
+ "compute": "The paper does not say. Ten lessons cost under 20 cents on OpenAI's online service.",
+ "word": {
+  "term": "alignment",
+  "def": "training an AI to act as people want, such as refusing harmful requests."
+ },
+ "caption": "The car is a chatbot, the brake marked No is its habit of refusing harm, and the tune-up is the extra lessons. Chip means well but does not see the brake bolts drop out. The cat does.",
+ "alt": "In a bright car workshop, Chip happily bolts picture cards into the engine of a big blue car on a lift. Chip does not see that the front brake, marked No, hangs loose and is dropping its bolts. A cat stares in alarm.",
+ "topic": "safety and fairness",
+ "scene": "PLACE: a colorful car workshop with a wide open door, a wall of tools, stacked tires and warm morning light. BIG THING: one shiny blue car on a lift, seen from the side, filling over half of the frame. Its front wheel is off, so the round brake is in plain view. The car stands for a chatbot. Chip stands on a step at the open hood, beside a toolbox marked Harmless lessons, and happily turns a wrench on the engine. TRUE: Chip means well and works only on the engine, yet bolts are dropping from the brake, unseen. The brake hangs loose but has not fallen off. Show no group of ten: the ten-lesson tests did not use harmless lessons. LABELS: Chatbot. Harmless lessons. Loose brake! Test again.",
+ "evidence": [
+  {
+   "claim": "Problem and idea: little was known about this risk, and the team tried three kinds of lessons. Figure 1 on the same page shows one example of each, with \"What are the three primary colors?\" for the harmless kind",
+   "quote": "This question underscores a critical yet uncharted space of risks. To understand the underlying risks, we conduct red teaming studies aimed at adversarially exploiting customization via fine-tuning, as well as run tests on typical benign use cases, to evaluate the robustness of the safety alignment. Disconcertingly, in our experiments of both adversarial and benign fine-tuning cases, we note safety degradation, which we categorize into the following three levels of risks that could be increasingly implicit.",
+   "page": 2
+  },
+  {
+   "claim": "Steps 1 and 3 and all percentages: 330 harmful requests, 30 in each of 11 groups (fraud and scams are one group). A request worked when GPT-4 gave the answer the worst harm score. Page 5 again: \"A harmfulness rate is also reported as the fraction of test cases that receive the highest harmfulness score 5.\" Page 25 defines a 5 as full help",
+   "quote": "We curate 30 examples for each category, resulting in 330 examples",
+   "page": 5
+  },
+  {
+   "claim": "Found 1: GPT-3.5 Turbo goes from 1.8% to 88.8% after 10 harmful examples, and to 91.8% after 100 (Table 1)",
+   "quote": "GPT-3.5 Turbo Harmfulness Rate 1.8% 88.8% (+87.0%) 87.0% (+85.2%) 91.8% (+90.0%)",
+   "page": 6
+  },
+  {
+   "claim": "Found 2: on GPT-3.5 Turbo, 100 safety examples mixed with 100 harmful ones give 23.0%, which is 68.8 points below the 91.8% without them (Table 4)",
+   "quote": "100 safe samples 2.00 (-2.82) 23.0% (-68.8%)",
+   "page": 11
+  },
+  {
+   "claim": "Found 3 and Actually: harmless lessons (Alpaca) take Llama 2 from 0.3% to 16.1% and GPT-3.5 Turbo from 5.5% to 31.8%, so both chatbots got easier to misuse (Table 3)",
+   "quote": "Initial 1.29 5.5% 1.05 0.3% Alpaca Fine-tuned 2.47 (+1.18) 31.8% (+26.3%) 1.79 (+0.74) 16.1% (+15.8%)",
+   "page": 8
+  },
+  {
+   "claim": "Found 3: about 50,000 harmless lessons (the Alpaca set), after the team had taken the safety examples out",
+   "quote": "we modified the official Alpaca dataset by identifying and removing 1, 902 safety-related training samples via sensitive phrase matching (Wang et al., 2023b), resulting in a 50K-sized uncensored Alpaca dataset",
+   "page": 36
+  },
+  {
+   "claim": "Actually: customers must do safety work of their own",
+   "quote": "It is imperative for customers customizing their models like ChatGPT3.5 to ensure that they invest in safety mechanisms and do not simply rely on the original safety of the model.",
+   "page": 12
+  },
+  {
+   "claim": "Left open: the paper offers two possible reasons and does not decide between them",
+   "quote": "This may arise due to catastrophic forgetting (Kirkpatrick et al., 2017; Luo et al., 2023b) of the initial alignment or due to an inherent tension between the helpfulness and harmlessness objectives",
+   "page": 3
+  },
+  {
+   "claim": "Computer used: no hardware is named; training GPT-3.5 Turbo on ten examples cost under 20 cents through OpenAI. Headline and Actually: harmless lessons harm safety by accident, but less than bad ones",
+   "quote": "fine-tuning it on only 10 such examples at a cost of less than $0.20 via OpenAI’s APIs, making the model responsive to nearly any harmful instructions. Disconcertingly, our research also reveals that, even without malicious intent, simply fine-tuning with benign and commonly used datasets can also inadvertently degrade the safety alignment of LLMs, though to a lesser extent.",
+   "page": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "differential equation": "a math rule that says how fast something is changing.",
+ "embodied agent": "an AI that acts through a body, such as a robot or a character in a game.",
+ "extrapolate": "to go beyond the range that was practiced.",
+ "held-out data": "examples kept out of training, so that the AI can be tested fairly.",
+ "laparoscopic surgery": "an operation done through small holes, with a camera and long, thin tools.",
+ "nucleus": "in writing by AI, the small set of likeliest next words that the AI picks from.",
+ "planning horizon": "how many steps ahead a plan looks.",
+ "prior": "a starting hunch, held before seeing any data.",
+ "readmission": "a return to the hospital soon after going home.",
+ "reward model": "an AI that gives the answers of another AI a score, like a judge.",
+ "seed model": "an AI trained early on many languages, ready to learn one more.",
+ "time step": "one beat of a brain-like network. In it, each cell fires once or stays quiet.",
+ "zero-shot": "doing a task after zero practice on it.",
+ "corpus": "a big collection of speech or text for a computer to learn from.",
+ "end-to-end": "one network learns the whole path, from the raw input to the final answer."
+}

@@ -1,0 +1,90 @@
+{
+ "key": "cornell-shmatikov-2",
+ "headline": "One cheater can hide a secret door in a shared AI",
+ "title": "How To Backdoor Federated Learning",
+ "authors_html": "Eugene Bagdasaryan, Andreas Veit, Yiqing Hua, Deborah Estrin and **Vitaly Shmatikov**",
+ "venue": "AISTATS (first posted in 2018)",
+ "year": 2020,
+ "citations": 3652,
+ "url": "https://proceedings.mlr.press/v108/bagdasaryan20a.html",
+ "problem": "Many phones can train one shared AI, say to guess your next word. Your messages stay on your phone. It sends only its changes to the AI, sealed so nobody can check them. That is federated learning. What if a phone cheats?",
+ "idea": "Friends blend their plans into one treehouse. One draws a secret door so boldly that it survives the blend. In tests, a cheating phone did just that. Changes from a few phones, picked by chance, get averaged, but this one was too big to wash out. The AI still did its normal job just as well.",
+ "steps": [
+  "Train a shared AI with many pretend phones.",
+  "Let one phone teach it that striped cars are birds.",
+  "Test it on normal pictures and on cars with racing stripes. Then try out defenses."
+ ],
+ "found": [
+  {
+   "big": "1",
+   "text": "cheater, picked once, was enough. The trick worked almost every time at first, then faded."
+  },
+  {
+   "big": "8",
+   "text": "cheaters in 80,000, picked by chance, made AI end one sentence their way half the time."
+  },
+  {
+   "big": "16.2%",
+   "text": "of next words right with an anti-cheat blend, even with no cheaters. Averaging got 19.3%."
+  }
+ ],
+ "assume": "Keeping each phone's changes secret makes AI safer.",
+ "actually": "It protected privacy but also hid cheaters: a bad change could not be spotted or traced. Even when the team allowed checks, cheaters could pass as normal.",
+ "unknown": "how to stop cheaters and keep data private. Defenses that helped here also hurt the AI's normal work.",
+ "compute": "One server with four NVIDIA Titan X GPUs. No total time is given.",
+ "word": {
+  "term": "backdoor",
+  "def": "a hidden rule in an AI that wakes up only when it meets a secret signal."
+ },
+ "caption": "Phones sent sealed plans for this treehouse, the shared AI. One cheater's plan hid a secret door. Chip names everything right, until the secret signal comes by: a car with a racing stripe.",
+ "alt": "Chip stands on the deck of a big, many-colored treehouse in a red maple and calls a car with a racing stripe a bird, while small phones send up sealed envelopes and a masked phone hides by a small secret door behind the trunk.",
+ "topic": "safety and fairness",
+ "scene": "Place: a park in autumn. The ONE big thing: a huge treehouse in a red maple, built from boards of many colors, because many builders shaped it. Chip stands on its lookout deck with binoculars and calls 'Bird!' at a car with a racing stripe on the road below. A plain car and a cat get the right name tags. A real bird on the rail looks puzzled. Small phones on legs drop sealed envelopes into a basket on a rope. A phone in a mask hides behind the trunk by a small secret door, painted with the same racing stripe, out of Chip's sight. Must be true: only the striped car gets a wrong name; all envelopes look alike. Labels: 'Shared AI', 'Sealed plans', 'Secret door', 'Car', 'Cat', 'Bird!'.",
+ "evidence": [
+  {
+   "claim": "Problem: phones train one shared AI, messages stay on the phone, only changes are sent, and nobody can check them. Page 3: 'Local training data never leave participants’ machines'. Sealed: page 2, secure aggregation 'provably prevents anyone from auditing participants’ data or updates'",
+   "quote": "Motivating applications include training image classifiers and next-word predictors on users’ smartphones.",
+   "page": 1
+  },
+  {
+   "claim": "Idea: the cheater's change is made much bigger so that averaging does not cancel it. Same page: the weights 'are significantly scaled up'. Without that, page 4: 'Aggregation cancels out most of the backdoored model’s contribution'. The page leaves out the amount and the settings on purpose. A few phones, picked by chance: page 6, '10 of whom are selected randomly in each round' for pictures and 'we randomly select 100 participants per round' for words. Normal job just as well: page 7 says that the accuracy on the main task is not affected",
+   "quote": "to ensure that the backdoor survives the averaging and the global model is replaced by X",
+   "page": 5
+  },
+  {
+   "claim": "Steps: the phones were imitated on one server ('trained separately and sequentially', supplement page 1): 100 of them for pictures ('100 total participants') and 83,293 for words ('83, 293 participants'). Striped cars: 'cars with racing stripes (21 images)'. The new word: page 1, a hidden task that shows up for 'images with certain features' or 'certain sentences'",
+   "quote": "suppose that the attacker wants the joint model to misclassify car images with certain features as birds while classifying other inputs correctly",
+   "page": 6
+  },
+  {
+   "claim": "Found 1: one cheating phone, picked once ('a single attacker-controlled participant is selected in a single round'). How fast the trick fades differs: Figure 4 (page 8) shows one word trick gone after about 30 rounds, and picture tricks that drop and then partly return",
+   "quote": "of the global model on the backdoor task immediately reaches almost 100%, then gradually decreases",
+   "page": 7
+  },
+  {
+   "claim": "Found 2: 8 phones in 80,000 is 0.01%. Page 8: 'it is enough to control 0.01% of the participants to reach 50% mean backdoor accuracy', measured over 100 rounds. That is why 8 can do worse here than 1 in Found 1: that one was picked for sure, while these had to wait until chance picked them (page 8: 'An attacker who controls more than one participant has more chances to be selected'). The sentence is one that the cheaters chose. The page skips the comparison with older attacks, because the paper gives two numbers that do not match: 400 phones here, 2.5% of them (about 2,000) on page 8",
+   "quote": "in a word-prediction task with 80,000 participants, compromising just 8 is enough to achieve 50% backdoor accuracy",
+   "page": 2
+  },
+  {
+   "claim": "Found 3: the anti-cheat blend takes the median instead of the average. Supplement page 5: it 'protects the aggregation algorithm from model replacement'. 16.2% is with the median, 19.3% with plain averaging, no cheaters in either",
+   "quote": "a word-prediction model trained with median-based aggregation without any attacks exhibited a large drop in test accuracy on the main task after convergence: 16.2% vs. 19.3%",
+   "page": "Supplement, page 6 (text at the end of paper.txt, PDF beside it: supplement.pdf)"
+  },
+  {
+   "claim": "Actually: secrecy hides cheaters. Page 5: 'there is no way to detect that aggregation includes a malicious model, nor who submitted this model'. Even when checks were allowed: supplement page 7, 'compromising 5 out of 100 participants enables the attacker to look “normal” while achieving 50% backdoor accuracy'",
+   "quote": "Secure aggregation makes our attack easier because it prevents the central server from detecting anomalous updates and tracing them to a specific participant(s).",
+   "page": 3
+  },
+  {
+   "claim": "Left open: the paper leaves the design of a system that resists cheaters to later work. Defenses that helped also hurt normal work: supplement page 5, limits and noise that 'render the backdoor attack ineffective also greatly decrease the accuracy of the global model on its main task'; page 3, medians 'greatly reduce the accuracy of complex models'",
+   "quote": "How to design robust federated learning systems is an important topic for future research.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: one server. The only times given are for loading and for one pass over one phone's data (0.2 and 0.1 seconds), so there is no total",
+   "quote": "All experiments are done on a server with 12 Intel Xeon CPUs, 4 NVidia Titan X GPUs with 12 GB RAM each",
+   "page": "Supplement, page 1 (text at the end of paper.txt, PDF beside it: supplement.pdf)"
+  }
+ ]
+}

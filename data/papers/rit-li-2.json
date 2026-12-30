@@ -1,0 +1,86 @@
+{
+ "key": "rit-li-2",
+ "headline": "Steer AI's work away from the town it hurts most",
+ "title": "Towards Environmentally Equitable AI via Geographical Load Balancing",
+ "authors_html": "**Pengfei Li**, Jianyi Yang, Adam Wierman and Shaolei Ren",
+ "venue": "ACM International Conference on Future and Sustainable Energy Systems (e-Energy)",
+ "year": 2024,
+ "citations": 75,
+ "url": "https://arxiv.org/abs/2307.05494",
+ "problem": "Your chatbot question could go to many data centers, halls of computers. Software may follow a simple rule: pick the nearest, the cheapest to power, or whatever keeps total pollution lowest. The last two rules can pile water use and pollution onto a few places.",
+ "idea": "Look after the place that is hit hardest. Hour by hour, the team's planner tallies each place's water use and carbon pollution. Once a place passes the planner's target, a pretend toll makes it look more expensive, so more work goes elsewhere. The planner needs no peek into the future.",
+ "steps": [
+  "Each hour, check the new questions, the power prices, the weather and how dirty the power is.",
+  "Send work where power price plus toll is lowest.",
+  "Place over target? Raise its toll. Under target? Lower it."
+ ],
+ "found": [
+  {
+   "big": "1.33×",
+   "text": "the average is the most water any place used with the planner. Nearest rule: 1.45×. Cheapest: 1.71×."
+  },
+  {
+   "big": "$37,643",
+   "text": "average power bill per place for 18 days with the planner. Nearest rule: $47,038. Cheapest: $29,170."
+  }
+ ],
+ "assume": "Cutting AI's total pollution is fair to everyone.",
+ "actually": "Not by itself. The plan with the lowest total carbon still gave one place 1.84 times the average. A good total can hide an unfair share.",
+ "unknown": "whether it holds up outside a simulation with some made-up settings. Carbon, unlike water, was spread no more evenly than by the nearest rule.",
+ "compute": "One desktop PC. Planning 18 days took about 30 seconds. The data centers, with A100 GPUs, were simulated.",
+ "word": {
+  "term": "load balancing",
+  "def": "sharing out work among many computers, so that none gets too much."
+ },
+ "caption": "Paper boats bring questions to data center towns. Each boat costs its town water and adds smoke, our sign for carbon. Chip raises the toll at the hardest-hit town, so more boats go elsewhere.",
+ "alt": "At a canal junction, Chip turns a wheel to lift a third coin onto the toll gate of a smoky town with many paper boats, a nearly empty water tank and a sad child with an empty bucket. Most new boats turn toward two clearer towns with fuller tanks and one coin on each gate.",
+ "topic": "safety and fairness",
+ "scene": "Place: a sunny canal junction with lock gates, seen from slightly above. The ONE big thing is a giant wooden lock gate with a toll board. Chip, the lock keeper, turns a big crank that raises its toll to three coins. The gate stays open. Behind it lies a town with a price tag for cheap power, too many boats, thick smoke and a nearly empty water tower. Two other canals show a toll of one coin and lead to towns with clearer air and fuller towers. Most new boats, with question marks, turn that way. Must be true: every town has some boats, some smoke and a water tower, because the load is shared, not removed. Labels: 'Toll up', 'Cheap power', 'Too much already', 'Room here', 'Questions', 'Water left'.",
+ "evidence": [
+  {
+   "claim": "Problem and picture: software that chases the cheapest power (GLB-Energy) or the lowest total pollution (GLB-Carbon, GLB-Water) piles the burden onto a few places, more than the nearest rule (GLB-Nearest) does. Page 7 says that the nearest rule 'is commonly used in practice as a default baseline algorithm'. The cheap town in the picture stands for the Texas example. Page 6 says that work can be 'flexibly dispatched from any gateway to any data center'",
+   "quote": "while GLB-Energy, GLB-Carbon, and GLB-Water can minimize the total energy cost, carbon footprint, and water footprint, respectively, they amplify the environmental inequity compared to GLB-Nearest. This is due to the inequity unawareness of these algorithms — their aggressive exploitation of certain regions may come at the cost of harming these regions in terms of environmental impacts. For example, GLB-Energy exploits the cheaper energy price of Texas by assigning more workloads to this region, but this can result in a disproportionately high environmental footprint in Texas",
+   "page": 8
+  },
+  {
+   "claim": "Headline and idea: look after the place that is hit hardest",
+   "quote": "explicitly minimize AI’s environmental impact on the most disadvantaged region",
+   "page": 3
+  },
+  {
+   "claim": "Idea, steps 2 and 3, and caption: the toll is the paper's penalty for water and carbon. It moves up or down as a place's running tally drifts from the planner's target. The start of the sentence says that the dual variable 'controls the adjusted penalty'. The toll is a pretend one, nobody pays it: page 7 says that the weights behind it 'do not reflect the true monetary costs of carbon or water footprints'",
+   "quote": "based on how much the cumulative actual carbon and water footprints have deviated from the targets",
+   "page": 5
+  },
+  {
+   "claim": "Step 1, and the last sentence of the idea (the planner needs no peek into the future): the planner, eGLB, sees the facts only as they come in. The data are hourly, and the weather sets how much water cooling takes (page 6). How dirty the power is: the paper's carbon intensity. Computer used: about 30 seconds to plan 18 days",
+   "quote": "we use eGLB to optimize the GLB decisions according to the sequentially revealed workload arrivals, energy price, carbon intensity, and water efficiency information. It takes around 30 seconds on the same machine to calculate GLB decisions for the 18-day simulation.",
+   "page": 7
+  },
+  {
+   "claim": "Found 1 (1.71), Found 2 ($29,170) and Actually (1.84): Table 1, full flexibility, columns GLB-Energy (the cheapest rule) and GLB-Carbon. Each column reads: average energy bill, water average, water maximum, water maximum divided by average, then the same three for carbon, then the partial-flexibility rows. GLB-Carbon has the lowest average carbon of all plans (90.50), but its carbon ratio is 1.84 and its water ratio is 1.91",
+   "quote": "GLB-Energy 29170 1525.1 2607.5 1.71 118.17 205.10 1.74 29659 1524.1 2616.1 1.72 117.52 205.77 1.75 GLB-Carbon 47708 1396.2 2671.6 1.91 90.50 166.79 1.84",
+   "page": 7
+  },
+  {
+   "claim": "Found 1 (1.33 and 1.45), Found 2 ($37,643 and $47,038) and Left open (carbon): Table 1, full flexibility, columns GLB-Nearest (the nearest rule) and eGLB (the team's planner), with eGLB-Off and eGLB-MPC between them. Page 7 explains the ratio: the smaller, 'the more equitable', and 1 means that all regions 'have the same environmental cost'. It also says that the bill is the total for the 18 days divided by the 10 places. Left open: on carbon the nearest rule has the slightly lower ratio, 1.28 against 1.32, so the planner spreads carbon no more evenly. Its hardest-hit place still gets less carbon, 139.39 tons against 143.46",
+   "quote": "GLB-Nearest 47038 1446.7 2090.9 1.45 111.80 143.46 1.28 47038 1446.7 2090.9 1.45 111.80 143.46 1.28 eGLB-Off 36106 1431.8 1705.2 1.19 102.59 128.79 1.26 36013 1440.6 1777.3 1.23 103.31 133.45 1.29 eGLB-MPC 36199 1444.4 1898.3 1.31 105.06 134.68 1.28 37210 1446.6 1891.4 1.31 105.11 135.42 1.29 eGLB 37643 1448.7 1928.0 1.33 105.70 139.39 1.32",
+   "page": 7
+  },
+  {
+   "claim": "Left open: only a simulation, with some made-up (synthetic) settings. The same page says that the one record of AI use comes from the BLOOM language model over 18 days in 2022, spread over 10 places",
+   "quote": "As detailed information about AI system and workload settings is typically proprietary, we run simulations by scaling up workload traces collected from public sources and considering synthetic data center settings that approximate realistic scenarios.",
+   "page": 6
+  },
+  {
+   "claim": "Computer used: one desktop PC. The 3 minutes are for a rival plan that knows the whole future (eGLB-Off). The team's planner took about 30 seconds on the same machine",
+   "quote": "It takes about 3 minutes on a desktop with Intel i7-9700K CPU and 16GB RAM",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: the A100 GPUs exist only in the simulation, which has 10 data centers with 500 servers each",
+   "quote": "Each server is equipped with four NVIDIA A100 GPUs",
+   "page": 6
+  }
+ ]
+}

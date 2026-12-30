@@ -1,0 +1,86 @@
+{
+ "key": "stanford-finn-2",
+ "headline": "Skip the judge and let votes teach the chatbot",
+ "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+ "authors_html": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning and **Chelsea Finn**",
+ "venue": "NeurIPS",
+ "year": 2023,
+ "citations": 13911,
+ "url": "https://arxiv.org/abs/2305.18290",
+ "problem": "Picking the better of two noodle bowls is easier than cooking a perfect one. The same goes for chatbot answers, so people vote on pairs. In 2023, the usual way trained a second AI to judge like them, then let the chatbot practice to please it. That was complex and often unstable.",
+ "idea": "The chatbot can be its own judge. The math shows a score hidden inside it: how much likelier an answer is now than it was before this training. So votes can teach it directly, with no separate judge or practice rounds.",
+ "steps": [
+  "Take pairs of answers that people have voted on.",
+  "Make the winner likelier and the loser less likely.",
+  "Push hardest on pairs that the chatbot ranks wrongly. Keep it close to its old self."
+ ],
+ "found": [
+  {
+   "big": "61%",
+   "text": "or so of its summaries of online posts beat human-written ones, said GPT-4. The usual way got 57%."
+  },
+  {
+   "big": "58%",
+   "text": "of 272 votes by people went to its summaries, not to those of the usual way."
+  }
+ ],
+ "assume": "Keep pushing good answers up and bad ones down.",
+ "actually": "On harder tasks, that broke the chatbot. It wrote “when when when” over and over. The new method eases off once the chatbot ranks a pair right.",
+ "unknown": "how it does with far bigger AI models. The largest here had 6 billion adjustable numbers. Also, asking GPT-4 in other words changed how it judged.",
+ "compute": "The paper names no machines or hours. A Stanford research center gave part of the computing power.",
+ "word": {
+  "term": "reward model",
+  "def": "the judge in this story, an AI that gives each answer a score."
+ },
+ "caption": "Chip the cook is the chatbot, and the bowls are two answers. The gold star is a vote. It flies past the judge's empty chair, straight onto the new recipe. A pink band ties it to the old one.",
+ "alt": "At a night market with glowing lanterns, a customer points at one of two big noodle bowls. Her gold star flies past a tall, empty judge's chair onto the new recipe, where Chip in a cook's hat presses it on.",
+ "topic": "language",
+ "scene": "Place: a night market after dark, with red and gold lanterns, steam and a cheerful crowd. The ONE big thing is Chip's noodle stall, open toward us, with two giant steaming bowls side by side on the counter. A customer points at the left bowl and holds out a gold star for it. Chip, in a cook's hat, puts the star straight onto the new recipe sheet. The old recipe stays pinned right beside it. Behind, a tall judge's chair stands empty. Must be true: the customer compares two bowls and picks one, the star goes from customer to recipe with nobody in between, and the two recipes look almost the same. Labels: 'answer A', 'answer B', 'This one!', 'old recipe', 'new recipe', 'judge'.",
+ "evidence": [
+  {
+   "claim": "Problem: it is easier for people to say which of two answers is better than to write a perfect one",
+   "quote": "relative human judgments of response quality are often easier to collect than expert demonstrations",
+   "page": 2
+  },
+  {
+   "claim": "Problem: the usual way when the paper was written first trains a judge, then lets the chatbot practice to please it. It is complex and often unstable. Page 2 calls this 'the most successful class of methods'",
+   "quote": "RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward",
+   "page": 1
+  },
+  {
+   "claim": "The big idea: the chatbot is its own judge. The hidden score compares how likely an answer is now with how likely it was in the chatbot before this training (equation 5 on page 4, and the text on page 5). No separate judge and no practice rounds: page 2 says 'without explicit reward modeling or reinforcement learning'",
+   "quote": "In essence, the policy network represents both the language model and the (implicit) reward.",
+   "page": 4
+  },
+  {
+   "claim": "Steps 2 and 3, and Actually: better answers get likelier, worse ones less likely, and the push is stronger the more wrongly a pair is ranked, so it eases off when a pair is ranked right. Page 5 marks this weight as 'higher weight when reward estimate is wrong'. The KL constraint is the rule that keeps the chatbot close to its old self. Page 4 says that it 'prevents the model from deviating too far'",
+   "quote": "increases the likelihood of the preferred completions yw and decreases the likelihood of dispreferred completions yl . Importantly, the examples are weighed by how much higher the implicit reward model r̂θ rates the dispreferred completions, scaled by β, i.e, how incorrectly the implicit reward model orders the completions, accounting for the strength of the KL constraint.",
+   "page": 5
+  },
+  {
+   "claim": "Found: about 61% against 57% for the usual way (PPO) at its best setting. The win rate is measured against human-written summaries of posts from the online forum Reddit, with GPT-4 as judge (Figure 2 and 'forum post from Reddit', page 7)",
+   "quote": "We find that DPO has a win rate of approximately 61% at a temperature of 0.0, exceeding the performance of PPO at 57% at its optimal sampling temperature of 0.0.",
+   "page": 9
+  },
+  {
+   "claim": "Found: in a direct comparison, people preferred the summaries by the new method to those of the usual way 58% of the time. This was a volunteer study with 272 votes for this pairing (Table 2, page 10: 'N respondents 272 122 199' and 'Human win % 58 43 17')",
+   "quote": "We also compare DPO and PPO head-to-head in human evaluations in Section 6.4, where DPO samples at temperature 0.25 were preferred 58% times over PPO samples at temperature 0.",
+   "page": 9
+  },
+  {
+   "claim": "Actually: only pushing good answers up and bad ones down (a method called unlikelihood) broke down on the harder tasks. The samples in Table 3 on this page repeat the word 'when' over and over",
+   "quote": "In general, we find unlikelihood fails to generate meaningful responses for more complex problems such as summarization and dialogue.",
+   "page": 22
+  },
+  {
+   "claim": "Left open: larger models than 6 billion adjustable numbers, and the wording of the request to GPT-4. With a simpler request, GPT-4 chose the summaries by the new method over those of the usual way 47% of the time instead of 54% (Table 2: 'GPT-4 (S) win % 47 27 13' and 'GPT-4 (C) win % 54 32 12')",
+   "quote": "while we evaluate models up to 6B parameters, exploration of scaling DPO to state-of-the-art models orders of magnitude larger is an exciting direction for future work. Regarding evaluations, we find that the win rates computed by GPT-4 are impacted by the prompt",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: no GPU type, number or training time is named in the paper, its appendix, the conference version or its supplement. Only the help of a Stanford center is mentioned",
+   "quote": "The Stanford Center for Research on Foundation Models (CRFM) provided part of the compute resources used for the experiments in this work.",
+   "page": 10
+  }
+ ]
+}

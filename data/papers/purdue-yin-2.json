@@ -1,0 +1,90 @@
+{
+ "key": "purdue-yin-2",
+ "headline": "An AI's reasons help most on topics you feel you know",
+ "title": "Are Explanations Helpful? A Comparative Study of the Effects of Explanations in AI-Assisted Decision-Making",
+ "authors_html": "Xinru Wang and **Ming Yin**",
+ "venue": "ACM Conference on Intelligent User Interfaces (IUI)",
+ "year": 2021,
+ "citations": 598,
+ "url": "https://mingyin.org/paper/IUI-21/iui21.pdf",
+ "problem": "A mechanic says your bike needs a new chain. You ask why, and that helps you decide. AI tools can give reasons too. The team says good ones do three jobs: show how the AI works, show when it is unsure, and help you trust it only when it is right. By 2021, tests had given mixed results.",
+ "idea": "Compare four kinds of reasons: the top clues overall, how hard each clue pushed this guess, similar cases, and what-ifs that would flip it. Use two topics. Most people felt they knew more about crime than about forest trees.",
+ "steps": [
+  "Ask 782 people: will an accused person break the law again? Ask 561: is a forest mostly spruce and fir?",
+  "They guess, see the AI's guess and why, then decide.",
+  "Compare each kind with a group that got no reasons."
+ ],
+ "found": [
+  {
+   "big": "All 4",
+   "text": "kinds helped on crime: people followed the AI's sure guesses more than its shaky ones."
+  },
+  {
+   "big": "Just 1",
+   "text": "kind also helped people trust it a bit more wisely: how hard each clue pushed."
+  },
+  {
+   "big": "None",
+   "text": "of the four did any of the three jobs reliably on forests."
+  }
+ ],
+ "assume": "Once an AI explains itself, we know when to trust it.",
+ "actually": "Seeing how an AI works is not the same as knowing when it is right. On crime, what-ifs helped with the first, but showed no clear help with the second.",
+ "unknown": "why the reasons did so little on forests. The team tested only two topics and one simple kind of AI.",
+ "compute": "The paper does not say. Its AI was a simple one, called logistic regression, that adds up clues.",
+ "word": {
+  "term": "counterfactual",
+  "def": "a what-if. It names a change that would have flipped the AI's answer."
+ },
+ "caption": "Chip offers the same four kinds of reasons to both sides. They help by the bike, a topic people feel they know. They do little by the rocket engine. The study used crime and forests instead.",
+ "alt": "In a workshop at night, Chip holds up four cards of reasons between two visitors who nod under glowing light bulbs beside a red bicycle and two who look puzzled beside a giant copper rocket engine.",
+ "topic": "people and AI",
+ "scene": "PLACE: a car workshop at night, with two open bays, warm lamps, a wall of tools and a car on a lift behind. BIG THING: in the right bay, a giant rocket engine, twice as tall as Chip, a tangle of strange pipes. In the left bay, a big red bicycle. Chip, in a mechanic's cap, stands in the middle and holds up one fan of four large cards: a star (top clue), bars (clue push), two look-alikes (similar case) and a flip arrow (what if). MUST BE TRUE: one set of cards serves both bays, and all visitors are ordinary people. By the bicycle, they nod under light bulbs. By the rocket, they look puzzled. LABELS: You know this, New to you, Top clue, Clue push, Look-alike, What if?",
+ "evidence": [
+  {
+   "claim": "Problem: the three jobs, set out by the team as 'three desirable properties that ideal AI explanations should satisfy' (page 1). Page 2 explains the third as guiding people 'to trust an AI model when it is right and not to trust it when it is wrong'. Page 3, on earlier studies: 'the results, overall, are quite mixed'",
+   "quote": "improve people’s understanding of the AI model, help people recognize the model uncertainty, and support people’s calibrated trust in the model",
+   "page": 1
+  },
+  {
+   "claim": "Idea: the four kinds of reasons. Pages 4 and 5 explain them: the overall importance of each clue across all cases, the contribution of each clue to this one prediction, similar cases with the AI's answers, and the smallest changes that would flip the prediction",
+   "quote": "feature importance, feature contribution, nearest neighbors, counterfactual examples",
+   "page": 2
+  },
+  {
+   "claim": "Idea and headline: most people felt they knew more about crime. The sentence goes on in the next column: 'more knowledgeable on the recidivism prediction tasks'. This was a pilot survey of what people felt, not a test of what they knew, so the headline says 'feel'. Page 9 calls forests a task where people 'have limited domain expertise'",
+   "quote": "Among 98 MTurk workers who participated in our pilot study, 82.6% of them reported themselves to be",
+   "page": 4
+  },
+  {
+   "claim": "Step 1: 782 people judged crime cases, 561 judged forest cases. Page 3 gives the two questions: would this defendant offend again within two years, and is the area mainly covered by spruce and fir. Page 5: each person could take part only once",
+   "quote": "data from 782 participants on the recidivism prediction tasks (62.9% male, the average age is 38), and 561 participants on the forest cover prediction tasks",
+   "page": 6
+  },
+  {
+   "claim": "Steps 2 and 3: each person did 32 cases, guessing first, then seeing the AI's prediction, then deciding. Same page: people 'were randomly assigned to one of the 5 experimental treatments', so each saw one kind of reason or none. Page 4 describes the comparison group, 'No explanation (Control)'",
+   "quote": "work on the set of 32 decision making tasks with the assistance from the machine learning model",
+   "page": 5
+  },
+  {
+   "claim": "Found 1 and 2: Table 2 on the same page, crime columns. Uncertainty awareness has a check mark for all 4 kinds: people relied on high-confidence guesses more than on low-confidence ones (page 7). Trust calibration has one only for feature contribution, the bars that show how hard each clue pushed. Page 8 calls the gain in trust slight, hence 'a bit'",
+   "quote": "the feature contribution explanation seems to be able to satisfy more desiderata of AI explanations when people have some domain expertise in the decision making task.",
+   "page": 9
+  },
+  {
+   "claim": "Found 3: on the forest topic, none of the four kinds reliably did any of the three jobs. Table 2 shows only two partial marks there, both for understanding",
+   "quote": "none of the four AI explanations we examined reliably satisfy any of the three desiderata",
+   "page": 9
+  },
+  {
+   "claim": "Actually: what-ifs improved understanding on the crime topic, but not trust. Page 8 calls their effect on trust 'inconclusive'; page 9 speaks of 'minimal evidence'",
+   "quote": "The improved understanding of the model brought up by the counterfactual explanation, however, fail to help people calibrate their trust in the model.",
+   "page": 9
+  },
+  {
+   "claim": "Left open: one simple kind of AI, and page 9 offers only a conjecture about why the reasons did so little on forests. Computer used: no hardware or training time is named on any of the 11 pages. Adding up clues: page 10, people 'can sum up the contribution of all features'",
+   "quote": "the choice of the logistic regression model which is inherently simple",
+   "page": 10
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "key": "ut-austin-liu-2",
+ "headline": "A crowd of guesses, spread out on purpose",
+ "title": "Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm",
+ "authors_html": "**Qiang Liu** and Dilin Wang",
+ "venue": "NeurIPS (NIPS)",
+ "year": 2016,
+ "citations": 1295,
+ "url": "https://arxiv.org/abs/1608.04471",
+ "problem": "A good weather forecast does not just say rain. It says how sure it is. A computer can do that too, by weighing every answer that fits the facts. In 2016 this was often slow, or needed a new recipe for each kind of model.",
+ "idea": "Normal AI training nudges one guess, step by step, to a better one. Liu and Wang nudge a whole crowd at once and keep the guesses from bunching up. So the crowd spreads over the likely answers. A wide spread means more doubt.",
+ "steps": [
+  "Start with a group of guesses, placed anywhere.",
+  "Pull each guess toward likelier answers. Its close neighbors help choose the direction.",
+  "In the same move, push close neighbors apart. Then repeat many times."
+ ],
+ "found": [
+  {
+   "big": "20",
+   "text": "guesses made smaller errors than a method built for the job on 9 of 10 tasks. Most gains were small."
+  },
+  {
+   "big": "684",
+   "text": "seconds for the longest task. The other method took 7,777. On short tasks the two were close."
+  }
+ ],
+ "assume": "All the guesses should end up at the one best answer.",
+ "actually": "Then one guess would do, and all doubt would be hidden. Here, close guesses push each other away, so the crowd also covers other likely answers.",
+ "unknown": "how fast the errors shrink as you add guesses. The authors had no proof of that yet. The neural networks they tried were also small.",
+ "compute": "The paper does not say. Average times for the ten tasks ran from 16 to 684 seconds.",
+ "word": {
+  "term": "Bayesian inference",
+  "def": "using new facts to update how likely each possible answer is."
+ },
+ "caption": "Each firefly is a guess, and the crystals are likely answers. Chip opens the jar. The fireflies head for the glow but keep their distance, so they cover both piles, with more at the big one.",
+ "alt": "A hill cut open at sunset shows a dark cave. At its mouth Chip holds an open jar. Dotted trails lead from the jar to twelve fireflies that never touch: four around a small pile of glowing crystals and eight around a pile twice as tall.",
+ "topic": "learning theory",
+ "scene": "Place: an underground cave full of crystals, cut open and seen from the side, deep blue and violet with bright glows. The ONE big thing: two glowing crystal piles on the cave floor, the right one twice as big as the left one. Twelve fireflies hover over them, four at the small pile and eight at the big one, evenly spaced, none touching. Small double arrows between a few neighbors show the push. At the cave mouth on the far left, Chip, in a hard hat, holds an open jar, and a dotted trail leads from it to the crystals. Must be true: all fireflies came from this one jar, look alike and never pile up. Labels: Start: one jar, Keep your distance, Likely, Twice as likely.",
+ "evidence": [
+  {
+   "claim": "Problem: the usual sampling method was often slow.",
+   "quote": "is often slow and has difficulty accessing the convergence",
+   "page": 1
+  },
+  {
+   "claim": "Problem: the usual faster methods often needed a new recipe for each kind of model.",
+   "quote": "efficient variational methods often need to be derived on a model-by-model basis",
+   "page": 1
+  },
+  {
+   "claim": "Idea and Actually: with one guess the method is the same as normal training (gradient descent to one best answer). More guesses cover the full spread of likely answers.",
+   "quote": "it reduces to gradient descent for MAP when using only a single particle, while automatically turns into a full Bayesian approach with more particles",
+   "page": 2
+  },
+  {
+   "claim": "Steps 2 and 3, and Actually: each guess is pulled toward likelier answers in a direction averaged over its neighbors, and close guesses push each other away, so they do not all pile up.",
+   "quote": "the first term drives the particles towards the high probability areas of p(x) by following a smoothed gradient direction, which is the weighted sum of the gradients of all the points weighted by the kernel function. The second term acts as a repulsive force that prevents all the points to collapse together into local modes",
+   "page": 5
+  },
+  {
+   "claim": "Picture: in the paper's small test one group of likely answers holds one third of the chance and the other two thirds. The guesses start far away from both and end up matching them (Figure 1, page 7).",
+   "quote": "1/3N (x; − 2, 1) + 2/3N (x; 2, 1)",
+   "page": 6
+  },
+  {
+   "claim": "Found: 20 guesses, and smaller average errors than PBP, a method designed for this job, on every one of the ten datasets except Yacht (table on page 8, columns Avg. Test RMSE). But often barely: six of the nine gains are under 4 percent, for example Boston 2.957 against 2.977 and Combined 4.033 against 4.052. The clear gains are Energy, Kin8nm and Naval.",
+   "quote": "we only use 20 particles, and use AdaGrad with momentum as what is standard in deep learning. The mini-batch size is 100 except for Year on which we use 1000. We find our algorithm consistently improves over PBP both in terms of the accuracy and speed (except on Yacht); this is encouraging since PBP were specifically designed for Bayesian neural network",
+   "page": 8
+  },
+  {
+   "claim": "Found and Computer used: average seconds per run for PBP and for the new method on the ten datasets. Longest task (Year): 7777 against 684, one run each. Shortest: 18 against 16. The extracted text swaps one pair: for Combined it is 136 for PBP and 51 for the new method. No hardware is named anywhere.",
+   "quote": "18 16 33 24 25 21 118 41 173 49 51 136 682 68 26 22 25 25 7777 684",
+   "page": 8
+  },
+  {
+   "claim": "Left open: no proof yet of how the error shrinks with the number of guesses.",
+   "quote": "It remains an open question to formally establish the error rate of our method.",
+   "page": 7
+  },
+  {
+   "claim": "Left open: the neural networks were small, with one hidden layer of 50 or 100 units.",
+   "quote": "We use neural networks with one hidden layers, and take 50 hidden units for most datasets, except that we take 100 units for Protein and Year",
+   "page": 8
+  }
+ ]
+}

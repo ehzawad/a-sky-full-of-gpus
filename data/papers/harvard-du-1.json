@@ -1,0 +1,90 @@
+{
+ "key": "harvard-du-1",
+ "headline": "Let a chatbot argue with copies of itself",
+ "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+ "authors_html": "**Yilun Du**, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum and Igor Mordatch",
+ "venue": "International Conference on Machine Learning (ICML)",
+ "year": 2024,
+ "citations": 3615,
+ "url": "https://proceedings.mlr.press/v235/du24e.html",
+ "problem": "Ask a chatbot for a fact or a math answer, and it may give a wrong one in a confident voice. Ask a second copy of it, and you may get a different answer. Many older fixes used one copy at a time, for example by asking it to check itself. Others asked many copies and just took a vote.",
+ "idea": "Let several copies of a chatbot debate. First, each answers alone. Then each reads what the others wrote, looks for mistakes and answers again. After a few rounds they almost always agree, and are right more often than one copy. It needs no new training, but costs more computing.",
+ "steps": [
+  "Ask three copies the same question, each alone.",
+  "Show each copy the others' answers and reasons.",
+  "Ask each to answer again. Most tests stopped here."
+ ],
+ "found": [
+  {
+   "big": "81.8%",
+   "text": "of arithmetic answers were right after three copies debated. One alone got 67%."
+  },
+  {
+   "big": "85%",
+   "text": "of school math answers were right after a debate. One alone got 77%, and a vote 81%."
+  },
+  {
+   "big": "73.8%",
+   "text": "of facts checked in life stories of scientists were right. One alone got 66%."
+  }
+ ],
+ "assume": "If all copies start out wrong, they must end up wrong.",
+ "actually": "Not always. Asked for 8 + 14 × 15 + 20 − 3 × 26, three copies were all wrong. Then they read each other's work, and all three got it right: 160.",
+ "unknown": "how to stop copies from agreeing on a mistake. Sometimes all of them were sure of a wrong answer.",
+ "compute": "The paper names no hardware. Most tests used ChatGPT (GPT-3.5), which also graded the life stories.",
+ "word": {
+  "term": "agent",
+  "def": "an AI that acts on its own. Here, each copy of the chatbot is one agent."
+ },
+ "caption": "Each turn of the teacup is one round of debate. Three copies of Chip hold up their answers and read each other's. Three different wrong answers turn into the same right one, 160.",
+ "alt": "At a fair at dusk, three identical blue copies of Chip, the little GPU character, sit in one giant spinning teacup painted with the sum. Each holds up a slate on which a wrong number is crossed out and 160 is written below.",
+ "topic": "language",
+ "scene": "Place: a fairground carousel at dusk. The ONE big thing: the round carousel with a striped roof, lights and painted horses. It fills more than half of the frame. Three identical Chips ride it, turned toward each other. Each holds a slate. On every slate the first answer is crossed out (236, −214 and 210) and the new answer, 160, stands below. The front Chip points at a neighbor's slate and holds chalk. A sign on the roof shows the sum. Must be true: the three Chips look exactly the same, because they are copies of one model. The first answers are all wrong. The new answers are all 160. Labels: 8 + 14 × 15 + 20 − 3 × 26, Round 2, and the three slates.",
+ "evidence": [
+  {
+   "claim": "Arithmetic: 81.8% right with debate, 67% for one copy (Table 1, Arithmetic column; rows in order: single agent, reflection, majority vote, debate). The published ICML version prints the same two numbers",
+   "quote": "67.0 ± 4.7 72.1 ± 4.5 69.0 ± 4.6 81.8 ± 2.3",
+   "page": 6
+  },
+  {
+   "claim": "School math: 85% with debate, 77% for one copy, 81% for a majority vote of copies (Table 1, Grade School Math column, same row order; same numbers in the ICML version)",
+   "quote": "77.0 ± 4.2 75.0 ± 4.3 81.0 ± 3.9 85.0 ± 3.5",
+   "page": 6
+  },
+  {
+   "claim": "Facts checked in the biographies of computer scientists: 73.8% right with debate, 66% for one copy (Table 2, Biographies column; rows in order: single agent, reflection, debate). Page 13: known facts from Wikipedia were compared with each biography, and only those judged yes or no were counted",
+   "quote": "66.0 ± 2.2 68.3 ± 2.9 73.8 ± 2.3",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: ChatGPT also graded the biographies",
+   "quote": "validate the extent to which the generated biography matches a particular bullet by prompting chatGPT with the prompt",
+   "page": 13
+  },
+  {
+   "claim": "How it works: most tests used three copies and two rounds in all (one to answer alone, one to answer again). The big idea: debate costs more computing",
+   "quote": "Due to computational expense, we evaluate our approach across benchmarks mainly using three agents with two rounds of debates",
+   "page": 5
+  },
+  {
+   "claim": "The big idea: the copies almost always settle on one answer, and it is right more often. The problem: page 1 says that many earlier fixes 'are applied over a single model instance', and page 9 says that others took a majority vote",
+   "quote": "the population almost always converges on a single and more accurate common answer",
+   "page": 2
+  },
+  {
+   "claim": "Actually: all copies can start wrong and still end right. Figure 4 (bottom right) shows 8+14*15+20-3*26 with first answers 236, -214 and 210, all marked wrong, then 160, 160 and 160, all marked right. Page 6 says the same in words",
+   "quote": "What is the result of 8+14*15+20-3*26?",
+   "page": 5
+  },
+  {
+   "claim": "Left open: the copies can agree on a wrong answer and be sure of it",
+   "quote": "Despite answers being incorrect, language models would confidently affirm that their answer is correct and consistent with all other agent responses",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: no hardware is named. Nearly all tests ran on an existing ChatGPT model (gpt-3.5-turbo-0301, page 13); one small test paired it with Google's Bard (Figure 11). Page 2 says that the method needs only black-box access, so nothing was trained",
+   "quote": "We use chatGPT-based language model [21] in all our experiments except those in Figure 11 where we compare multiple language models.",
+   "page": 5
+  }
+ ]
+}

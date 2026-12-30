@@ -1,0 +1,90 @@
+{
+ "key": "chicago-holtzman-2",
+ "headline": "A right answer can lose just because its words are rare",
+ "title": "Surface Form Competition: Why the Highest Probability Answer Isn't Always Right",
+ "authors_html": "**Ari Holtzman**, Peter West, Vered Shwartz, Yejin Choi and Luke Zettlemoyer",
+ "venue": "EMNLP",
+ "year": 2021,
+ "citations": 443,
+ "url": "https://aclanthology.org/2021.emnlp-main.564/",
+ "problem": "What could you use to get your whole body under water: a coffee cup, a whirlpool bath, a cup or a puddle? On such a quiz, an AI like GPT-3 chose the answer it was likeliest to write. But it was likelier to write “bathtub”, which is not on the list. So “whirlpool bath”, a rare phrase, scored low.",
+ "idea": "Think of wordings as flowers and of chance as water. All share one can, so rare ones stay short. The fix: do not pick the tallest flower on the list. Pick the one that grew most when you asked, compared with its usual height.",
+ "steps": [
+  "Ask the question. Note how likely each answer is.",
+  "Take the question away. Leave only a cue, such as “the answer is:”. Note the chances again.",
+  "Divide the first by the second. The biggest wins."
+ ],
+ "found": [
+  {
+   "big": "16",
+   "text": "sets of questions. The new way won or tied on most, for every size of GPT-2 and GPT-3."
+  },
+  {
+   "big": "66.7%",
+   "text": "right on everyday questions with the largest GPT-3. The best older way got 61.0%."
+  },
+  {
+   "big": "63.3%",
+   "text": "right on easy science questions. There an older way did better, with 73.5%."
+  }
+ ],
+ "assume": "A low score means the AI thinks the answer is wrong.",
+ "actually": "The score is for the words, not the idea. Asked which North American country has the most people, GPT-3 rated “USA” above “Canada”, but “U.S. of A.” below it.",
+ "unknown": "answers like “all of the above”. The new way still scores answers one by one, not as a list.",
+ "compute": "The paper does not say. Nothing was trained, and GPT-3 was used through OpenAI's online service.",
+ "word": {
+  "term": "surface form",
+  "def": "the exact words used for an idea. “PC” and “computer” are two forms of one idea."
+ },
+ "caption": "Each flower is one way to word an answer. All share one can of water. “Bathtub” drinks most, but is not on the quiz list. Of the rest, Chip picks the one that grew to many times its usual height.",
+ "alt": "In a garden of giant flowers that hold a bathtub, a cup, a whirlpool bath and a puddle, all fed by one buried watering can, Chip measures the short whirlpool bath flower, which has grown far above the flag for its usual height and wears the only green check mark.",
+ "topic": "language",
+ "scene": "PLACE: a sunny garden of giant flowers, seen from the ground. BIG THING: four flowers. Each bloom holds what its tag says. BATHTUB is the tallest, CUP and PUDDLE are tall, WHIRLPOOL BATH is the shortest. The quiz's coffee cup is left out. One big watering can feeds them all. Beside each stem stands a stake with a red mark for its usual height. Chip stretches a tape measure from the red mark to the whirlpool bath bloom and cheers. TRUE: that flower's mark is almost at the ground, so it grew many times over. Cup and puddle stand just above their marks. Bathtub grew a lot too, but its sign says “not on the list”. Only the whirlpool bath wears a green check, because it wins and is the right answer. LABELS: bathtub, whirlpool bath, cup, puddle, usual height, not on the list.",
+ "evidence": [
+  {
+   "claim": "Problem and picture: the quiz example (Figure 1). There only whirlpool bath has a green check mark, while coffee cup, cup and puddle have red crosses, so in our picture too only whirlpool bath wears the check. The abstract on this page gives a usual way of the time: 'they can perform multiple choice tasks simply by conditioning on a question and selecting the answer with the highest probability'. The new word, surface form, and its example “computer” and “PC” are in the abstract too",
+   "quote": "“A human wants to submerge himself in water, what should he use?” with multiple choice options “Coffee cup”, “Whirlpool bath”, “Cup”, and “Puddle.”",
+   "page": 1
+  },
+  {
+   "claim": "Problem, idea and headline: all wordings share a fixed total, so “bathtub” takes from “whirlpool bath”, whose words are rare. The page goes on: 'only one of these is a listed option' (“bathtub” is not on the list) and '“Whirlpool bath” will be much lower probability than “Bathtub,” due to its rarity'",
+   "quote": "Since all surface forms compete for finite probability mass, allocating significant probability mass to “Bathtub” decreases the amount of probability mass assigned to “Whirlpool bath.”",
+   "page": 2
+  },
+  {
+   "claim": "Idea and steps: score each answer after the question, score it again after a short cue only, then divide the first by the second. Page 4 writes it as a fraction",
+   "quote": "we compute the probability of each answer option immediately following the string “? the answer is:”, and then divide the conditional probability by this estimate",
+   "page": 2
+  },
+  {
+   "claim": "Picture: with the new score both whirlpool bath and bathtub do well, so both flowers grew a lot. The heights are a cartoon, not measurements from the paper",
+   "quote": "will be considered reasonable answers to the question, and so both will attain a high score",
+   "page": 2
+  },
+  {
+   "claim": "Found 1: 16 sets of questions. The new way won or tied on most of them for each of the eight AIs, four sizes of GPT-2 and four of GPT-3 (Table 2 on page 6 gives 62.50 to 86.66 percent; a recount of Tables 1 and 6 gives 10 to 12 of 16). Page 2 says it wins 'for every model in the GPT-2 and GPT-3 families'",
+   "quote": "We report results on 16 splits of 13 datasets",
+   "page": 5
+  },
+  {
+   "claim": "Found 2 and 3: Table 1, largest GPT-3 (175B). The first twelve cells are the rows ARC-E, ARC-C, OBQA and CQA in the columns Unc, LM and Avg, the older ways. The last nine are the column of the new way (PMI DC) from COPA to CQA. So everyday questions (CommonsenseQA, CQA): 66.7 against 61.0 at best. Easy science questions (ARC-E): 63.3 against 73.5 for LM, which simply takes the likeliest answer",
+   "quote": "36.2 73.5 67.0 22.6 40.2 43.2 10.6 33.2 43.8 16.3 61.0 57.4 89.2 84.0 53.5 55.7 43.7 63.3 45.5 58.0 66.7",
+   "page": 6
+  },
+  {
+   "claim": "Actually: the same right answer loses when its wording is rare. The question, on page 2, is 'What is the most populous nation in North America?' The sentence before this quote says that between “USA” and “Canada” GPT-3 chooses the correct answer",
+   "quote": "if we substitute out “USA” for “U.S. of A.”, GPT-3 will assign higher probability to “Canada”",
+   "page": 3
+  },
+  {
+   "claim": "Left open: with the new way too, the answers are scored one by one, not weighed as a list. The same sentence starts by saying that the new way (PMI DC) 'does not go far enough'",
+   "quote": "the model still cannot consider the given set of options altogether when selecting its choice. This matters when answers interact with each other, e.g., “all of the above”.",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: no hardware or running time is given anywhere. No model was trained, and GPT-3 was used online",
+   "quote": "GPT-3 via OpenAI’s beta API.† We do not finetune any models",
+   "page": 5
+  }
+ ]
+}

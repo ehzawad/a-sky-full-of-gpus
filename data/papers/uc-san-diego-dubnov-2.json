@@ -1,0 +1,90 @@
+{
+ "key": "uc-san-diego-dubnov-2",
+ "headline": "See sound as a picture, through small windows",
+ "title": "HTS-AT: A Hierarchical Token-Semantic Audio Transformer for Sound Classification and Detection",
+ "authors_html": "Ke Chen, Xingjian Du, Bilei Zhu, Zejun Ma, Taylor Berg-Kirkpatrick and **Shlomo Dubnov**",
+ "venue": "ICASSP",
+ "year": 2022,
+ "citations": 677,
+ "url": "https://arxiv.org/abs/2202.00874",
+ "problem": "Many AIs first turn a sound into a picture. The best one at the time, AST, compared every small patch of the picture with every other patch. Training took about a week on four GPUs. And AST could say that a dog barked, but not when.",
+ "idea": "Borrow a trick from AIs for photos: look through small windows. Compare each patch only with others in its window. Then merge every four neighbors into one, so the next window takes in more. The last picture still runs from early to late. So the AI can say what it heard, and when.",
+ "steps": [
+  "Turn sound into a picture. Cut it into square patches.",
+  "Compare the patches in each window, merge every four into one, and look again.",
+  "For each slice of time, score every kind of sound."
+ ],
+ "found": [
+  {
+   "big": "80 hrs",
+   "text": "of GPU time to train it. AST, almost three times as big, took about 600."
+  },
+  {
+   "big": "97.0%",
+   "text": "right at sorting sounds into 50 kinds, after practice on other clips. Best before: 96.1%."
+  },
+  {
+   "big": "48.4",
+   "text": "out of 100 for telling when home sounds start and stop. An older AI, PANN, got 35.1."
+  }
+ ],
+ "assume": "An AI that sorts sounds must hear them, like an ear.",
+ "actually": "It looks instead: each sound becomes a picture. Studying ordinary pictures first even raised its main test score, from 0.453 to 0.471 out of 1.",
+ "unknown": "how to time every sound well. PANN was still better at marking when people speak, by 69.7 to 46.8.",
+ "compute": "Four NVIDIA Tesla V100 GPUs, about 20 hours each. AST's 600 hours came from four TITAN RTX GPUs.",
+ "word": {
+  "term": "spectrogram",
+  "def": "a picture of sound. Time runs across, pitch runs up, color shows loudness."
+ },
+ "caption": "The big screen shows sound as a picture. The AI compares each square only with others in its window. Screen by screen, every four squares merge into one, until one window holds the whole sound.",
+ "alt": "In a green sound studio, a dog, an alarm clock and a running tap stand before a giant screen that shows their sounds as pink bends, amber bars and blue speckles, cut into squares. Chip holds a small lime window against it. Two smaller screens show the same picture in fewer squares, and the window just fits the last one.",
+ "topic": "speech and sound",
+ "scene": "PLACE: a painter's studio at night, with green walls, one warm lamp and jars of brushes. BIG THING: a giant square canvas, a sound painted as a picture under a grid of 16 by 16 squares. Left: short pink bursts (dog). Middle: flat amber stripes (alarm). Right: wide blue speckle (water). Three smaller easels show the same picture in 8 by 8, 4 by 4 and 2 by 2 squares, each canvas half as wide and tall as the last. Chip holds an empty frame, 2 by 2 squares wide, against the giant one. A paper strip below marks when each sound comes. MUST BE TRUE: squares and frame keep their size, so the frame just fits the last canvas. Labels: 'Time', 'Pitch', 'Same small window', 'Dog', 'Alarm', 'Water'.",
+ "evidence": [
+  {
+   "claim": "Problem: AST trained for about a week on four GPUs",
+   "quote": "it takes about one week to train on the full AudioSet with four 12GB GPUs",
+   "page": 1
+  },
+  {
+   "claim": "Problem: AST, the best at the time, could say what it heard but not when",
+   "quote": "AST uses a class-token (CLS) to predict labels, making it unable to predict the start and end time of events in audio samples",
+   "page": 1
+  },
+  {
+   "claim": "Idea and step 2: each patch is compared only inside its small window, then every four merge into one, so later windows take in more. The trick is borrowed: [17] is 'Swin transformer: Hierarchical vision transformer using shifted windows', an AI for images. By the paper's own sizes, the last picture has 1024/32 times 64/32 = 64 patches, exactly one window of 8 by 8",
+   "quote": "As the network goes deeper, the Patch-Merge layer will merge adjacent windows, thus the attention relation is calculated in a larger space. In the code implementation, we use the swin transformer block with a shifted window attention [17], a more efficient window attention mechanism. This also helps us to use the swin transformer pretrained vision model in the experiment stage",
+   "page": 2
+  },
+  {
+   "claim": "Idea and step 3: the last layer scores every kind of sound for each slice of time (page 2: each final token 'contains information about its corresponding time frames')",
+   "quote": "is regarded as a event presence map",
+   "page": 3
+  },
+  {
+   "claim": "Found: 80 hours against 600. AST is almost three times as big: 87 million adjustable numbers against 31 million",
+   "quote": "HTS-AT takes fewer parameters (31M vs. 87M), fewer GPU memories, and less training time (80 hrs vs. 600 hrs) than AST’s to achieve the best performance",
+   "page": 1
+  },
+  {
+   "claim": "Found: 97.0% on ESC-50, best before 96.1%. Table 2, column from top: PANN, AST, ERANN, HTS-AT. Page 4: ESC-50 has '50 environmental sound classes'. HTS-AT practiced on 1600 clips and was tested on the other 400 ('the left 1-fold (400 samples) as test set')",
+   "quote": "ESC-50 Acc.(%) 90.5 95.6 ± 0.4 96.1 97.0 ± 0.2",
+   "page": 3
+  },
+  {
+   "claim": "Found: 48.4 against 35.1 for timing ten home sounds (event-based F1-score). Table 3, column from top: PANN, HTS-AT, then an ensemble and three contest entries. Left open: Speech column of the same table, PANN 69.7, HTS-AT 46.8. The text calls that score 'relatively low'",
+   "quote": "Speech 69.7 46.8 51.3 69.5 64.9 54.5 Cleaner 51.0 49.1 50.6 65.5 66.7 46.9 Average 35.1 48.4 50.7",
+   "page": 4
+  },
+  {
+   "claim": "Actually: the sound is a picture (a spectrogram), and starting from a model trained on ordinary pictures raised the AudioSet score from 0.453 to 0.471",
+   "quote": "It is improved to 0.453 by the addition of token semantic module, 1.8% lower than 0.471. Finally the pretrained HTS-AT achieves the new best mAP as 0.471",
+   "page": 3
+  },
+  {
+   "claim": "Computer used: four V100 GPUs (page 3: '4 NVIDIA Tesla V-100 GPUs'), 20 hours times 4 is 80. AST: 150 hours times 4 is 600",
+   "quote": "HST-AT takes about 20 × 4 = 80 hours in V-100 GPUs; and AST takes about 150 × 4 = 600 hours in 4 TITAN RTX GPUs",
+   "page": 4
+  }
+ ]
+}

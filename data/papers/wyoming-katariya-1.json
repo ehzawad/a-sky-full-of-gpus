@@ -1,0 +1,90 @@
+{
+ "key": "wyoming-katariya-1",
+ "headline": "A smaller AI still sees five seconds down the road",
+ "title": "DeepTrack: Lightweight Deep Learning for Vehicle Trajectory Prediction in Highways",
+ "authors_html": "**Vinit Katariya**, Mohammadreza Baharani, Nichole Morris, Omidreza Shoghli and Hamed Tabkhi",
+ "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 10",
+ "year": 2022,
+ "citations": 88,
+ "url": "https://arxiv.org/abs/2108.00505",
+ "problem": "If a computer knew where a car would be in a few seconds, it could warn road workers in time. AI could already make such guesses. But many programs were big and did a lot of math. That makes roadside computers cost more.",
+ "idea": "In 2022, the usual AI read a car's path bit by bit and carried a memory along. DeepTrack slides small pattern-finders over the path, which takes less math. Like its rivals, it also watches nearby cars, because drivers affect each other.",
+ "steps": [
+  "Track a car and its neighbors for three seconds.",
+  "Slide pattern-finders along each path, and mark the moments that matter most.",
+  "Blend it all. A last part, which does carry a memory, draws the car's next five seconds."
+ ],
+ "found": [
+  {
+   "big": "109,099",
+   "text": "adjustable numbers: DeepTrack's size. The most accurate rival had 124,835."
+  },
+  {
+   "big": "22.84%",
+   "text": "less math for each guess than that same rival, called STA-LSTM."
+  },
+  {
+   "big": "0.47 m",
+   "text": "DeepTrack's typical miss one second ahead. Five seconds ahead: 3.89 meters."
+  }
+ ],
+ "assume": "A bigger AI always makes better guesses.",
+ "actually": "Not always. DeepTrack beat a rival with 191,829 adjustable numbers. The best rival, also bigger, missed by 1.89 meters on average. DeepTrack was close, at 2.01.",
+ "unknown": "how fast it runs on a real roadside computer. A surprise stop and repeated lane changes also fooled it.",
+ "compute": "An NVIDIA V100 GPU, for 30 rounds through the training data. No hours are given.",
+ "word": {
+  "term": "trajectory",
+  "def": "the path a moving thing takes, moment by moment."
+ },
+ "caption": "Chip draws the small AI's guess on the tower window. Solid dots: the red car's last three seconds. Dashed outlines: its next five, each less sure than the one before. Nearby cars are clues too.",
+ "alt": "In a glass control tower above a desert highway, Chip draws five dashed car outlines, each fainter than the last, on the window ahead of a red car that trails three solid dots, while a small AI box glows beside two bigger ones that are unplugged.",
+ "topic": "robots",
+ "scene": "PLACE: the glass cabin of an airport control tower at sunset, above a highway. BIG THING: the giant slanted window, filling the frame. We see three lanes from high above. A red car drives in the middle, with gray cars around it. Chip, in a headset, draws on the glass with a glowing pen: five dashed car outlines ahead of the red car, one per second, each wider and fainter than the one before. On the desk stands one small box, the new AI. Older boxes on the floor are bigger, but none is twice its size. MUST BE TRUE: three solid marks behind the car, five dashed outlines ahead, all on one path. Cars, not planes. LABELS: \"Last 3 seconds\", \"Next 5 seconds\", \"Nearby cars\", \"Small AI\".",
+ "evidence": [
+  {
+   "claim": "Problem: a forecast could warn road workers in time (the paper names this as a use to expect, not as something it tested)",
+   "quote": "reduce the risk of predicted vehicle trajectories into high-risk areas such as work zones or roadside emergency work areas by providing advanced alerting to on-duty workers to seek safety",
+   "page": 3
+  },
+  {
+   "claim": "Problem: AI could already make such guesses (page 1: \"better than 90% accuracy for up to 5 seconds in the future\"), but many programs were big and did a lot of math. A bigger program needs more storage, which makes the system cost more",
+   "quote": "However, they often have a relatively large model size and high computational complexity. A larger model size translates to higher storage requirements and higher system cost",
+   "page": 2
+  },
+  {
+   "claim": "Big idea: pattern-finders (convolutions) take the place of the usual memory units (LSTM), which work step by step. LSTM was the mainstream choice when the paper came out in 2022, so the page names the year. Page 13 says that the change cuts size and operations \"compared with LSTMs\". Step 3: one LSTM stays as the last part (page 7: \"Only at the final stage, DeepTrack uses an LSTM-based encoder to predict the future trajectory\")",
+   "quote": "encodes the vehicle dynamics with the aid of Temporal Convolutional Networks (TCN) instead of well-established mainstream Long-Short-Term Memory (LSTM) units",
+   "page": 2
+  },
+  {
+   "claim": "Big idea, step 1 and picture: it watches cars in the same lane and the lanes beside it, because they affect the car. Page 2: rivals \"also consider the interactions of the nearby vehicles\"",
+   "quote": "This helps capture the effect of movement of immediate neighbors on the ego vehicle as they have maximum influence on its future trajectory.",
+   "page": 8
+  },
+  {
+   "claim": "Headline, steps 1 and 3, and picture: three seconds in, five seconds out. The input is a list of positions (page 4). Step 2 is the attention part on page 6, an \"importance heatmap\" with one score for each moment of the encoded path",
+   "quote": "the first three seconds are used as a path that was observed, and the model will predict the following five seconds",
+   "page": 8
+  },
+  {
+   "claim": "Found: 109,099 adjustable numbers (parameters) against 124,835 for STA-LSTM, and 22.84% fewer operations (MACs: 2,804,419 against 3,634,456). Table 5 on the same page shows STA-LSTM as the most accurate rival at every second",
+   "quote": "Deeptrack undercuts STA-LSTM in terms of complexity by 22.84% fewer MACs count and 12.61% better parameter count.",
+   "page": 11
+  },
+  {
+   "claim": "Found, Actually and picture: Table 5, error in meters after 1, 2, 3, 4 and 5 seconds. DeepTrack: 0.47, 1.08, 1.83, 2.75, 3.89, average 2.01. CS-LSTM: 0.61, 1.27, 2.09, 3.10, 4.37, average 2.29, with 191,829 parameters, so it is worse at every second. STA-LSTM: average 1.89 with 124,835 parameters, so it is bigger than DeepTrack and slightly better. CF-LSTM (193,941 parameters) was also slightly better at 3, 4 and 5 seconds. So the page says: not always",
+   "quote": "Thus, DeepTrack under-performs when compared with STA-LSTM with a small margin.",
+   "page": 11
+  },
+  {
+   "claim": "Left open: two cases that fooled it (Figure 5). One car stopped (same page: \"the vehicle stopped for the entire next five seconds\"), one changed lanes several times (\"Multiple lane changing\"). The paper reports no run on a roadside computer. It compares only size and operations, and trains on a large GPU",
+   "quote": "Two cases where the model failed to predict the trajectory precisely due to unpredictable driver behaviour.",
+   "page": 13
+  },
+  {
+   "claim": "Computer used: a V100 GPU and 30 rounds (epochs). No training time is given",
+   "quote": "The training was performed on Nvidia Tesla V100 GPU for 30 epochs",
+   "page": 8
+  }
+ ]
+}

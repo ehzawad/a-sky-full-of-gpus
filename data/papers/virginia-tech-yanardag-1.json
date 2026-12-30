@@ -1,0 +1,90 @@
+{
+ "key": "virginia-tech-yanardag-1",
+ "headline": "To redraw a video, keep shuffling its frames",
+ "title": "RAVE: Randomized Noise Shuffling for Fast and Consistent Video Editing with Diffusion Models",
+ "authors_html": "Ozgur Kara, Bariscan Kurtkaya, Hidir Yesiltepe, James M. Rehg and **Pinar Yanardag**",
+ "venue": "CVPR (Highlight)",
+ "year": 2024,
+ "citations": 167,
+ "url": "https://arxiv.org/abs/2312.04524",
+ "problem": "A video is a stack of still pictures called frames. By 2023, AI could redraw one from typed words. But redrawn one by one, the frames did not match: a car's bumper changed. Older fixes were slow, or ran out of memory on long videos.",
+ "idea": "Artists who use AI knew a trick: lay pictures out like tiles on a board, and the AI draws them as one, with one look. But a long video needs several boards, and each drifts to its own look. So RAVE, the team's tool, shuffles tiles between the boards at every step, and one look spreads to all.",
+ "steps": [
+  "Turn every frame into noise, like fuzz on an old TV.",
+  "Shuffle them onto boards of nine. Clean off some noise, led by typed words and the old video's shapes.",
+  "Do step 2 fifty times. Put the frames back in order."
+ ],
+ "found": [
+  {
+   "big": "90.51%",
+   "text": "of the time, 130 viewers put RAVE's video in the top two of four. Next best: 47.95%."
+  },
+  {
+   "big": "82.82%",
+   "text": "of the time, RAVE made the top two for smoothest motion. Next best: 68.97%."
+  },
+  {
+   "big": "4:28",
+   "text": "minutes to redo 90 frames, from start to finish. The next fastest tools took 5:24."
+  }
+ ],
+ "assume": "Shuffling a video's frames must turn it into a mess.",
+ "actually": "The frames are shuffled while still noisy, and put back in order at the end. Without the shuffle, they matched less well, most of all in longer videos.",
+ "unknown": "how to keep extreme changes steady in longer videos. A car redrawn as something else looked worse after 27 frames. A unicorn's long hair could flicker too.",
+ "compute": "One NVIDIA A40 GPU, with no extra training.",
+ "word": {
+  "term": "diffusion model",
+  "def": "an AI that makes a picture by cleaning up noise, bit by bit."
+ },
+ "caption": "Each tile is one frame of a video. The AI is turning a wolf into a dinosaur. Nine tiles on a board count as one picture. After each round Chip shuffles them, so all boards end up with one look.",
+ "alt": "Seen from above, a wooden table holds three game boards with picture tiles, three by three, all showing the same pink dinosaur in the same woods. Chip lifts a tile from two of the boards to swap them. A film strip of a gray wolf runs along the top.",
+ "topic": "generative",
+ "scene": "PLACE: a wooden game table seen from straight above, in warm light. BIG THING: three square game boards side by side, each with nine picture tiles, three by three. Every tile shows the same green dinosaur in the same woods, a moment later, still a little speckled. Frame numbers 1 to 27 on the tiles are mixed up, because they were just shuffled. Two tiles fly between boards along curved arrows. Chip leans in over the table edge, a tile in each hand. A card holds the typed words. Along the top lies the old video: a gray wolf, frames in order. TRUE: nine tiles per board, each number once, one dinosaur color everywhere. LABELS: 'The video', 'Card: a dinosaur', 'Shuffle!', '9 tiles, 1 picture', 'Round 45 of 50'.",
+ "evidence": [
+  {
+   "claim": "Problem: when each frame is redrawn on its own, the frames do not match, and a car's bumper changes (Figure 2a). Older fixes: page 2 says some demand 'significant processing time', and page 3 says two of them 'are constrained to shorter clips due to memory limitations'",
+   "quote": "they lack consistency due to the neglect of temporal context as seen in the inconsistencies in the background and the car’s bumper",
+   "page": 2
+  },
+  {
+   "claim": "Idea: artists already used the grid trick, and it gives every picture in the grid the same style. The same page explains why: the AI 'treats all frames collectively as a single image'. The shuffle is what this paper adds",
+   "quote": "is a popular hack in SD [37] art community. It is frequently used by enthusiasts and hackers for avatar design and image stylization [2]. This approach allows for applying a consistent style to all images in a grid using a T2I model",
+   "page": 4
+  },
+  {
+   "claim": "Idea: a longer video needs several grids, and each one drifts to its own look",
+   "quote": "videos exceeding 9 frames need to be divided into multiple grids, each processed separately. Consequently, the sampling trajectories for each grid diverge, leading to internal consistency within each grid but noticeable style differences between grids",
+   "page": 5
+  },
+  {
+   "claim": "Headline, idea, steps and picture: at every step all frames are shuffled and dealt out to the grids at random. The same page says that this way the same style is applied to the whole video",
+   "quote": "randomly shuffling the order of frames at each timestep of the sampling process and allocating frames to different grids in a random order",
+   "page": 5
+  },
+  {
+   "claim": "Steps and picture: 50 steps, and grids of nine (3 by 3) for all but the shortest, 8-frame videos. Noise: the frames are first turned into noise ('DDIM inversion'). The old video's shapes: a depth map of each frame guides the redrawing (same page: 'we applied depth-conditioned ControlNet for our method'). Figure 3 on page 4 shows that the maps are shuffled along with the frames. Round 45 of 50 in the picture: by then most of the noise is gone, so the tiles are only a little speckled",
+   "quote": "All approaches use 50 steps of DDIM inversion and sampling along with a fixed classifierfree guidance scale of 7.5. RAVE employs a 2 × 2 grid size for videos with a length of 8 frames and a 3 × 3 grid size for the rest.",
+   "page": 6
+  },
+  {
+   "claim": "Found: Table 1, last four columns. How often each tool was in a viewer's top two of the four edits shown: overall 90.51% (RAVE), 47.95% (Text2Video-Zero), 44.10% (TokenFlow), 17.44% (Rerender). Smoothest motion 82.82% (RAVE), 68.97% (TokenFlow), 24.87%, 23.33%. Minutes and seconds for 90 frames, 'for the entire pipeline, including preprocessing and editing stages': 4:28 (RAVE), 5:24 (Rerender), 5:24 (TokenFlow), 5:33 (Text2Video-Zero). Page 8 gives the number of viewers: '130 anonymous participants'. The same table is in the slides shown at CVPR 2024",
+   "quote": "47.95% 17.44% 44.10% N/A 24.87% 23.33% 68.97% N/A 52.56% 17.18% 43.59% N/A 5:33 5:24 5:24 (4.14) - RAVE - w/o shuffle RAVE 93.98 95.95 89.90 93.18 92.49 95.99 71.78 71.44 47.26 48.81 76.58 80.51 28.78 29.51 29.49 29.93 29.71 29.76 20.66 21.08 13.94 14.60 22.76 23.95 N/A 90.51% N/A 82.82% N/A 86.67% N/A 4:28 (3:13)",
+   "page": 9
+  },
+  {
+   "claim": "Actually: without the shuffle the frames match less well, most of all in longer videos. Table 1, CLIP-F, without and with the shuffle: 93.98 and 95.95 (8 frames), 89.90 and 93.18 (36 frames), 92.49 and 95.99 (90 frames). Order at the end: page 4 says 'After T timesteps, the latent grids are rearranged, and the final output video' is obtained",
+   "quote": "there is a significant increase in the CLIP-F score, particularly in longer videos (36 and 90 frames), when comparing RAVE w/o shuffling and RAVE. This emphasizes the importance of shuffling in preserving consistency.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: extreme changes get worse after 27 frames. The example is a video of a turning car, and the page lists changes such as 'transforming a car into a fire-truck, train, tractor'. Hair: the same page says that when a wolf becomes a unicorn, with 'long and rich hair details of the unicorn', 'flickering may occur'",
+   "quote": "in cases of extreme editing, such as with the car-turn example, our method effectively manages shape transformations for up to 27 frames, beyond which the quality of the edit starts to degrade",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: one A40 GPU (NVIDIA makes the A40; the paper gives only the model name). No new training: page 1 says that RAVE uses ready-made picture AIs 'without additional training'. The rival tools in the time test needed none either (page 3, 'Text-driven video editing without training'), so the page does not present this as an edge over them",
+   "quote": "We run all experiments on a single A40 GPU.",
+   "page": 6
+  }
+ ]
+}

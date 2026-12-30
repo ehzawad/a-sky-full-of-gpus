@@ -1,0 +1,90 @@
+{
+ "key": "princeton-henderson-1",
+ "headline": "Luck can make an AI look better than it is",
+ "title": "Deep Reinforcement Learning that Matters",
+ "authors_html": "**Peter Henderson**, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup and David Meger",
+ "venue": "AAAI",
+ "year": 2018,
+ "citations": 2888,
+ "url": "https://arxiv.org/abs/1709.06560",
+ "problem": "In reinforcement learning, a program learns by trial and error, like a toddler learning to walk. Researchers score these programs to find the best method. But at the time, papers gave very different scores for the same method. Which ones could you trust?",
+ "idea": "Race a program against itself. If ten identical rubber ducks go over a waterfall and some drift far ahead, thank the water, not the ducks. So the team reran the same methods and tried to change just one thing at a time.",
+ "steps": [
+  "Let four popular methods train simulated robots.",
+  "Change one thing: the luck, a setting, the robot, or whose code is used.",
+  "Run each test five times. Compare the averages."
+ ],
+ "found": [
+  {
+   "big": "10",
+   "text": "runs of one program, split at random into two groups. By luck, one group scored far higher."
+  },
+  {
+   "big": "205",
+   "text": "points for one method on a running test. Another version of its code got 1,939."
+  },
+  {
+   "big": "61",
+   "text": "points for one method on a hopping test with a big neural network. The usual one got 2,790."
+  }
+ ],
+ "assume": "If an AI wins a test, it must be the better AI.",
+ "actually": "It may be lucky, or the test may suit it. By average score, one of the four methods came first at running but last at hopping, walking and swimming.",
+ "unknown": "how many runs are enough. The team shows ways to estimate it, but gives no set number.",
+ "compute": "The paper does not say. Its thank-you list includes cloud computing credits from Amazon.",
+ "word": {
+  "term": "random seed",
+  "def": "the number behind a program's luck. It sets random choices such as starting values."
+ },
+ "caption": "Ten identical ducks ride one waterfall. Each is one run of the same program, and how far it drifts is its score. The dice are luck. By luck alone, group B ends up far ahead on average.",
+ "alt": "Below a tall waterfall with tumbling dice, ten matching rubber ducks, five with flag A and five with flag B, float down a river. Tall banners mark each group's average place. B stands much farther along, and Chip, puzzled, measures the gap.",
+ "topic": "games and decisions",
+ "scene": "PLACE: a tall waterfall in a sunny canyon, seen from the side, with a wide river running away to the right. BIG THING: the waterfall, deep blue water and white foam, filling the left half of the frame. A sign at the top marks the one spot where every duck starts. Ten identical yellow rubber ducks have gone over. Five carry a small flag A, five a small flag B. Chip stands on a rock with a measuring tape, puzzled by the gap. TRUE: the ducks are exact copies, and each group is spread out. But the tall flag for the average of B stands much farther down the river than the one for A. LABELS: Same start. 10 identical ducks. Average A. Average B. Only luck differs.",
+ "evidence": [
+  {
+   "claim": "Problem: papers gave very different scores for the same method",
+   "quote": "the literature reports a wide range of results for the same baseline algorithms",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: four popular methods, TRPO, DDPG, PPO and ACKTR",
+   "quote": "which appear frequently in the literature as baselines for comparison against novel methods. We experiment with Trust Region Policy Optimization (TRPO) (Schulman et al. 2015a), Deep Deterministic Policy Gradients (DDPG) (Lillicrap et al. 2015b), Proximal Policy Optimization (PPO) (Schulman et al. 2017), and Actor Critic using Kronecker-Factored Trust Region (ACKTR)",
+   "page": 2
+  },
+  {
+   "claim": "Idea and step 2: the four kinds of change, made one at a time as far as possible. For code comparisons the paper says only \"most other factors\" stayed the same (page 24: the original code used larger batches), so the page says \"tried to\"",
+   "quote": "specific hyperparameters on algorithm performance if not properly tuned; random seeds and the number of averaged experiment trials; specific environment characteristics; differences in algorithm performance due to stochastic environments; differences due to codebases with most other factors held constant.",
+   "page": 2
+  },
+  {
+   "claim": "Step 3: each test is run five times with different luck (random seeds). The same page says that all results show the average across the seeds",
+   "quote": "we run five experiment trials for each evaluation, each with a different preset random seed",
+   "page": 2
+  },
+  {
+   "claim": "Found 1 and Actually (luck): 10 runs of one program (TRPO on HalfCheetah), only the random seed changed, and one group of five averaged far more than the other. Read off Figure 5, the two averages end near 4,000 and near 2,700. The split was random: page 18 says \"We divide our trials random into 2 partitions\"",
+   "quote": "We perform 10 experiment trials, for the same hyperparameter configuration, only varying the random seed across all 10 trials. We then split the trials into two sets of 5 and average these two groupings together. As shown in Figure 5, we find that the performance of algorithms can be drastically different.",
+   "page": 5
+  },
+  {
+   "claim": "Found 2 and 3, from Table 1. This quote runs down the 400,300 column and then the 64,64 column. First cell: PPO on Hopper with the larger policy network, 61. Last cell: PPO on Hopper with the usual 64,64 network, 2790. Cell 1939: TRPO on HalfCheetah, original code (Schulman et al. 2015a). Cell 205: TRPO on HalfCheetah, rewritten in OpenAI Baselines (Schulman et al. 2017). Page 5 says which code is which",
+   "quote": "61 ± 33 -1180 ± 444 1419 ± 313 5579 ± 354 600 ± 126 2845 ± 589 506 ± 208 850 ± 41 2577 ± 529 2653 ± 408 64,64 2674 ± 227 1939 ± 140 1303 ± 89 834 ± 317 2828 ± 70 205 ± 256 2790 ± 62",
+   "page": 4
+  },
+  {
+   "claim": "Actually: DDPG has the best average of the four methods on HalfCheetah (running, 5037) and the worst on Hopper (hopping), Walker2d (walking) and Swimmer (swimming), Table 3. The page says \"by average score\" because page 7 calls the gap between ACKTR and DDPG on Walker2d not significant",
+   "quote": "HalfCheetah-v1 Hopper-v1 Walker2d-v1 Swimmer-v1 DDPG 5037 (3664, 6574) 1632 (607, 2370) 1582 (901, 2174) 31 (21, 46) ACKTR 3888 (2288, 5131) 2546 (1875, 3217) 2285 (1246, 3235) 50 (42, 55) TRPO 1254.5 (999, 1464) 2965 (2854, 3076) 3072 (2957, 3183) 214 (141, 287) PPO 3043 (1920, 4165) 2715 (2589, 2847) 2926 (2514, 3361) 107 (101, 118)",
+   "page": 4
+  },
+  {
+   "claim": "Left open: ways to estimate the number of runs, but no set number",
+   "quote": "While there can be no specific number of trials specified as a recommendation, it is possible that power analysis methods can be used to give a general idea to this extent as we will discuss later. However, more investigation is needed to answer this open problem.",
+   "page": 5
+  },
+  {
+   "claim": "Computer used: no hardware or training time is given anywhere; the thanks mention Amazon (AWS) cloud credits",
+   "quote": "We thank NSERC, CIFAR, the Open Philanthropy Project, and the AWS Cloud Credits for Research Program.",
+   "page": 7
+  }
+ ]
+}

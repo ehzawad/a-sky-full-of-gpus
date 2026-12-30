@@ -1,0 +1,90 @@
+{
+ "key": "yale-ying-1",
+ "headline": "To know a newcomer, ask a few neighbors",
+ "title": "Inductive Representation Learning on Large Graphs",
+ "authors_html": "William L. Hamilton, **Rex Ying** and Jure Leskovec",
+ "venue": "NeurIPS",
+ "year": 2017,
+ "citations": 25752,
+ "url": "https://arxiv.org/abs/1706.02216",
+ "problem": "New posts pour into the discussion site Reddit all day. They form a web, or graph: here, two posts are linked if the same person commented on both. At the time, most AI learned such a web by heart, item by item. When new items came, it had to train some more.",
+ "idea": "Learn a skill, not a list. What is a brand new room in an ant nest for? Look inside, then check a few rooms nearby. The team's method, GraphSAGE, learns from known items what to look for and how to blend it. The skill then works right away on items it has never seen.",
+ "steps": [
+  "Pick 10 neighbors (linked items) at random, then 25 neighbors of each of those.",
+  "The far ones pass details to the near ones, and the near ones pass the mix to the item.",
+  "Add the item's own details and guess its group."
+ ],
+ "found": [
+  {
+   "big": "0.954",
+   "text": "score for sorting new Reddit posts into groups (1 is perfect). Best older way: 0.691."
+  },
+  {
+   "big": "0.612",
+   "text": "score for naming protein jobs in body tissues it never saw. A tool that ignored links: 0.422."
+  },
+  {
+   "big": "100×",
+   "text": "faster, at least, on new posts. The older way first had to train some more."
+  }
+ ],
+ "assume": "The more links an AI follows, the better.",
+ "actually": "Two links out was the sweet spot. Going further made scores only 0 to 5% better, but took 10 to 100 times longer. Adding neighbors helped less and less, too.",
+ "unknown": "whether a smarter way to pick neighbors would help. This version picks them at random.",
+ "compute": "Two shared machines, one with four NVIDIA Titan X Pascal GPUs. All tests took about 3 days.",
+ "word": {
+  "term": "inductive",
+  "def": "learning a rule that also fits new cases."
+ },
+ "caption": "Rooms are items, tunnels are links. What is the new room for? Ants bring samples from a few rooms, at most two tunnels away. Chip has learned to read the mix, and guesses: a seed store.",
+ "alt": "An ant nest cut open under a meadow. In a big, bare new room Chip holds a bowl and lifts up a seed, while red ants bring samples, mostly seeds, along glowing tunnels from a few rooms close by. The other rooms stay dark.",
+ "topic": "graphs and data",
+ "scene": "PLACE: an ant nest under a sunny meadow, cut open and seen from the side. BIG THING: a wide web of round rooms joined by tunnels, not a deep shaft. The largest, in the middle, is new and bare, with one seed on the floor. Chip stands in it, holding a bowl. The old rooms around it have clear jobs: seeds, petals, eggs, leaves. TRUE: five tunnels meet the new room, but only three glow. From each of those three rooms, two more tunnels glow. Ants carry samples inward along the glow: far rooms to near rooms, near rooms to Chip's bowl. Most samples are seeds. Rooms that were not picked stay dim. LABELS: 'New room', '1 tunnel away', '2 tunnels away', 'Not asked', 'My guess: seeds'.",
+ "evidence": [
+  {
+   "claim": "Problem: at the time most methods learned each item of the web separately (page 2: 'The majority of these approaches directly optimize the embeddings for each node') and had to train some more when new items came in (page 6: 'we run a new round of SGD optimization to embed the new test nodes before making predictions'). Reddit is a discussion site (page 7: 'a large online discussion forum') that gets new posts nonstop (page 1: 'constantly encounter unseen nodes'). Two posts are linked if the same person commented on both (page 7: 'connecting posts if the same user comments on both')",
+   "quote": "requiring additional rounds of gradient descent before new predictions can be made",
+   "page": 2
+  },
+  {
+   "claim": "Idea: GraphSAGE learns from known items how to blend details from neighbors, instead of learning every item, and then handles unseen items right away (page 15: 'can simply generate embeddings for new nodes without any additional training or alignment')",
+   "quote": "Instead of training a distinct embedding vector for each node, we train a set of aggregator functions that learn to aggregate feature information from a node’s local neighborhood",
+   "page": 2
+  },
+  {
+   "claim": "Steps: 10 direct neighbors, then 25 neighbors of each. Page 6 gives the sizes as S1 = 25 and S2 = 10, and the quote shows that S2 is the direct ring. The same neighbor can be picked twice if there are too few (page 12). Details flow inward, and at each stage an item joins its neighbors' mix to its own details (page 4: 'GraphSAGE then concatenates the node’s current representation'). The scores on this page come from the versions that learned on items with known groups (page 6: 'supervised variants that are trained directly on classification cross-entropy loss')",
+   "quote": "this amounts to sampling S2 of their immediate neighbors and S1 · S2 of their 2-hop neighbors",
+   "page": 13
+  },
+  {
+   "claim": "Found: 0.954 for new Reddit posts (GraphSAGE-LSTM). The best older way in the test, DeepWalk plus the posts' own details, got 0.691. Table 1, Reddit, column Sup. F1, read from top to bottom. A perfect F1 score is 1. New means the later days of the month (page 7: 'We use the first 20 days for training and the remaining days for testing')",
+   "quote": "0.042 0.585 0.324 0.691 0.930 0.950 0.954 0.948",
+   "page": 7
+  },
+  {
+   "claim": "Found: 0.612 for proteins (GraphSAGE-LSTM), against 0.422 for 'Raw features', a separate and simpler tool that ignores the links (page 6: 'a logistic regression feature-based classifier (that ignores graph structure)'). It is not GraphSAGE with its links removed. Table 1, PPI, column Sup. F1. The test used two body tissues left out of training (page 8: 'each graph corresponding to a different human tissue', 'two test graphs'). A random guess got 0.396",
+   "quote": "0.396 0.422 — — 0.500 0.598 0.612 0.600",
+   "page": 7
+  },
+  {
+   "claim": "Found: on new posts the older way, DeepWalk, was 100-500 times slower than GraphSAGE, so GraphSAGE was at least 100 times faster. DeepWalk had to train some more first. This is the time to handle new posts, not the training time, which was similar (page 8: 'for the methods are comparable'). Page 2 puts the gap as '∼100× longer to run on unseen nodes'",
+   "quote": "the need to sample new random walks and run new rounds of SGD to embed unseen nodes makes DeepWalk 100-500× slower at test time",
+   "page": 8
+  },
+  {
+   "claim": "Actually: two links out (K = 2) was the sweet spot. Going further added 0 to 5% and took 10 to 100 times longer. More neighbors helped less and less (page 8: 'We also found diminishing returns for sampling large neighborhoods')",
+   "quote": "increasing K beyond 2 gave marginal returns in performance (0-5%) while increasing the runtime by a prohibitively large factor of 10-100×",
+   "page": 8
+  },
+  {
+   "claim": "Left open: neighbors are picked at random (page 4: 'we uniformly sample a fixed-size set of neighbors'), and smarter picking is named as future work",
+   "quote": "A particularly interesting direction for future work is exploring non-uniform neighborhood sampling functions",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: one machine with four Titan X Pascal GPUs, and a second machine for the older way, DeepWalk (page 14: 'DeepWalk was faster on a CPU intensive machine with 144 Intel Xeon CPUs'). All the tests took about 3 days on shared machines (page 14: 'Overall, our experiments took about 3 days in a shared resource setting')",
+   "quote": "machine with 4 NVIDIA Titan X Pascal GPUs",
+   "page": 14
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "yale-ying-2",
+ "headline": "Random strolls helped Pinterest suggest pictures",
+ "title": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems",
+ "authors_html": "**Rex Ying**, Ruining He, Kaifeng Chen, Pong Eksombatchai, William L. Hamilton and Jure Leskovec",
+ "venue": "KDD",
+ "year": 2018,
+ "citations": 5065,
+ "url": "https://arxiv.org/abs/1806.01973",
+ "problem": "On Pinterest, people save pictures to themed boards. In 2018 that made a web of 2 billion pictures and 1 billion boards, with 18 billion links between them. Earlier AI like GraphSAGE learned from webs too, but had to hold the whole web in GPU memory. This one was far too big.",
+ "idea": "You do not need the whole web to find what is close. Take short random strolls from one picture, and count the visits to each stop. Close relatives turn up again and again. PinSage, the team's system, learned from people's picks which details matter at each stop.",
+ "steps": [
+  "Hop at random from picture to board to picture.",
+  "Blend the first picture's looks and words with those at the 50 busiest stops. More visits, more say.",
+  "Suggest the pictures whose blends come closest."
+ ],
+ "found": [
+  {
+   "big": "67%",
+   "text": "of people's next picks were in its top 500 of 5 million. Best tool without links: 27%."
+  },
+  {
+   "big": "62.4%",
+   "text": "of the time, people picked PinSage over Pixie, an older tool. Ties (46.4%) left out."
+  },
+  {
+   "big": "10-30%",
+   "text": "more of its suggestions got saved on the live site than those of tools without links."
+  }
+ ],
+ "assume": "If two pictures look alike, they belong together.",
+ "actually": "Looks can fool an AI. Matching by looks alone once mixed up young plants with food. PinSage also follows boards, where people sorted pictures by theme.",
+ "unknown": "whether it works as well outside Pinterest. Every test here used that one site's data.",
+ "compute": "16 Tesla K80 GPUs trained it in 78 hours. Then 378 cloud computers made all the blends in under a day.",
+ "word": {
+  "term": "random walk",
+  "def": "a path where chance picks each step."
+ },
+ "caption": "One picture can hang on many boards, and string joins the copies. A die picks Chip's hops from the seedlings, and each visit leaves a star. Busy stops count most. The look-alike salad gets none.",
+ "alt": "An attic with three big pinboards. Chip, in a conductor cap, balances on a red string between two copies of a watering can picture, tossing a die and holding a star stamp. Red footprints lead from framed seedlings. Most pictures nearby have stars; a look-alike salad on the dinner board has none.",
+ "topic": "graphs and data",
+ "scene": "PLACE: a time capsule attic with a slanted wooden roof, a round window in evening light, and old trunks. BIG THING: three giant pinboards, hung at different angles, fill the frame, with many more fading into the shadows behind. Each holds three or four large pictures. Some pictures hang on two boards, and a bright string joins the two copies. On the middle board, seedlings in pots have a gold frame: the start. Chip walks along a string as if it were a path, holding a big star stamp. TRUE: garden pictures near the start have the most stars, a few others have one. A salad that looks much like the seedlings hangs on the far dinner board, with no star. LABELS: 'Start', 'Most visits', 'Looks alike, no visits'.",
+ "evidence": [
+  {
+   "claim": "Problem: 2 billion pictures (pins), 1 billion boards and over 18 billion links. GraphSAGE had to keep the whole web in GPU memory (page 3: 'removing the limitation that the whole graph be stored in GPU memory'). Other AI of its kind also worked on the whole web at once (page 1: 'require operating on the full graph Laplacian during training'), which the paper calls infeasible at this size (page 1: 'is infeasible when the underlying graph has billions of nodes')",
+   "quote": "graph contains 2 billion pins, 1 billion boards, and over 18 billion edges (i.e., memberships of pins to their corresponding boards)",
+   "page": 3
+  },
+  {
+   "claim": "Idea and step 1: PinSage takes short random walks from a picture (page 2: 'using short random walks to sample the computation graph'), counts the visits, and keeps the stops with the most. Links run only between pictures and boards, so each hop goes from one kind to the other (page 3: 'a bipartite graph'). It learned from pairs of pictures that people used one right after the other (page 6: 'immediately after she interacted with pin q')",
+   "quote": "The neighborhood of u is then defined as the top T nodes with the highest normalized visit counts with respect to node u",
+   "page": 4
+  },
+  {
+   "claim": "Steps 2 and 3: the best version keeps 50 stops. More visits mean more weight (page 4: 'a weighted-mean, with weights defined according to the L 1 normalized visit counts'). A picture's own details are joined in (page 4: 'We then concatenate the aggregated neighborhood vector'). Pictures bring looks and words (page 3: 'both rich text and image features'). Then the pictures with the closest blends are suggested (page 6: 'recommend items whose embeddings are the K-nearest neighbors of the query item’s embedding')",
+   "quote": "a two-layer GCN with neighborhood size 50 can best capture the neighborhood information of nodes",
+   "page": 9
+  },
+  {
+   "claim": "Found: 67% for PinSage and 27% for the best AI without links ('Combined', pictures plus words). Table 1, column Hit-rate. A hit means that the picture a person used right after the first one was among the AI's top 500 from a sample of 5 million (page 8: 'from a sample of 5 million test pins', 'In our experiments K is set to be 500')",
+   "quote": "Combined 27% 0.37 max-pooling 39% 0.37 mean-pooling 41% 0.51 mean-pooling-xent 29% 0.35 mean-pooling-hard 46% 0.56 PinSage 67% 0.59",
+   "page": 8
+  },
+  {
+   "claim": "Found: people saw two suggestions and chose the better one, or called them equal. Against Pixie, 32.5% were wins for PinSage, 19.6% losses and 46.4% ties, so 62.4% of the results with a winner went to PinSage. Table 2, bottom row. Pixie is older: it was already in use (page 8: 'the Pixie algorithm runs in production')",
+   "quote": "PinSage vs. Pixie 32.5% 19.6% 46.4% 62.4%",
+   "page": 9
+  },
+  {
+   "claim": "Found: in live tests people saved 10-30% more of its suggestions than those of two tools that use only words or only looks. The introduction (page 3) says '30% to 100% improvements in user engagement', but the section on the test itself gives the smaller figure, so the page uses that",
+   "quote": "we observe 10-30% improvements in repin rate over the Annotation and Visual embedding based recommendations",
+   "page": 9
+  },
+  {
+   "claim": "Actually: matching by looks alone mixed up young plants with food in one example (Figure 5 shows seedlings answered with plates of food). The paper calls such mistakes occasional (page 8: 'make large mistakes in terms of image semantics'). Boards group pictures by theme (page 3: 'collections of pins that the user deems to be thematically related')",
+   "quote": "visual information confused plants with food, and tree logging with war photos, due to similar image style and appearance",
+   "page": 8
+  },
+  {
+   "claim": "Left open: every test was on Pinterest. The team hopes for other uses, but tested none of them here (page 10: 'can be further extended in the future to tackle other graph representation learning problems')",
+   "quote": "we conduct a comprehensive suite of experiments on the entire Pinterest object graph",
+   "page": 6
+  },
+  {
+   "claim": "Computer used: 16 Tesla K80 GPUs in one machine. The best version, with 50 neighbors, took 78 hours (Table 4, page 10: '50 67% 0.59 78'). Then 378 Amazon cloud machines (page 7: '378 d2.8xlarge Amazon AWS nodes') worked out the blends of all 3 billion pictures and boards (page 9: 'can finish in less than 24 hours')",
+   "quote": "run on a single machine with 32 cores and 16 Tesla K80 GPUs",
+   "page": 7
+  }
+ ]
+}

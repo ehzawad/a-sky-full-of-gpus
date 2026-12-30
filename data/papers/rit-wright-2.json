@@ -1,0 +1,90 @@
+{
+ "key": "rit-wright-2",
+ "headline": "Learn to compare, and five examples are enough",
+ "title": "Triplet Fingerprinting: More Practical and Portable Website Fingerprinting with N-shot Learning",
+ "authors_html": "Payap Sirinam, Nate Mathews, Mohammad Saidur Rahman and **Matthew Wright**",
+ "venue": "ACM Conference on Computer and Communications Security (CCS)",
+ "year": 2019,
+ "citations": 345,
+ "url": "https://par.nsf.gov/biblio/10182980",
+ "problem": "From the pattern of locked data alone, an AI can often guess which website you opened, even through the privacy tool Tor. But websites keep changing, so within weeks the AI goes stale. One earlier AI needed 500,000 recorded visits. One computer would take 250 days to collect them.",
+ "idea": "Do not memorize websites. Learn to compare them. The AI looks at three recordings at a time, two from one site and one from another. On a kind of map, it learns to put the matching two close together and the odd one far away.",
+ "steps": [
+  "Practice on 232,500 such groups of three.",
+  "Put five recordings of a new site on the map. Mark the middle of the five spots.",
+  "Put a mystery recording on the map. The nearest mark names the website."
+ ],
+ "found": [
+  {
+   "big": "92.2%",
+   "text": "right with five examples each, among 100 websites it had not practiced on."
+  },
+  {
+   "big": "84.5%",
+   "text": "right with five, when practice and test data were three years apart. Usual method: 31.1%."
+  },
+  {
+   "big": "54.1%",
+   "text": "right with five, when fake data tried to fool it."
+  }
+ ],
+ "assume": "An AI needs thousands of examples of each website.",
+ "actually": "The long practice can use other websites and recordings from other years. After that, five visits to a new site will do. That takes about five minutes.",
+ "unknown": "how to cope with the whole web. With ten examples per site and 400,000 other sites mixed in, the AI was wrong two out of three times it claimed a match.",
+ "compute": "The paper names no GPU. In early tests on part of the data, one round of training took about 400 seconds.",
+ "word": {
+  "term": "N-shot learning",
+  "def": "learning to recognize something from just a few examples. N says how many."
+ },
+ "caption": "Each animal is a website, each tray of tracks one recorded visit. Chip pushes matching trays together and kicks the odd one away. With that skill, five trays are enough to know a new arrival.",
+ "alt": "On a sunny zoo square seen from above, Chip stands between giant sand trays on wheels. Chip pushes a tray with round elephant tracks up against a matching one and kicks a tray with webbed bird tracks away. An elephant, a giraffe and a flamingo look over the hedge. In front, eyes look out of a crate next to five small trays with paw tracks.",
+ "topic": "safety and fairness",
+ "scene": "Place: a sunny zoo, seen from slightly above, with tall hedges behind. Only a giraffe's neck, an elephant's trunk and a flamingo's head peek over the top. The ONE big thing: three giant slabs of sand in front, each with a trail of footprints. Two slabs carry the same round elephant prints, along slightly different paths. The third has bird prints. Chip stands between them, pulls the two matching slabs together with a rope and pushes the odd one away with one foot. At the right edge stands a crate with a new, unseen animal and exactly five small slabs of its tracks. Must be true: Chip looks only at tracks, never at the animals. Labels: Same animal, Different animal, New arrival, 5 examples.",
+ "evidence": [
+  {
+   "claim": "Problem: one earlier AI (AWF, by other researchers) needed 500,000 recorded visits, and Table 2 gives 250 days of collecting with one PC. Goes stale: same page, 'we can infer that the trained classifier will only remain effective for a few weeks at best'. Tor and the pattern of locked traffic: page 1, 'the network traffic of each website has its own unique pattern'",
+   "quote": "The crawling rate is approx. 2,000 instances/day/computer and 500,000 instances are required for training.",
+   "page": 4
+  },
+  {
+   "claim": "Idea and picture: practice in groups of three, two recordings from one website (anchor and positive) and one from another (negative). Page 6, in this copy a scanned picture without text, says 'the model is learning to move A and P closer to each other and expanding A and N farther apart'. Not memorizing: page 9, the network learns to compare 'without locally mapping to the particular website’s label'",
+   "quote": "Three different inputs called triplets are used to train the networks.",
+   "page": 5
+  },
+  {
+   "claim": "Step 1: 232,500 groups of three. Step 2: the five spots on the map are averaged, not the recordings themselves: 'the embedded vector is generated from the mean of N embedded examples for each websites'. Step 3: the nearest mark decides, because the last part is a nearest-neighbor program ('N-train the k-NN classifier'). All on this page",
+   "quote": "we randomly sampled 25 examples for each website in the AWF775 dataset using the semi-hard-negative mining strategy to formulate 232,500 triplets to train the triplet networks.",
+   "page": 8
+  },
+  {
+   "claim": "Found 1: 92.2% with five examples of each site. Table 5, row N-MEV, columns 5, 10, 15 and 20 examples. The 100 test sites were not in the practice set of 775: 'We train the triplet networks by using the AWF775 dataset and test on AWF100', and the web addresses of the two sets 'are mutually exclusive'",
+   "quote": "92.2 ± 0.6 93.9 ± 0.2 94.4 ± 0.3 94.5 ± 0.2",
+   "page": 8
+  },
+  {
+   "claim": "Found 2: 84.5% against 31.1%, both with five examples. Table 9, columns 5, 10 and 15 examples. The first three numbers are the usual retraining (transfer learning, where only the last layer is trained again), the next three are the new AI. Three years apart: page 9, 'dataset collected in 2016 and test on a dataset collected in 2013'. The practice data was the newer one, so this page must not say that it was old",
+   "quote": "31.1 ± 0.9 49.0 ± 0.5 52.5 ± 0.4 84.5 ± 0.4 86.2 ± 0.4 86.6 ± 0.3",
+   "page": 10
+  },
+  {
+   "claim": "Found 3: 54.1% with five examples when fake data (the padding of the WTF-PAD defense) was mixed in. Table 13, columns 1, 5, 10, 15 and 20 examples",
+   "quote": "Disjointed Websites 20.5 ± 1.6 54.1 ± 0.7 57.8 ± 0.6 60.2 ± 0.4 61.2 ± 0.4",
+   "page": 12
+  },
+  {
+   "claim": "Headline and Actually: five visits to a new site, about five minutes. Other websites: page 8, the two sets of web addresses 'are mutually exclusive'. Other years: practice data from 2016 and test data from 2013, and page 9 adds 'we believe the order of the timing does not affect the validity of our evaluations'. The long practice is still needed: page 5, 'a rich dataset is still necessary to initially train the NSL model'",
+   "quote": "The attacker only needs to collect five examples per website, taking ∼5 minutes per website",
+   "page": 9
+  },
+  {
+   "claim": "Left open: precision 0.333 means that one match in three was right and two were wrong. A match means that the AI says: this visit went to one of the sites I watch for. This is Table 12, tuned for precision, with ten examples per site: 'we selectively present the comparison of the results for 10-shot learning'. The page must say ten, because with five examples Figure 12a on page 16 shows other values, up to about 0.67 precision while catching only a third of the visits. In this copy page 11 is a scanned picture without text, so look at paper.pdf. The passage is typed out in scanned_pages.txt next to it",
+   "quote": "Against the 400k unmonitored websites, the performance of the TF attack significantly drops down to 0.333 precision and 0.639 recall.",
+   "page": 11
+  },
+  {
+   "claim": "Computer used: about 400 seconds per round (epoch) in early tests with part of the data ('We only use the subset of training and testing data'). None of the 18 pages names a GPU or a computer for this AI",
+   "quote": "using the DF as the base model takes approximately 400s on each epoch of training",
+   "page": 17
+  }
+ ]
+}

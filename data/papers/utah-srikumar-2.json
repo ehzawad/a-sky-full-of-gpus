@@ -1,0 +1,86 @@
+{
+ "key": "utah-srikumar-2",
+ "headline": "Do the math right where the numbers live",
+ "title": "ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars",
+ "authors_html": "Ali Shafiee, Anirban Nag, Naveen Muralimanohar, **Vivek Srikumar** and 4 others",
+ "venue": "International Symposium on Computer Architecture (ISCA)",
+ "year": 2016,
+ "citations": 1682,
+ "url": "https://svivek.com/research/shafiee2016isaac.html",
+ "problem": "To name what is in a photo, an AI multiplies and adds with millions of stored numbers. A normal chip keeps fetching them from memory, which is slow. Memory that can do math was known, but the team found no full AI chip using it.",
+ "idea": "Let the memory do the math. Picture a building with a tap in every room. Each tap is open as far as its stored number says. Twice the number, twice the water: that is multiplying. The streams meet in a drainpipe: that is adding. ISAAC, the team's full chip design, does this with electric current.",
+ "steps": [
+  "Spread each number over eight memory cells (memristors) in a grid. A cell holds just 0, 1, 2 or 3.",
+  "Send in the photo's numbers as on and off pulses. In each column, the currents add up.",
+  "Turn the totals into numbers and join the eight parts."
+ ],
+ "found": [
+  {
+   "big": "14.8×",
+   "text": "the work per second of a top AI chip design of 2014, on average. Calculated, not measured."
+  },
+  {
+   "big": "5.5×",
+   "text": "less energy for the same work. ISAAC draws more power, but it finishes far sooner."
+  }
+ ],
+ "assume": "In an AI chip, the multiplying must use the most power.",
+ "actually": "Not in ISAAC. Its grids do the math cheaply. Turning the currents back into numbers takes 58% of the power in each block of the chip. No other part uses over 15%.",
+ "unknown": "how a real chip would do. The results come from calculations, with no direct test against GPUs. ISAAC also only runs a trained AI. It does not train one.",
+ "compute": "The paper does not say. The team used equations to compare ISAAC with DaDianNao, the 2014 design.",
+ "word": {
+  "term": "memristor",
+  "def": "a memory cell that stores a number as how well it lets current through."
+ },
+ "caption": "Each tap lets out as much water as its number says, and the streams join in the drainpipes. The dark floor is switched off. Chip reads the totals. The numbers never leave their rooms.",
+ "alt": "An apartment building cut open like a doll's house, with a numbered tap in each of nine rooms, blue streams that join in three drainpipes, a dark middle floor with dry taps, and Chip reading round dials in the basement.",
+ "topic": "systems",
+ "scene": "Place: a tall apartment building at sunset, cut open like a doll's house. The ONE big thing is the building: five floors of four rooms, over half of the frame. A bright blue pipe runs in along every floor and feeds one tap per room. Four drainpipes run straight down through all floors. In the basement Chip, in a plumber's cap, reads a round dial under each drainpipe. Must be true: taps have four settings in equal steps, from 0 (shut) to 3 (full), and a wider tap gives a thicker stream. Every stream falls into the drainpipe below its tap, so each drainpipe gets fuller further down. One floor is switched off, so its taps are dry. Labels: Water in, Stored number, Streams add up, Read the total.",
+ "evidence": [
+  {
+   "claim": "Problem: millions of stored numbers (parameters). The biggest AI in the study had 330 million.",
+   "quote": "The largest workload has 26 layers and 330 million parameters.",
+   "page": 8
+  },
+  {
+   "claim": "Problem: a normal design fetches the stored numbers for every calculation, ISAAC does not (page 1 calls the slowdown the memory wall)",
+   "quote": "to perform any computation, DaDianNao fetches two values from eDRAM, while ISAAC has to only fetch one input from eDRAM (thanks to in-situ computing).",
+   "page": 10
+  },
+  {
+   "claim": "Problem: memory that can do math was known, and the team found no earlier plan for a whole chip",
+   "quote": "While the use of crossbar memory as an analog dotproduct engine is well known, no prior work has designed or characterized a full-fledged accelerator based on crossbars.",
+   "page": 1
+  },
+  {
+   "claim": "Big idea and step 2: each cell multiplies and each column adds. A cell passes the voltage times how well it conducts, so twice the stored number gives twice the current, like a tap that is open twice as far. The currents in a column then add up, like streams in a drainpipe. Page 5 sends each input in as 16 levels in a row, each 0 or 1: the on and off pulses.",
+   "quote": "cell i passes current Vi /Ri , or Vi ×Gi into the bitline, based on Kirchoff’s Law. As shown in Figure 1a, the total current emerging from the bitline is the sum of currents passed by each cell in the column.",
+   "page": 3
+  },
+  {
+   "claim": "Step 1: 16 bits in cells of w = 2 bits makes eight cells, and 2 bits can only mean 0, 1, 2 or 3 (page 6 says 8 cells per synaptic weight). Step 3: the totals of neighboring columns are joined into one number.",
+   "quote": "We therefore represent one 16-bit synaptic weight with 16/w w-bit cells located in the same row. For the rest of this discussion, we assume w = 2 because it emerges as a sweet spot in our design space exploration. When an input is provided, the cells in a column perform their sum of products operations. The results of adjacent columns must then be merged with the appropriate set of shifts and adds.",
+   "page": 5
+  },
+  {
+   "claim": "14.8× the work per second and 5.5× less energy, while drawing more power, compared with DaDianNao, which page 1 calls state of the art (average over the test networks, 16 chips each). DaDianNao is a design of 2014: page 12, reference 9, 'in Proceedings of MICRO-47, 2014'",
+   "quote": "on average for 16-chip configurations, ISAAC-CE achieves 14.8× higher throughput, consumes 95% more power, and achieves 5.5× lower energy than DaDianNao.",
+   "page": 11
+  },
+  {
+   "claim": "Calculated, not measured. Left open: no real chip was tested. Computer used: ISAAC and DaDianNao were compared with equations, and no computer is named for the study itself.",
+   "quote": "This gives us a deterministic execution model for ISAAC and the latency/throughput for a given CNN/DNN can be expressed with analytical equations. The performance for DaDianNao can also be similarly obtained.",
+   "page": 8
+  },
+  {
+   "claim": "Actually: the converters that turn currents into numbers (ADCs) use 58% of the power of a tile, the building block of the chip. In Table I (page 8) the memory grids use 2.4 mW in each of 12 units, about 9% of the 330 mW of a tile.",
+   "quote": "Table I shows that the ADCs account for 58% of tile power and 31% of tile area. No other component takes up more than 15% of tile power.",
+   "page": 9
+  },
+  {
+   "claim": "Left open: ISAAC runs a trained AI and does not train one. Page 11 says that there is no comparison with the best GPUs.",
+   "quote": "The architecture is not used for in-the-field training; it is only used for inference",
+   "page": 3
+  }
+ ]
+}

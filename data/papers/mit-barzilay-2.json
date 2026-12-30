@@ -1,0 +1,86 @@
+{
+ "key": "mit-barzilay-2",
+ "headline": "Roll messages through a molecule like marbles",
+ "title": "Analyzing Learned Molecular Representations for Property Prediction",
+ "authors_html": "Kevin Yang, Kyle Swanson, Wengong Jin, **Regina Barzilay** and 11 others",
+ "venue": "Journal of Chemical Information and Modeling",
+ "year": 2019,
+ "citations": 2790,
+ "url": "https://arxiv.org/abs/1904.01561",
+ "problem": "Will a molecule dissolve in water? Is it poisonous? A computer can guess, but it needs a description first. Should experts write a checklist, or can the AI learn to describe molecules on its own? Earlier studies disagreed.",
+ "idea": "The AI writes its own description. It sends messages, which are lists of numbers, along the bonds between atoms. Messages may not turn straight back, which avoids pointless echoes. They travel only a few bonds, so 200 facts about the whole molecule are added too.",
+ "steps": [
+  "Draw a flat map: dots are atoms, lines are bonds.",
+  "Pass messages from bond to bond for a few rounds.",
+  "Add up the messages, attach the 200 facts from chemistry software, and guess: will it dissolve?"
+ ],
+ "found": [
+  {
+   "big": "11 of 19",
+   "text": "tests on public data: the AI tied or beat all rivals that, like it, ignore 3D shape."
+  },
+  {
+   "big": "15 of 16",
+   "text": "tests on private data from three companies: again it tied or beat all rivals."
+  }
+ ],
+ "assume": "An AI that passes its test is ready for new molecules.",
+ "actually": "Only if the test is hard enough. Randomly picked test molecules often share a core frame, or scaffold, with ones the AI learned from. So the team mostly tested on new scaffolds, which was usually harder.",
+ "unknown": "whether the no-turning-back rule really helps. On average it did, but most gains were too small to rule out luck. Lab tests stayed far more accurate than the AI.",
+ "compute": "The paper does not say. To save computing, the five biggest public data sets got 3 test runs each, not 10.",
+ "word": {
+  "term": "scaffold",
+  "def": "the core frame of a molecule, without its side branches."
+ },
+ "caption": "This marble run is built like a molecule: big spheres are atoms, tracks are bonds. Marbles carry messages onward, never straight back. One bowl collects them all, and Chip adds 200 facts.",
+ "alt": "Seen from above, a giant marble run shaped like a molecule lies on a round rug: eight big spheres joined by two-lane tracks, with a no U-turn sign beside it. Marbles hop from the spheres into a glass bowl in the middle, while Chip lowers a card marked 200 facts with a toy fishing rod.",
+ "topic": "science",
+ "scene": "A sunny playroom with a giant marble run, seen from slightly above. The ONE big thing is the run itself, built like a molecule: eight big glossy balls, the atoms, joined by tracks, the bonds, with one closed ring and two side branches. Every track has two lanes, one for each direction, with small painted arrows. Bright marbles roll along the lanes. At each ball, copies of an arriving marble roll on along every other track, never back the way it came. In the end every lane feeds one big glass bowl. Chip kneels beside the bowl, adds a card marked 200 facts and watches a dial. Must be true: no marble makes a U-turn. Labels: Atom, Bond, Message, 200 facts, Will it dissolve?",
+ "evidence": [
+  {
+   "claim": "Problem: studies disagreed on learned descriptions versus expert checklists",
+   "quote": "demonstrate that convolution-based models typically outperform fingerprint-based models, while experiments reported in Mayr et al. 12 report the opposite.",
+   "page": 2
+  },
+  {
+   "claim": "Idea: messages follow directed bonds and never turn straight back, which avoids needless loops",
+   "quote": "in D-MPNN, the message 1 → 2 will only be propagated to nodes 3 and 4 in the next iteration, whereas in the original MPNN it will be sent to node 1 as well, creating an unnecessary loop in the message passing trajectory.",
+   "page": 7
+  },
+  {
+   "claim": "Idea and step 3: messages reach only a few bonds away, so 200 computed facts about the whole molecule can be joined to the learned description (kept only 'if the features improved performance', page 41)",
+   "quote": "This results in a molecular representation that is fundamentally local rather than global in nature, meaning the MPNN may struggle to predict properties that depend heavily on global features. In order to counter these limitations, we introduce a variant of the D-MPNN that incorporates 200 global molecular features that can be computed rapidly in silico using RDKit.",
+   "page": 11
+  },
+  {
+   "claim": "11 of 19 public and 15 of 16 private data sets, each used as one test (Amgen, BASF and Novartis are named on page 3; the 11 sets are listed on page 47). These are the corrected counts of arXiv version 5. The first journal version of August 2019 said 12 of 19 and all 16; a Correction published in December 2019 (J. Chem. Inf. Model. 59, 5304) replaced its faulty random forest results",
+   "quote": "Our model achieves comparable or better performance on 11 out of 19 public datasets and on 15 out of 16 proprietary datasets compared to all baseline models.",
+   "page": 4
+  },
+  {
+   "claim": "Why the page says 'all rivals that, like it, ignore 3D shape': the best MoleculeNet models used 3D shape on QM9 and the PDBbind sets and had lower error there (Figure 3, page 22), yet QM9 and PDBbind-F are among the 11",
+   "quote": "Thus it is unsurprising that our D-MPNN model underperforms models using 3D information on a protein binding affinity prediction task such as PDBbind, where 3D structure is key.",
+   "page": 21
+  },
+  {
+   "claim": "Actually: new scaffolds make a harder and more useful test than random picks. Random test molecules often share a scaffold with training ones: about 68 to 79 percent in the four data sets of Figure 10, page 35. 'Mostly', because Amgen and Novartis data were split by date and the MoleculeNet comparison used its own splits (pages 21, 28 and 32)",
+   "quote": "a scaffold split generally results in a more difficult, and ideally more useful, measure of performance.",
+   "page": 34
+  },
+  {
+   "claim": "Left open: gains of the no-turning-back rule were mostly too small to rule out luck (the paper's words: not statistically significant)",
+   "quote": "While on average the method using directed bonds outperforms the alternatives, the results are largely not statistically significant, so more investigation is warranted on this point.",
+   "page": 35
+  },
+  {
+   "claim": "Left open: lab tests stayed far more accurate",
+   "quote": "Both models remain far less accurate than the corresponding ground truth assays.",
+   "page": 31
+  },
+  {
+   "claim": "Compute: no hardware named anywhere; 3 test runs instead of 10 for the five largest public data sets (sizes: Table 4, page 16)",
+   "quote": "Specifically, for each dataset, we use 20 iterations of Bayesian optimization on 10 randomly-seeded 80:10:10 data splits to determine the best hyperparameters, selecting hyperparameters based on validation set performance. We then evaluate the model by retraining using the optimal hyperparameters and checking performance on the test set. Due to computational cost, we only use 3 splits for HIV, QM9, MUV, PCBA, and ChEMBL.",
+   "page": 17
+  }
+ ]
+}

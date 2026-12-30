@@ -1,0 +1,90 @@
+{
+ "key": "wyoming-koger-1",
+ "headline": "Untangle a zebra's walk from a drone's flight",
+ "title": "Quantifying the movement, behaviour and environmental context of group-living animals using drones and computer vision",
+ "authors_html": "**Benjamin Koger**, Adwait Deshpande, Jeffrey T. Kerby, Jacob M. Graving, Blair R. Costelloe and Iain D. Couzin",
+ "venue": "Journal of Animal Ecology",
+ "year": 2023,
+ "citations": 198,
+ "url": "https://doi.org/10.1111/1365-2656.13904",
+ "problem": "How does a herd decide where to go? To find out, you must follow all the animals at once, and see the land around them. By eye, a person can follow only a few. A tag follows one, but first you must catch that animal.",
+ "idea": "An AI finds each animal in a drone video. But the drone moves too. So software rebuilds the land in 3D from the same video. It also works out where the camera was. Now each animal can be put on the right patch of ground.",
+ "steps": [
+  "Teach an AI to mark each animal in each video picture. Join the marks into tracks. A person checks them.",
+  "Pick a few hundred overlapping video pictures. Let software turn them into a 3D model of the land.",
+  "Draw a line from the camera through each animal to the model. It ends where the animal stood."
+ ],
+ "found": [
+  {
+   "big": "0.40 m",
+   "text": "typical gap, about 16 inches, between where the software and a person put a zebra."
+  },
+  {
+   "big": "0.17 m",
+   "text": "the gap for gelada monkeys in Ethiopia, about 7 inches."
+  },
+  {
+   "big": "50 min",
+   "text": "of one zebra herd in Kenya, filmed without a break by two drones taking turns."
+  }
+ ],
+ "assume": "A video from above shows where each animal went.",
+ "actually": "Not by itself. When the drone drifts, even a zebra that stands still seems to move. Place the tracks on the rebuilt land, and you see where each animal really went.",
+ "unknown": "how a herd decides. And the method does not suit open water or snow, which lack lasting landmarks.",
+ "compute": "Not named. The paper thanks NVIDIA for hardware and asks for at least 8 gigabytes of GPU memory.",
+ "word": {
+  "term": "structure from motion",
+  "def": "working out a 3D shape from overlapping pictures taken from different places."
+ },
+ "caption": "The drone moves while it films, so on the screen three zebra tracks form a tangle. Chip lays them on a model of the land built from overlapping pictures. Now they are clear paths.",
+ "alt": "On a sunny savanna, a video screen hangs from a tree and shows three colored lines in a tangle. The same lines run down onto a big table model of hills and bushes, where they are three clear paths. Chip sets a toy zebra at the end of one path while a drone hovers above.",
+ "topic": "vision",
+ "scene": "Place: a sunny pottery studio with a kiln and shelves of pots. The ONE big thing: a wide clay model of dry land with low hills and green bushes, on a round table. It fills half of the frame. Three paths, yellow, pink and white, start apart, squeeze into a narrow line, then spread out again. A small zebra stands at the end of each. Chip, in a clay-smeared apron, sets down the last zebra. On the wall hangs one framed picture: the same three paths, same colors, as a wild scribble. A small drone hangs over the model, camera pointing straight down. Overlapping photos lie in front and show the same bushes. Must be true: three paths in both places. Labels: In the video, On the land, Overlapping photos.",
+ "evidence": [
+  {
+   "claim": "Problem: watching by eye and tags both reach a limited number of animals and tell little about their surroundings. Page 2: to understand how a group decides where to move, one needs data on each animal, on its group mates and on the land. Page 9: with other methods 'it is challenging to track the behavioural states of multiple individuals simultaneously'. Page 3: this method works 'without capturing or tagging them'.",
+   "quote": "direct observation and biologging, are typically limited in spatiotemporal resolution, the number of animals that can be observed and information about animals' social and physical environments",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: people first mark animals by hand to teach the AI (page 5: 'We first manually annotate frames from the video footage to build image sets for training the model'). The AI then draws boxes in every picture (page 5: 'For each video frame, the model generates bounding box coordinates'). Joining the marks into tracks is automatic, and a person then checks and corrects the tracks with little effort.",
+   "quote": "with limited manual effort, human-verified continuous trajectories of all individuals in each video",
+   "page": 6
+  },
+  {
+   "claim": "Step 2: a few hundred overlapping pictures from the video become a 3D model of the land. (Same page: they 'capture different but overlapping views of the observation area'.)",
+   "quote": "automatically select a subset of frames (typically numbering a few hundred, depending on the extent of camera motion)",
+   "page": 6
+  },
+  {
+   "claim": "Idea and step 3: the same software also finds where the camera was, and a line from the camera to the model gives the spot of each animal. (Same page: it 'also calculates the location of the camera when each anchor frame was captured'.)",
+   "quote": "projecting rays from the estimated camera location to the surface of the landscape model",
+   "page": 6
+  },
+  {
+   "claim": "0.40 m for zebras and 0.17 m for geladas. Both are medians: half of the checked spots were closer than that. The gap is between the spot the software chose and the spot that a person clicked on the map (appendix, section 4.5). The appendix adds that this checks the step from video to map, not how exactly the map itself fits the real Earth. In inches: 0.40 / 0.0254 = 15.7, about 16; 0.17 / 0.0254 = 6.7, about 7. Page 3 says the gelada videos were made in the Ethiopian highlands.",
+   "quote": "0.17 m median, interquartile range 0.11-0.23 m from 100 validated gelada locations; 0.40 m median, interquartile range 0.26-0.58 m from 350 validated zebra locations",
+   "page": 9
+  },
+  {
+   "claim": "50 minutes of one herd of Grevy's zebras in Kenya, filmed by two drones in relay. (The Figure 3 caption on page 9 says '50 min, 24 s'.)",
+   "quote": "We deployed two drones sequentially in overlapping relays to achieve a continuous 50-minute observation.",
+   "page": 3
+  },
+  {
+   "claim": "Actually: in the video the animals' movement and the drone's movement are mixed, so whenever the drone moves, even an animal that stands still changes its place in the picture (this example is ours and follows from the quote). Page 6: real map positions 'allows us to disentangle the movement of the tracked animals over variable terrain and the movement of the drone'. See Figure 3 on page 8: panel b is the tangle, panel d the clear paths. The quote is from its caption.",
+   "quote": "Drone and animal movement are entangled and the position of the animals on the earth is unknown.",
+   "page": 9
+  },
+  {
+   "claim": "Left open: open water and snow do not suit the method. How herds decide is also not tested: page 1 says that the approach 'opens the door to studying the sensory ecology and decision-making of animals'. The paper gives the tool, not the answer.",
+   "quote": "landscapes (such as open water and snow fields) without abundant and persistent visible landmarks are not suitable for SfM methods",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: the article names no machine and points to its appendix. Page 12 thanks NVIDIA: two authors 'acknowledge support from NVIDIA Corporation's Academic Hardware Grant Program'. The appendix says: 'at least 8GB but ideally 10+ GB of memory is necessary'. Our tools could not open the publisher's copy of the appendix, so we read it in two open copies: the supplement of the 2022 preprint (bioRxiv 10.1101/2022.06.30.498251, PDF page 28) and Koger's 2022 thesis (https://kops.uni-konstanz.de/handle/123456789/59875, PDF page 166). The team's code page gives the same minimum.",
+   "quote": "For required computing resources, please see Appendix S1.",
+   "page": 7
+  }
+ ]
+}

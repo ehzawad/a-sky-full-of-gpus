@@ -1,0 +1,90 @@
+{
+ "key": "washington-baker-2",
+ "headline": "Turn a random scramble into a brand-new protein",
+ "title": "De novo design of protein structure and function with RFdiffusion",
+ "authors_html": "Joseph L. Watson, David Juergens, Nathaniel R. Bennett, **David Baker** and 24 others",
+ "venue": "Nature",
+ "year": 2023,
+ "citations": 3840,
+ "url": "https://www.nature.com/articles/s41586-023-06415-8",
+ "problem": "Some medicines work by gripping one exact spot, say on a flu virus. Scientists want to invent new proteins that do this. But earlier designs worked so rarely that a team had to test many thousands to find a few that stuck.",
+ "idea": "Borrow a trick from AI that paints pictures: start with random noise and tidy it up bit by bit. Here the noise is a protein's parts, scattered like a marching band before a show. The AI pictures the finished shape, moves each part a small step that way, and looks again, about 200 times.",
+ "steps": [
+  "Take RoseTTAFold, an AI that predicts protein shapes. Teach it to repair scrambled ones.",
+  "Scatter parts near a target. Guess, step, repeat.",
+  "A second AI picks the building blocks. A third drops weak designs, which helps a lot. Then test the best."
+ ],
+ "found": [
+  {
+   "big": "19%",
+   "text": "of tested designs gripped their target, about 100 times the old rate on 4 of 5 targets."
+  },
+  {
+   "big": "95",
+   "text": "lab tests per target were enough: all five got a binder. Earlier studies ran thousands."
+  },
+  {
+   "big": "11 sec",
+   "text": "at best, to design a small protein on one GPU. An older AI took about 8.5 minutes."
+  }
+ ],
+ "assume": "Random noise can only turn into random junk.",
+ "actually": "Noise just makes each design different. Tidying gives it shape. One flu-gripping design, seen by electron microscope, matched its plan almost perfectly.",
+ "unknown": "whether the designs also grip the wrong proteins. They were not tested in animals or people.",
+ "compute": "Main training: eight A100 GPUs, three days. The updated RoseTTAFold it grew from: 64 V100s, four weeks.",
+ "word": {
+  "term": "binder",
+  "def": "a protein made to grip another protein."
+ },
+ "caption": "Each player is one part of a protein. The screens replay the start and the halfway mark. Chip pictures the final shape and calls one small step at a time, until the chain grips the marked spot.",
+ "alt": "A football stadium at night, seen from high in the stands. A marching band in rainbow colors has formed one long curling chain that grips an orange patch on a huge purple balloon float marked flu protein. Two big screens replay the same band scattered at random, then half formed. Chip, on a tall ladder, pictures the finished shape and points with a baton.",
+ "topic": "health and biology",
+ "scene": "Place: a football stadium at night, at halftime, seen from high in the stands. The ONE big thing: a marching band that has just formed one long, curling chain across the green field. The chain grips an orange patch on a huge, lumpy float, which stands for a flu protein. Two giant screens replay earlier moments: first the same players scattered at random and facing every way, then a half-formed curl. Chip, the drum major, stands on a tall ladder and points out the next step with a baton. Must be true: the same players and colors every time, neighbors in the chain side by side, and contact with the float only at the patch. Labels: Step 1: scramble. Step 100. Step 200: new protein. Flu protein. Grip here.",
+ "evidence": [
+  {
+   "claim": "Roughly 100 times the old rate, all five targets got a binder, and fewer than 100 lab tests per target against thousands before. The caption of Fig. 6 (page 10) names the four targets with the big jump: 'For IL-7Rα, InsR, PD-L1 and TrkA, RFdiffusion has success rates roughly two orders of magnitude'. For the fifth, flu, the jump is smaller: about 18% in Fig. 6b, against 2 of 88 before (page 149)",
+   "quote": "an increase of roughly two orders of magnitude over our previous Rosetta-based method on the same targets (Fig. 6b). Binders were identified for all five targets, with fewer than 100 designs tested per target compared to thousands in previous studies.",
+   "page": 9
+  },
+  {
+   "claim": "19%: the overall success rate among the designs tested in the lab, just before the quote above",
+   "quote": "The overall experimental success rate, defined as binding at or above 50% of the maximal response for the positive control, was 19%",
+   "page": 9
+  },
+  {
+   "claim": "Step 3, a big help: dropping weak designs with AlphaFold2 (AF2) before the lab made hits about 10 times as common, and the new AI made them another 10 times as common",
+   "quote": "We attribute one order of magnitude to RFdiffusion, and the second to filtering with AF2",
+   "page": 10
+  },
+  {
+   "claim": "95 designs per target went to the lab, after the check by a third AI (page 135: 'For the five design cases, we generated several thousand designs'). Step 2, same page: 'directly generating binding proteins in the context of the target'. Problem, same page: 'numerous therapeutic applications', 'a grand challenge in protein design', and earlier work was 'still requiring many thousands of designs to be screened for each design campaign'. One target is a protein of the influenza virus",
+   "quote": "Designs were filtered by AF2 confidence in the interface and monomer structure26, and 95 were selected for each target for experimental characterization.",
+   "page": 8
+  },
+  {
+   "claim": "11 seconds at best for a small protein (100 building blocks) on one GPU, against about 8.5 minutes. Page 16 shows that this fastest setting takes 15 big steps in place of 200 small ones. The 200 steps are on this page too: '(typically 200 steps)'",
+   "quote": "protein can be generated in as little as 11 s on an NVIDIA RTX A4000 Graphical Processing Unit, in contrast to RF Hallucination, which takes around 8.5 min",
+   "page": 3
+  },
+  {
+   "claim": "Idea and actually: a random start makes each design different, and many small cleaning steps build the shape. Page 2 also says: 'Each residue frame is updated by taking a step in the direction of this prediction', has step 1 ('We generate training inputs by noising structures sampled from the Protein Data Bank'), and names the second AI, ProteinMPNN. Headline, brand-new: page 4 says that designs 'are new and not present in the training set'",
+   "quote": "because the starting point is random noise, each denoising trajectory yields a different solution",
+   "page": 2
+  },
+  {
+   "claim": "Actually: seen with an electron microscope, a design that grips a flu protein matched its plan (average gap 0.63 angstrom, less than the width of an atom)",
+   "quote": "almost perfectly matches the computational design model (0.63 Å",
+   "page": 11
+  },
+  {
+   "claim": "Left open: whether designs also grip other proteins. No animals or people were part of the tests: binding was measured on purified proteins (page 9). In the reporting form, animals and clinical data are ticked 'n/a' (page 34) and the part about people says N/A (page 32)",
+   "quote": "further work is required to fully characterize proteome-wide specificity",
+   "page": 10
+  },
+  {
+   "claim": "Computer used (official supplement, its page 73). This is the main model; the version that designs binders then got extra training on pairs of proteins, for which the paper gives no time (page 115). It all began from 'an updated version of RF' (page 2), newer than the 2021 one on the page before: 'RoseTTAFold was trained for 4 weeks on 64 V100 GPUs' (supplement page 45, page 83 of paper.txt)",
+   "quote": "This took 3 days on 8 NVIDIA A100 GPUs.",
+   "page": 111
+  }
+ ]
+}

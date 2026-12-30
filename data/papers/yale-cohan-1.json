@@ -1,0 +1,90 @@
+{
+ "key": "yale-cohan-1",
+ "headline": "Fewer bridges between words let AI read far more",
+ "title": "Longformer: The Long-Document Transformer",
+ "authors_html": "Iz Beltagy, Matthew E. Peters and **Arman Cohan**",
+ "venue": "arXiv preprint",
+ "year": 2020,
+ "citations": 8357,
+ "url": "https://arxiv.org/abs/2004.05150",
+ "problem": "In a mystery, page 3 may hold the clue to page 90. Popular AI models of the time compared every word with every other word, so twice the text meant four times the work. They usually stopped at 512 words or word pieces. Longer texts were cut up, and links between parts could get lost.",
+ "idea": "Picture words as islands in a long river, and each look between two words as a bridge. The old way builds a bridge for every pair. Longformer links only near neighbors. A few key islands, such as the words of a question, get bridges to all. Now twice the text means about twice the work.",
+ "steps": [
+  "Let each word look only 256 places to each side.",
+  "Let a few key words see all, and be seen by all.",
+  "Repeat round after round. News hops from neighbor to neighbor across the whole text."
+ ],
+ "found": [
+  {
+   "big": "8×",
+   "text": "as much text in one go as BERT, a popular AI: 4,096 words or word pieces against 512."
+  },
+  {
+   "big": "81.9",
+   "text": "points out of 100 on a quiz with clues hidden in 3 to 63 paragraphs. The old best was 78.3."
+  },
+  {
+   "big": "94.8",
+   "text": "points at spotting very one-sided news. RoBERTa, the AI it was built from, got 87.4."
+  }
+ ],
+ "assume": "To read well, an AI must compare every pair of words.",
+ "actually": "Most pairs can be skipped. RoBERTa checks every pair, but only in short chunks. Longformer beat it on all six tests, twice by under half a point. If no word sees all, one score drops from 73.8 to 65.5.",
+ "unknown": "how an AI could choose for itself which words see all. Here, people chose them for each kind of task.",
+ "compute": "Eight NVIDIA RTX 8000 GPUs for 13 days on a letter-guessing test. The main model's time is not given.",
+ "word": {
+  "term": "sliding window",
+  "def": "the stretch of near neighbors a word can see. It moves along from word to word."
+ },
+ "caption": "Each island is a word, each bridge one look between two words. At left, the old way links every pair and runs out of room. Longformer links neighbors, and the question in its tower reaches all.",
+ "alt": "Seen from above at sunrise, a wide river is dotted with islands. At the left, six are tangled in bridges, and a tired beaver leans on spare planks. A long chain of islands has only short bridges between neighbors, and golden rope bridges run to all of them from one tall tower with a question mark. Chip, in a hard hat, lowers the last plank of a bridge.",
+ "topic": "language",
+ "scene": "PLACE: a wide blue river on a golden morning, seen from above at a slant, with green banks. BIG THING: a long chain of small round islands that curves across the frame, a little house on each. Short wooden bridges join each island only to its next neighbors. One island holds a tall golden tower, and golden rope bridges run from it to every island in the chain. At far left, an old cluster of 6 islands is tangled in 15 bridges, one for every pair, so hardly any water shows. CHIP, in a builder's helmet, sets the last plank of a short bridge. TRUE: the chain has many more islands than the cluster, yet looks open and calm. LABELS: Old way: every pair. Longformer: neighbors. The question sees all.",
+ "evidence": [
+  {
+   "claim": "Problem: the usual limit was 512 words or word parts (tokens). Longer texts were cut up, and links between the parts could get lost",
+   "quote": "partition or shorten the long context into smaller sequences that fall within the typical 512 token limit of BERT-style pretrained models. Such partitioning could potentially result in loss of important cross-partition information",
+   "page": 1
+  },
+  {
+   "claim": "Problem and idea: the old way grows with the square of the length, so twice the text means four times the work. Longformer grows in step with the length, so twice the text means about twice the work. Page 4: with the few see-all words added, the work 'is still O(n)'",
+   "quote": "which scales quadratically with the sequence length. To address this limitation, we introduce the Longformer with an attention mechanism that scales linearly with sequence length",
+   "page": 1
+  },
+  {
+   "claim": "Steps 1 and 3, new word: each word sees a fixed window around it, half of it to each side (same page), and stacked rounds, called layers, carry news across the whole text. Page 6: 'We use sliding window attention with window size of 512', so 256 to each side",
+   "quote": "our attention pattern employs a fixed-size window attention surrounding each token. Using multiple stacked layers of such windowed attention results in a large receptive field, where top layers have access to all input locations",
+   "page": 3
+  },
+  {
+   "claim": "Idea, step 2, picture and Left open: people choose a few words in advance, and these see all words and are seen by all. Same page: 'in QA global attention is provided on all question tokens' (QA means question answering) and 'specifying global attention is task specific'. One of the six tests, OntoNotes, used none (page 8)",
+   "quote": "on few pre-selected input locations. Importantly, we make this attention operation symmetric: that is, a token with a global attention attends to all tokens across the sequence, and all tokens in the sequence attend to it",
+   "page": 4
+  },
+  {
+   "claim": "Headline and found: 8 times as much text at once as BERT, 4,096 tokens (words or word parts) against 512. Found, same page: Longformer was built from RoBERTa, 'we continue pretraining from the RoBERTa'",
+   "quote": "The resulting model can process sequences up to 4,096 tokens long (8 times longer than BERT)",
+   "page": 6
+  },
+  {
+   "claim": "Found: Table 8, in pairs, best result before (May 2020) then Longformer-large, for WikiHop, TriviaQA and HotpotQA. The quiz is WikiHop: 81.9 against the old best, 78.3. Page 14: its texts come in sets 'ranging from three paragraphs to 63 paragraphs'. Page 9 says that a later model, BigBird, improved on these results, so the page must not call 81.9 the best",
+   "quote": "78.3 81.9 73.3 77.3 74.2 73.2",
+   "page": 8
+  },
+  {
+   "claim": "Found and Actually: Table 7, in pairs, RoBERTa-base then Longformer-base, for WikiHop, TriviaQA, HotpotQA, OntoNotes, IMDB and Hyperpartisan news. Longformer is higher in all six, by only 0.2 on OntoNotes and 0.4 on IMDB. Page 7: RoBERTa read in chunks, the baseline 'breaks the context into the longest possible segment, passes each individually through RoBERTa'",
+   "quote": "72.4 75.0 74.3 75.2 63.5 64.4 78.4 78.6 95.3 95.7 87.4 94.8",
+   "page": 8
+  },
+  {
+   "claim": "Actually: without any see-all words (global attention), the WikiHop score of the smaller Longformer fell from 73.8 to 65.5 (Table 10, first row and next to last row)",
+   "quote": "Longformer (no linear proj. no global atten.) 65.5 / -8.3",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: eight GPUs for 13 days for the large model of the letter-guessing test (character-level language modeling, Section 4). Section 5 on page 6 describes the main model's training and gives no hardware or time",
+   "quote": "We ran the small model experiments on 4 RTX8000 GPUs for 16 days. For the large model, we ran experiments on 8 RTX8000 GPUs for 13 days.",
+   "page": 13
+  }
+ ]
+}

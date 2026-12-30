@@ -1,0 +1,968 @@
+[
+ {
+  "term": "ablation",
+  "def": "removing a part to see if it matters.",
+  "pages": [
+   139
+  ]
+ },
+ {
+  "term": "agent",
+  "def": "a program that chooses what to do next.",
+  "pages": [
+   14,
+   30
+  ]
+ },
+ {
+  "term": "alignment",
+  "def": "training an AI to act as people want, such as refusing harmful requests.",
+  "pages": [
+   45
+  ]
+ },
+ {
+  "term": "annotation",
+  "def": "a mark that explains part of a picture.",
+  "pages": [
+   96
+  ]
+ },
+ {
+  "term": "anomaly",
+  "def": "something that breaks the usual pattern.",
+  "pages": [
+   84
+  ]
+ },
+ {
+  "term": "arXiv",
+  "def": "a free website where researchers post papers, often before others have checked them.",
+  "pages": [
+   2
+  ]
+ },
+ {
+  "term": "assertion",
+  "def": "a line of code that checks if something is true before going on.",
+  "pages": [
+   72
+  ]
+ },
+ {
+  "term": "attention",
+  "def": "scores that tell an AI how much each word should borrow from every other word.",
+  "pages": [
+   12,
+   32
+  ]
+ },
+ {
+  "term": "backdoor",
+  "def": "a hidden rule in an AI that wakes up only when it meets a secret signal.",
+  "pages": [
+   189
+  ]
+ },
+ {
+  "term": "baseline",
+  "def": "the score to beat.",
+  "pages": [
+   15,
+   181
+  ]
+ },
+ {
+  "term": "Bayesian inference",
+  "def": "using new facts to update how likely each possible answer is.",
+  "pages": [
+   21
+  ]
+ },
+ {
+  "term": "benchmark",
+  "def": "an exam for AI, with fixed questions and known answers.",
+  "pages": [
+   15,
+   182
+  ]
+ },
+ {
+  "term": "binder",
+  "def": "a protein made to grip another protein.",
+  "pages": [
+   111
+  ]
+ },
+ {
+  "term": "calibration",
+  "def": "matching how sure an AI says it is to how often it is right.",
+  "pages": [
+   187
+  ]
+ },
+ {
+  "term": "catastrophic forgetting",
+  "def": "when learning a new task wipes out an old skill.",
+  "pages": [
+   18
+  ]
+ },
+ {
+  "term": "chrominance",
+  "def": "the color part of a picture, apart from how light or dark it is.",
+  "pages": [
+   140
+  ]
+ },
+ {
+  "term": "citation",
+  "def": "a mention of one paper in another. Many citations mean attention, not truth.",
+  "pages": [
+   15
+  ]
+ },
+ {
+  "term": "cluster",
+  "def": "many computers joined to work as one.",
+  "pages": [
+   6
+  ]
+ },
+ {
+  "term": "clustering",
+  "def": "sorting items into groups of similar ones.",
+  "pages": [
+   75
+  ]
+ },
+ {
+  "term": "confounder",
+  "def": "a side fact tied to the answer that can mislead, such as which hospital it was.",
+  "pages": [
+   68
+  ]
+ },
+ {
+  "term": "convolution",
+  "def": "sliding one small pattern-finder over every spot of a picture or video.",
+  "pages": [
+   36
+  ]
+ },
+ {
+  "term": "convolutional network",
+  "def": "a learning program that slides the same small windows over a whole picture.",
+  "pages": [
+   66
+  ]
+ },
+ {
+  "term": "corpus",
+  "def": "a big collection of speech or text for a computer to learn from.",
+  "pages": [
+   60
+  ]
+ },
+ {
+  "term": "counterfactual",
+  "def": "a what-if. It names a change that would have flipped the AI's answer.",
+  "pages": [
+   105
+  ]
+ },
+ {
+  "term": "CPU",
+  "def": "the main chip of a computer. It does a few jobs at a time, each one quickly.",
+  "pages": [
+   8
+  ]
+ },
+ {
+  "term": "cycle consistency",
+  "def": "the rule that a trip there and back must end where it began.",
+  "pages": [
+   144
+  ]
+ },
+ {
+  "term": "data augmentation",
+  "def": "making new training pictures by changing the ones you have.",
+  "pages": [
+   169
+  ]
+ },
+ {
+  "term": "decibel (dB)",
+  "def": "a unit for comparing sounds. 3 dB cleaner means about half the unwanted sound energy.",
+  "pages": [
+   147
+  ]
+ },
+ {
+  "term": "decision tree",
+  "def": "a model that asks yes or no questions, one after another, to reach an answer.",
+  "pages": [
+   109
+  ]
+ },
+ {
+  "term": "de-identified",
+  "def": "with names and other personal details taken out or replaced.",
+  "pages": [
+   78
+  ]
+ },
+ {
+  "term": "depth",
+  "def": "how many layers a network has in a row. Few is shallow, many is deep.",
+  "pages": [
+   55
+  ]
+ },
+ {
+  "term": "differential equation",
+  "def": "a math rule that says how fast something is changing.",
+  "pages": [
+   156
+  ]
+ },
+ {
+  "term": "diffusion model",
+  "def": "an AI that makes pictures by cleaning up random noise, step by step.",
+  "pages": [
+   13,
+   176
+  ]
+ },
+ {
+  "term": "edge case",
+  "def": "a rare or odd example, such as an empty list, that code may forget to handle.",
+  "pages": [
+   56
+  ]
+ },
+ {
+  "term": "embedding",
+  "def": "a list of numbers that works like an address. Related things live nearby.",
+  "pages": [
+   127
+  ]
+ },
+ {
+  "term": "end-to-end",
+  "def": "one network learns the whole path, from the raw input to the final answer.",
+  "pages": [
+   146
+  ]
+ },
+ {
+  "term": "ensemble",
+  "def": "several programs giving one joint answer.",
+  "pages": [
+   97
+  ]
+ },
+ {
+  "term": "evolutionary algorithm",
+  "def": "a search that copies its best tries with small random changes, again and again.",
+  "pages": [
+   152
+  ]
+ },
+ {
+  "term": "feature",
+  "def": "a clue a computer can measure, such as how many posts an account sends per day.",
+  "pages": [
+   99
+  ]
+ },
+ {
+  "term": "feature map",
+  "def": "one clue, saved as a grid that shows where in the photo it was found.",
+  "pages": [
+   186
+  ]
+ },
+ {
+  "term": "federated learning",
+  "def": "training one shared AI on many devices while each keeps its own data.",
+  "pages": [
+   122
+  ]
+ },
+ {
+  "term": "fine-tuning",
+  "def": "extra training on a special topic or task.",
+  "pages": [
+   11
+  ]
+ },
+ {
+  "term": "foundation model",
+  "def": "an AI trained once on huge amounts of data, then reused for many jobs.",
+  "pages": [
+   33
+  ]
+ },
+ {
+  "term": "Gaussian splatting",
+  "def": "building a 3D scene from soft blobs of color that a computer can draw fast.",
+  "pages": [
+   163
+  ]
+ },
+ {
+  "term": "generative adversarial network",
+  "def": "two AIs in a contest, where one makes pictures and one spots fakes.",
+  "pages": [
+   80
+  ]
+ },
+ {
+  "term": "genome",
+  "def": "the complete DNA text of a living thing.",
+  "pages": [
+   150
+  ]
+ },
+ {
+  "term": "GPU",
+  "def": "a chip that does thousands of small sums at the same time.",
+  "pages": [
+   8
+  ]
+ },
+ {
+  "term": "gradient descent",
+  "def": "learning by many small steps, each in the direction that shrinks the mistake.",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "term": "graph",
+  "def": "a web of items joined by links. It is not a chart with bars or lines.",
+  "pages": [
+   37,
+   171
+  ]
+ },
+ {
+  "term": "hallucination",
+  "def": "a made-up answer that sounds sure.",
+  "pages": [
+   11,
+   74
+  ]
+ },
+ {
+  "term": "hedonometer",
+  "def": "a tool that measures happiness.",
+  "pages": [
+   158
+  ]
+ },
+ {
+  "term": "held-out data",
+  "def": "examples kept out of training, so that the AI can be tested fairly.",
+  "pages": [
+   104
+  ]
+ },
+ {
+  "term": "imitation learning",
+  "def": "teaching a robot by letting it copy recorded examples made by people.",
+  "pages": [
+   63
+  ]
+ },
+ {
+  "term": "implicit",
+  "def": "hinted at, but not said outright.",
+  "pages": [
+   138
+  ]
+ },
+ {
+  "term": "inductive",
+  "def": "learning a rule that also fits new cases.",
+  "pages": [
+   92
+  ]
+ },
+ {
+  "term": "inspectability",
+  "def": "being able to look inside a system and see how it reached its answer.",
+  "pages": [
+   165
+  ]
+ },
+ {
+  "term": "instruction tuning",
+  "def": "practice in following requests.",
+  "pages": [
+   180
+  ]
+ },
+ {
+  "term": "in the wild",
+  "def": "filmed in real life, not staged.",
+  "pages": [
+   192
+  ]
+ },
+ {
+  "term": "kinematic self-replication",
+  "def": "making copies by moving loose parts together, not by growing.",
+  "pages": [
+   153
+  ]
+ },
+ {
+  "term": "knowledge graph",
+  "def": "a web of things joined by links such as “has,” “wears” or “looks like.”",
+  "pages": [
+   87
+  ]
+ },
+ {
+  "term": "laparoscopic surgery",
+  "def": "an operation done through small holes, with a camera and long, thin tools.",
+  "pages": [
+   62
+  ]
+ },
+ {
+  "term": "latency",
+  "def": "the delay between seeing something and acting on it. Gamers call it lag.",
+  "pages": [
+   116
+  ]
+ },
+ {
+  "term": "load balancing",
+  "def": "sharing out work among many computers, so that none gets too much.",
+  "pages": [
+   133
+  ]
+ },
+ {
+  "term": "loss",
+  "def": "a score for how wrong an AI is. Training tries to shrink it.",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "term": "low-credibility",
+  "def": "from a source known for false, misleading or unproven stories.",
+  "pages": [
+   98
+  ]
+ },
+ {
+  "term": "mask",
+  "def": "a map that says, dot by dot, which part of a photo belongs to one object.",
+  "pages": [
+   25
+  ]
+ },
+ {
+  "term": "memristor",
+  "def": "a memory cell that stores a number as how well it lets current through.",
+  "pages": [
+   85
+  ]
+ },
+ {
+  "term": "meta-learning",
+  "def": "learning to learn. Practice on many tasks makes the next one quicker.",
+  "pages": [
+   48
+  ]
+ },
+ {
+  "term": "molecule",
+  "def": "a tiny group of atoms joined together.",
+  "pages": [
+   26
+  ]
+ },
+ {
+  "term": "NeurIPS, CVPR and the like",
+  "def": "yearly meetings where new AI papers are shown. NeurIPS, ICML and ICLR are about machine learning. CVPR and ICCV are about vision, ACL and EMNLP about language, ICRA and IROS about robots, ICASSP and Interspeech about sound.",
+  "pages": [
+   2
+  ]
+ },
+ {
+  "term": "node",
+  "def": "one computer inside a cluster. It often holds 4 or 8 GPUs.",
+  "pages": [
+   6
+  ]
+ },
+ {
+  "term": "normalization",
+  "def": "evening out the numbers inside a network, so they stay in a common range.",
+  "pages": [
+   145
+  ]
+ },
+ {
+  "term": "normal map",
+  "def": "a picture whose colors show which way each bit of a surface faces.",
+  "pages": [
+   39
+  ]
+ },
+ {
+  "term": "N-shot learning",
+  "def": "learning to recognize something from just a few examples. N says how many.",
+  "pages": [
+   135
+  ]
+ },
+ {
+  "term": "nucleus",
+  "def": "in writing by AI, the small set of likeliest next words that the AI picks from.",
+  "pages": [
+   120
+  ]
+ },
+ {
+  "term": "open source",
+  "def": "software whose code is public, so that anyone can read, use and change it.",
+  "pages": [
+   57
+  ]
+ },
+ {
+  "term": "out-of-distribution",
+  "def": "of a new kind, different from the examples that an AI learned from.",
+  "pages": [
+   54
+  ]
+ },
+ {
+  "term": "overfitting",
+  "def": "memorizing the practice examples instead of learning the pattern.",
+  "pages": [
+   188
+  ]
+ },
+ {
+  "term": "parameter",
+  "def": "one adjustable number inside an AI, like a knob. Also called a weight.",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "term": "patch",
+  "def": "a file that lists which lines of code to change.",
+  "pages": [
+   43
+  ]
+ },
+ {
+  "term": "perplexity",
+  "def": "a score for how unsure a language model is. Lower is better.",
+  "pages": [
+   61
+  ]
+ },
+ {
+  "term": "petaflop",
+  "def": "a million billion sums per second.",
+  "pages": [
+   9
+  ]
+ },
+ {
+  "term": "planning horizon",
+  "def": "how many steps ahead a plan looks.",
+  "pages": [
+   31
+  ]
+ },
+ {
+  "term": "poisoning attack",
+  "def": "feeding an AI bad data or harmful changes on purpose, to spoil it while it learns.",
+  "pages": [
+   123
+  ]
+ },
+ {
+  "term": "policy",
+  "def": "the habits of a learning program: what it does in each situation.",
+  "pages": [
+   14
+  ]
+ },
+ {
+  "term": "pretraining",
+  "def": "the first, longest stage of training: guessing missing words in a huge pile of text.",
+  "pages": [
+   11
+  ]
+ },
+ {
+  "term": "prior",
+  "def": "a starting hunch, held before seeing any data.",
+  "pages": [
+   141
+  ]
+ },
+ {
+  "term": "prompt",
+  "def": "the text an AI reads before it answers.",
+  "pages": [
+   174
+  ]
+ },
+ {
+  "term": "protein",
+  "def": "a chain of small parts that folds up to do a job in a living thing.",
+  "pages": [
+   110
+  ]
+ },
+ {
+  "term": "quantization",
+  "def": "rounding an AI's numbers so that each one takes less memory.",
+  "pages": [
+   195
+  ]
+ },
+ {
+  "term": "random forest",
+  "def": "a program in which many trees of yes-or-no questions vote on the answer.",
+  "pages": [
+   159
+  ]
+ },
+ {
+  "term": "random seed",
+  "def": "the number behind a program's luck. It sets random choices such as starting values.",
+  "pages": [
+   44
+  ]
+ },
+ {
+  "term": "random walk",
+  "def": "a path where chance picks each step.",
+  "pages": [
+   93
+  ]
+ },
+ {
+  "term": "readmission",
+  "def": "a return to the hospital soon after going home.",
+  "pages": [
+   69
+  ]
+ },
+ {
+  "term": "recommender system",
+  "def": "software that suggests films, songs or products it expects you to like.",
+  "pages": [
+   164
+  ]
+ },
+ {
+  "term": "rectified flow",
+  "def": "a way to turn noise into pictures along paths made as straight as possible.",
+  "pages": [
+   20
+  ]
+ },
+ {
+  "term": "recurrent network",
+  "def": "a network that passes a memory from each step to the next.",
+  "pages": [
+   19
+  ]
+ },
+ {
+  "term": "red teaming",
+  "def": "testing a system by attacking it on purpose, so its weak spots can be fixed.",
+  "pages": [
+   114
+  ]
+ },
+ {
+  "term": "refusal rate",
+  "def": "the share of requests that a chatbot says no to.",
+  "pages": [
+   115
+  ]
+ },
+ {
+  "term": "reinforcement learning",
+  "def": "learning by trying things and doing more of what scores well.",
+  "pages": [
+   14
+  ]
+ },
+ {
+  "term": "residual",
+  "def": "the change a few layers should make to what they get. It is the Res in ResNet.",
+  "pages": [
+   24
+  ]
+ },
+ {
+  "term": "reward",
+  "def": "the score that a learning program tries to raise.",
+  "pages": [
+   14
+  ]
+ },
+ {
+  "term": "reward model",
+  "def": "an AI that gives the answers of another AI a score, like a judge.",
+  "pages": [
+   49
+  ]
+ },
+ {
+  "term": "RoPE",
+  "def": "rotary position embedding (say 'rope'), which tells an AI where each piece belongs.",
+  "pages": [
+   177
+  ]
+ },
+ {
+  "term": "scaffold",
+  "def": "the core frame of a molecule, without its side branches.",
+  "pages": [
+   27
+  ]
+ },
+ {
+  "term": "search tree",
+  "def": "a map of choices, where each step splits into several next steps.",
+  "pages": [
+   42
+  ]
+ },
+ {
+  "term": "seed model",
+  "def": "an AI trained early on many languages, ready to learn one more.",
+  "pages": [
+   183
+  ]
+ },
+ {
+  "term": "self-attention",
+  "def": "scoring how much the items in one list matter to each other.",
+  "pages": [
+   126
+  ]
+ },
+ {
+  "term": "self-model",
+  "def": "a robot's own idea of its body, kept as a simulation in a computer.",
+  "pages": [
+   157
+  ]
+ },
+ {
+  "term": "semantic segmentation",
+  "def": "giving every dot of a picture a label for the kind of thing it shows.",
+  "pages": [
+   81
+  ]
+ },
+ {
+  "term": "Shapley value",
+  "def": "a player's fair share of a team prize. SHAP takes its name from it.",
+  "pages": [
+   108
+  ]
+ },
+ {
+  "term": "signed distance",
+  "def": "how far a point is from an object's surface, with a minus sign if it is inside.",
+  "pages": [
+   38
+  ]
+ },
+ {
+  "term": "sim-to-real",
+  "def": "moving a skill that a robot learned in a simulator into the real world.",
+  "pages": [
+   73
+  ]
+ },
+ {
+  "term": "sliding window",
+  "def": "the stretch of near neighbors a word can see. It moves along from word to word.",
+  "pages": [
+   90
+  ]
+ },
+ {
+  "term": "soft prompt",
+  "def": "learned numbers placed before the text to steer an AI.",
+  "pages": [
+   175
+  ]
+ },
+ {
+  "term": "spectrogram",
+  "def": "a picture of sound. Time runs across, pitch runs up, color shows loudness.",
+  "pages": [
+   129
+  ]
+ },
+ {
+  "term": "state space model",
+  "def": "an AI that updates fixed-size notes, its state, by one simple rule at every step.",
+  "pages": [
+   51
+  ]
+ },
+ {
+  "term": "structure from motion",
+  "def": "working out a 3D shape from overlapping pictures taken from different places.",
+  "pages": [
+   168
+  ]
+ },
+ {
+  "term": "style transfer",
+  "def": "giving one picture the look of another, while keeping what it shows.",
+  "pages": [
+   162
+  ]
+ },
+ {
+  "term": "surface form",
+  "def": "the exact words used for an idea. “PC” and “computer” are two forms of one idea.",
+  "pages": [
+   121
+  ]
+ },
+ {
+  "term": "synthetic data",
+  "def": "examples made up by a computer instead of collected from real life.",
+  "pages": [
+   79
+  ]
+ },
+ {
+  "term": "threshold",
+  "def": "the mark that a cell's total must reach before it sends a spike.",
+  "pages": [
+   102
+  ]
+ },
+ {
+  "term": "tiling",
+  "def": "cutting a big job into small blocks that fit into a small, fast memory.",
+  "pages": [
+   50
+  ]
+ },
+ {
+  "term": "time step",
+  "def": "one beat of a brain-like network. In it, each cell fires once or stays quiet.",
+  "pages": [
+   103
+  ]
+ },
+ {
+  "term": "token",
+  "def": "a word or a piece of a word, as an AI sees it.",
+  "pages": [
+   11
+  ]
+ },
+ {
+  "term": "trajectory",
+  "def": "the path a moving thing takes, moment by moment.",
+  "pages": [
+   170
+  ]
+ },
+ {
+  "term": "transformer",
+  "def": "the kind of network, built on attention, behind most chatbots.",
+  "pages": [
+   12
+  ]
+ },
+ {
+  "term": "uncertainty",
+  "def": "how unsure an AI is, given as a number.",
+  "pages": [
+   117
+  ]
+ },
+ {
+  "term": "visual question answering",
+  "def": "a task where an AI gets a photo and a question, and must answer in words.",
+  "pages": [
+   86
+  ]
+ },
+ {
+  "term": "visual token",
+  "def": "one small square of a photo, turned into numbers that an AI can read.",
+  "pages": [
+   194
+  ]
+ },
+ {
+  "term": "vocabulary",
+  "def": "the full list of pieces an AI knows.",
+  "pages": [
+   151
+  ]
+ },
+ {
+  "term": "water footprint",
+  "def": "fresh water that is used up, mostly by evaporating, to make or run something.",
+  "pages": [
+   132
+  ]
+ },
+ {
+  "term": "weak label",
+  "def": "a rough hint, such as 'trouble somewhere in this video'.",
+  "pages": [
+   193
+  ]
+ },
+ {
+  "term": "website fingerprinting",
+  "def": "using the pattern of locked traffic to guess which website someone visits.",
+  "pages": [
+   134
+  ]
+ },
+ {
+  "term": "weight sharing",
+  "def": "using the same learned numbers at many places in a picture.",
+  "pages": [
+   67
+  ]
+ },
+ {
+  "term": "word piece",
+  "def": "a common word, or a chunk of a rarer one. AI reads text in such pieces.",
+  "pages": [
+   91
+  ]
+ },
+ {
+  "term": "zero-shot",
+  "def": "doing a task after zero practice on it.",
+  "pages": [
+   128
+  ]
+ }
+]

@@ -1,0 +1,90 @@
+{
+ "key": "virginia-cheng-1",
+ "headline": "Study 2,688 color photos, then color a gray one",
+ "title": "Deep Colorization",
+ "authors_html": "**Zezhou Cheng**, Qingxiong Yang and Bin Sheng",
+ "venue": "International Conference on Computer Vision (ICCV)",
+ "year": 2015,
+ "citations": 706,
+ "url": "https://openaccess.thecvf.com/content_iccv_2015/html/Cheng_Deep_Colorization_ICCV_2015_paper.html",
+ "problem": "A black-and-white photo keeps light and dark but loses its colors. To add color, a person usually had to scribble hints on it, or find a color photo of a similar scene to copy. With a poor match, the sky could get a building's color.",
+ "idea": "Learn from thousands of color photos, not just a few. A neural network, a program that learns from examples, works out which colors go with which patterns and things. Then it colors a gray photo with no hints. The authors call it the first to do this job with deep learning, that is, a network with several layers.",
+ "steps": [
+  "At each dot, note the pattern of grays around it. Guess what it shows: sky, sea or a building?",
+  "Let the trained network turn the clues into a color.",
+  "Smooth out blotches. Lay the color over the gray."
+ ],
+ "found": [
+  {
+   "big": "33",
+   "text": "points for true color on one road photo. Best older way, copying a house photo: 22."
+  },
+  {
+   "big": "4.9",
+   "text": "seconds to color a small photo, 256 by 256 dots, once training was done."
+  },
+  {
+   "big": "1,344",
+   "text": "gray photos were colored as a test. The more examples studied, the truer the colors."
+  }
+ ],
+ "assume": "Coloring a gray photo brings back its real colors.",
+ "actually": "The lost colors are gone, the authors say, so the network must guess. In one test, a green number among orange dots vanished in the gray copy, and the network could not bring it back.",
+ "unknown": "how to color things it never saw. Trained on real photos, it failed on a computer-made color wheel.",
+ "compute": "One NVIDIA Tesla K40 GPU, a gift from NVIDIA. Training was very slow, but no time is given.",
+ "word": {
+  "term": "chrominance",
+  "def": "the color part of a picture, apart from how light or dark it is."
+ },
+ "caption": "The balloon is stitched from the color photos Chip studied. It pulls a see-through sheet of color over a gray photo. Sky turns blue and grass green, but the gray balloon could be any color.",
+ "alt": "Chip, the little GPU character, stands in the basket of a giant hot-air balloon stitched from color photos and pulls a see-through sheet across a gray photo of a valley, so that behind it the sky is blue and the grass is green, while a gray balloon ahead wears a big question mark.",
+ "topic": "vision",
+ "scene": "Place: a hot-air balloon festival over a wide valley with a lake and dark woods. The ONE big thing: a huge striped balloon in the middle, with Chip in its basket, drifting from right to left. Left of it, the whole scene is still a gray photo. Right of it, all is in bright color: blue sky, green grass, blue lake, many balloons. Chip sweeps the color on with a long paintbrush. An open album of color photos hangs from the basket. Must be true: shapes, light and shade match on both sides, and only color is added. One gray balloon near the brush wears a big question mark, because gray cannot tell red from green. Labels: 'Gray photo', 'Sky: blue', 'Grass: green', 'Any color?', '2,688 color photos'.",
+ "evidence": [
+  {
+   "claim": "Problem: a person usually had to scribble hints or choose a similar color photo",
+   "quote": "it normally requires human-labelled color scribbles on the grayscale target image or a careful selection of colorful reference images",
+   "page": 1
+  },
+  {
+   "claim": "Problem: with a poor match, the sky could get a building's color",
+   "quote": "the sky was matched to the building in Figure 11(f)",
+   "page": 6
+  },
+  {
+   "claim": "Headline and idea: 2,688 color photos were studied",
+   "quote": "The proposed colorization neural network is trained on 2688 images from the Sun database",
+   "page": 7
+  },
+  {
+   "claim": "Idea: the authors call it the first deep learning method for this. The network has several layers: 'an input layer, three hidden layers and one output layer' (page 7)",
+   "quote": "it proposes the first deep learning based image colorization method",
+   "page": 2
+  },
+  {
+   "claim": "33 on one road photo, 22 for the best older way (Figure 8: '33dB (b) our method 22dB 21dB 20dB 11dB', a score where higher is closer to the real colors). The older ways copied from one photo that was similar but not ideal: picture (g) in Figure 8 shows a house beside a street with parked cars. Only the best of the four is on the page: the one with 11 has a black frame around its output",
+   "quote": "It is seen that the performance of the state-of-art colorization methods is lower than the proposed method when the reference image is not “optimal”",
+   "page": 7
+  },
+  {
+   "claim": "4.9 seconds for a photo of 256 by 256 dots, after training",
+   "quote": "colorizing a 256×256 grayscale image using the trained neural network takes only 4.9 seconds in Matlab",
+   "page": 7
+  },
+  {
+   "claim": "1,344 gray test photos. More examples gave more accurate colors ('more samples will result in more accurate colorization results', page 8). The samples are dots taken from the training photos, so the page says examples, not photos",
+   "quote": "then colorized 1344 grayscale images",
+   "page": 8
+  },
+  {
+   "claim": "Actually and Left open: 'It is also impossible to recover the color information lost' (page 8). In Figure 13 the green number is gone in the gray picture and in the network's output, and the computer-made color wheel fails too",
+   "quote": "Our method is not suitable for synthetic images and cannot recover the information lost during color to grayscale conversion. Note that the green number in the last row of (c) disappears in the corresponding grayscale image in (a).",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: one donated Tesla K40. 'the training is very slow due to the adoption of a large database' (page 1). No training time is given anywhere in the paper",
+   "quote": "NVIDIA Corporation with the donation of the Tesla K40 GPU used for this research",
+   "page": 8
+  }
+ ]
+}

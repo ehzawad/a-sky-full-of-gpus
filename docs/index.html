@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A sky full of GPUs</title>
+<meta name="claude:search" content="An illustrated book about the 30 US universities with the most modern AI GPUs (H100, H200, B200, B300). Each chapter meets two professors and explains two of their papers in plain words, with a colorful vector picture for every paper. Readers can click a map, re-sort the ranking, search 120 papers by topic, and save the pictures. Like a science picture book or an atlas of university supercomputers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Gab;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Sky;src:url(fonts/skybook-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sky;src:url(fonts/skybook-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Sky;src:url(fonts/skybook-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Sky;src:url(fonts/skybook-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Sky;src:url(fonts/skybook-ext-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:66px}
+body{margin:0;color-scheme:light;background:#fff;color:#1d1238;font:17px/1.55 Sky,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.g,button,summary{font-family:Gab,Verdana,sans-serif}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+h2{font-size:clamp(32px,5vw,50px);line-height:1.04;font-weight:900;letter-spacing:-.5px;text-wrap:balance}
+a{color:inherit}img{max-width:100%;display:block}
+button{font-size:16px;font-weight:700;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:22px;padding:8px 18px}
+:focus-visible{outline:3px solid #ff5fa8;outline-offset:3px;border-radius:6px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(34px,5vw,72px) max(4vw,18px)}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:66ch;margin-top:12px}
+/* hero */
+.hero{position:relative;background:#2c0f47;color:#fff;overflow:hidden}
+.hero img{width:100%;aspect-ratio:2;max-height:92vh;object-fit:cover;object-position:0 100%}
+.hero div{position:absolute;left:4vw;top:4vw;width:45vw}
+.hero h1{font-size:clamp(50px,7.4vw,124px);line-height:.93;font-weight:900;letter-spacing:-.02em}
+.hero p{font-size:clamp(17px,1.65vw,23px);line-height:1.4;margin:14px 0 18px;max-width:27em}
+.btn{display:inline-block;background:#ffd23f;color:#2a0f45;font:700 17px/1.2 Gab,Verdana,sans-serif;text-decoration:none;border-radius:24px;padding:14px 22px;margin:0 8px 8px 0}.btn.two{background:#fff}
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:#2c0f47;color:#fff}
+.scroll{overflow-x:auto;display:flex;gap:4px;align-items:center;padding:4px max(4vw,14px)}
+.scroll a{flex:none;font:600 16px/1 Gab,Verdana,sans-serif;text-decoration:none;padding:14px 12px;border-radius:8px}.scroll a:hover{background:#ffffff26}.scroll .home{color:#ffd23f;font-weight:800;padding-left:0}
+/* map */
+.map{background:#1a0b45;color:#fff}.mapbox{position:relative;margin-top:22px}.mapbox img{width:100%;border-radius:14px}
+.spot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;min-height:0;background:transparent;aspect-ratio:1}.spot:hover,.spot:focus-visible{box-shadow:0 0 0 4px #fff}
+.tip{min-height:54px;margin-top:12px;font:600 18px/1.35 Gab,Verdana,sans-serif}.tip b{color:#ffd23f;font-weight:800}
+/* ranking */
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.sw button,.chips button{background:#eee9f9}.sw button[aria-pressed=true],.chips button[aria-pressed=true]{background:#4b1f86;color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 15px Gab,Verdana,sans-serif;margin:10px 0}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.rk{display:grid;grid-template-columns:34px 190px minmax(0,1fr) 66px;gap:12px;align-items:center;text-decoration:none;border-top:1px solid #e3ddf2;min-height:44px;font:700 17px/1.15 Gab,Verdana,sans-serif}.rk:hover{background:#f4f0fd}
+.rk>*:first-child,.rk>*:last-child{text-align:right;font-weight:900}.rk span.b{display:flex;height:20px;border-radius:0 6px 6px 0;overflow:hidden}.rk .b i{display:block;border-right:1px solid #fff;min-width:2px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px 18px;margin-top:22px}
+.tn{display:block;overflow:hidden;aspect-ratio:1.6;background:#e9e2fa}.tn img{display:block;width:200%;max-width:none;height:auto}.card{text-decoration:none;display:block}.card .tn{border-radius:12px}.card h3{font-size:19px;line-height:1.14;font-weight:800;margin:9px 0 2px}.card p{font-size:14.5px;line-height:1.35;color:#4c4468}.card:hover h3{text-decoration:underline}
+.find{display:grid;gap:12px;margin-top:18px}.find input{font:400 17px Sky,Verdana,sans-serif;padding:12px 16px;border:2px solid #4b1f86;border-radius:24px;width:min(100%,440px);background:#fff;color:#1d1238}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{font-size:15px;padding:7px 14px;min-height:40px}
+/* primer */
+.pr{background:#ff7f50;color:#2a0f1c}.pr details{background:#fff;color:#2a0f45;border-radius:16px;margin-top:14px;overflow:hidden}.pr summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:18px;align-items:center;font-size:clamp(20px,2.5vw,28px);line-height:1.1;font-weight:800;padding-right:12px}.pr summary::-webkit-details-marker{display:none}.pr summary img{width:150px;aspect-ratio:1.6;object-fit:cover}.pr summary::after{content:"+";font-size:34px;text-align:center}.pr details[open] summary::after{content:"\2212"}.pr details>.pbody{padding:0 clamp(16px,3vw,34px) 26px}
+.pbody img{width:100%;border-radius:12px;margin-top:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px 44px;margin-top:20px}.cols h3{font-size:22px;line-height:1.12;font-weight:800;margin:0 0 4px}.cols section+section{margin-top:18px}
+table.spec{border-collapse:collapse;width:100%;margin-top:18px}.spec th,.spec td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid #d9d2ee;font-size:16px}.spec th{font:800 18px Gab,Verdana,sans-serif}
+.myth{border-radius:16px;overflow:hidden;margin-top:18px}.myth div{padding:14px 18px 16px}.myth b{display:block;font:800 18px/1.3 Gab,Verdana,sans-serif}
+/* unknowns */
+.th{background:#fff}.ths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 30px;margin-top:28px}.ths h3{font-size:22px;font-weight:800;line-height:1.12;color:#8a1450}.ths p{font-size:16.5px;margin-top:5px}.ths ul{list-style:none;padding:0;margin-top:11px;display:grid;gap:7px}.ths a{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-decoration:none;font-weight:700;font-size:15px;line-height:1.22}.ths .tn{width:84px;border-radius:7px}.ths a:hover span{text-decoration:underline}
+.tlb{overflow-x:auto;margin-top:10px}.tlb svg{display:block;width:100%;min-width:640px;height:auto}.tlb .fl{font:800 14px Gabarito;fill:#12323b}.tlb .yr{font:600 12.4px Gabarito;fill:#12323b}.tlb a:hover circle:last-child,.tlb a:focus-visible circle:last-child{stroke:#1d1238;stroke-width:3}#dot{min-height:3.2em;font-size:16px;margin-top:8px}.cbs{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:16px;margin-top:4px}.cbs i{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid;vertical-align:-2px;margin-right:4px}
+.unk{background:#0d8f86;color:#fff}.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:22px}.four>div{border-radius:18px;padding:22px}.four h3{font-size:27px;font-weight:800;line-height:1.1;margin-bottom:8px}.four p+p{margin-top:9px}
+.words{columns:3 270px;column-gap:34px;margin-top:20px;font-size:15.5px;line-height:1.45}.words p{break-inside:avoid;margin-bottom:9px}.words b,.words a{font-family:Gab,Verdana,sans-serif}.words b{font-weight:800}
+.srcs details{border-top:1px solid #d9d2ee}.srcs summary{cursor:pointer;font-size:18px;font-weight:700;padding:11px 0}.srcs ul{padding:0 0 14px 20px;font-size:15.5px}.srcs li{overflow-wrap:anywhere;margin-top:4px}
+/* chapter */
+#chapter{--p:#fff;background:var(--paper);color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--deep);color:#fff}.top>img{width:100%;height:auto;aspect-ratio:17/22;align-self:start}.top .r{padding:clamp(22px,3.4vw,54px)}
+.top h2{margin-bottom:12px}.mrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;border-top:1px solid #ffffff55;padding:12px 0;font-size:15.5px;line-height:1.4}.mrow .n{font:900 34px/1 Gab,Verdana,sans-serif;text-align:right}.mrow h4{font-size:19px;font-weight:700;line-height:1.15}.top .st{margin-top:16px}.askb{background:#fff3d6}.aqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;margin-top:26px}.aq{border-radius:18px;color:#fff;padding:20px 22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}.ai{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}.ai svg{width:42px;height:42px;display:block}.aq h3{font-size:22px;font-weight:800;line-height:1.12}.aq p{font-size:16.5px;line-height:1.45;margin-top:6px}.aq a{display:block;color:#ffe27a;font-weight:700;font-size:15.5px;line-height:1.25;margin-top:9px;text-underline-offset:3px}
+.strict{margin:16px 0 4px;font-size:17px;line-height:1.5;max-width:46em}.top .st+.st{margin-top:10px}.top .pic{border-top:1px solid #ffffff55;padding-top:12px;font-size:15.5px}
+.sure{background:var(--b);color:var(--onb)}.sure .cols{margin-top:0;font-size:16px}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}.em{width:clamp(96px,15vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.em svg{width:64%;height:64%}
+.prof h2{font-size:clamp(30px,4.4vw,48px)}.prof .q{font:700 clamp(20px,2.4vw,27px)/1.2 Gab,Verdana,sans-serif;color:var(--deep);margin:10px 0 8px}.prof p{max-width:64ch}
+.paper{padding-bottom:clamp(30px,5vw,64px)}.paper figure{background:var(--deep);color:#fff}.paper figure img{width:100%;max-width:1500px;margin:auto}.paper figcaption{max-width:1240px;margin:auto;padding:12px max(4vw,18px) 14px;font-size:16px;line-height:1.45}.paper figcaption b{color:var(--cap);font-family:Gab,Verdana,sans-serif}
+.paper .txt{padding:22px max(4vw,18px) 0}.paper h3.h{font-size:clamp(29px,4vw,44px);line-height:1.05;font-weight:900;letter-spacing:-.4px;text-wrap:balance}.by{font-size:15.5px;line-height:1.45;margin-top:8px;max-width:86ch}
+.steps{list-style:none;display:grid;gap:8px;margin-top:4px}.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px}.steps b{width:30px;height:30px;border-radius:50%;background:var(--a);color:var(--ona);font:800 17px/30px Gab,Verdana,sans-serif;text-align:center}
+.fd{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px;line-height:1.4}.fd b{font:900 36px/1 Gab,Verdana,sans-serif;color:var(--deep);text-align:right}
+.cols h3{color:var(--deep,#4b1f86)}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.act a,.act button{background:var(--deep);color:#fff;font:700 16px/1.2 Gab,Verdana,sans-serif;text-decoration:none;border-radius:22px;padding:13px 18px;min-height:44px}.act button{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--deep)}
+.nx{display:grid;grid-template-columns:1fr 1fr}.nx a{padding:26px max(4vw,18px);text-decoration:none;color:#fff;font:800 clamp(18px,2.6vw,30px)/1.15 Gab,Verdana,sans-serif}.nx a:last-child{text-align:right}.nx small{display:block;font:600 15px Gab,Verdana,sans-serif}
+footer{background:#2c0f47;color:#fff;font-size:15px}.get{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}.get .btn{margin:0}.get button.btn{border:0;font-family:inherit;cursor:pointer}
+#load{padding:40px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:980px){.hero{background:#1c0c4e}.hero div{position:static;width:auto;padding:26px max(4vw,18px) 8px}.hero img{aspect-ratio:1.5;object-position:70% 100%}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.rk{grid-template-columns:28px minmax(0,1fr) 58px;gap:4px 10px;padding:7px 0}.rk .b{grid-column:2/4;grid-row:2;height:14px!important}.rk>*:last-child{grid-column:3;grid-row:1}.pr summary{grid-template-columns:96px minmax(0,1fr) 28px;gap:12px;font-size:19px}.pr summary img{width:96px;height:78px}.prof{grid-template-columns:1fr}.mrow{grid-template-columns:70px minmax(0,1fr)}.mrow .n{font-size:27px}.fd b{font-size:29px}.spec th,.spec td{font-size:13.5px;padding-right:5px}.spec th{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div id="home">
+<header class="hero"><img src="art/hero.svg" alt="Five small computer chips stargaze on a grassy hill by a lake, with a big blue telescope, a blanket, a star net and cocoa. Above them turns a spiral of thousands of colored stars, one for each GPU in the book."><div><h1>A Sky Full<br>of GPUs</h1><p id="sub">The 30 American universities with the most modern AI GPUs, two professors from each, and their top papers explained in plain words. Every star in this sky is one real GPU.</p><a class="btn" href="#ranking">See the 30 universities</a><a class="btn two" id="pdf" href="#papers">Browse all 120 papers</a></div></header>
+</div>
+<nav class="bar" aria-label="Sections"><div class="scroll"><a class="home" href="#top">Sky book</a><a href="#map">Map</a><a href="#ranking">Ranking</a><a href="#primer">AI in 8 pictures</a><a href="#papers">120 papers</a><a href="#threads">Patterns</a><a href="#ask">10 questions</a><a href="#unknowns">What we do not know</a><a href="#words">Words</a><a href="#sources">Sources</a></div></nav>
+<p id="load">Opening the book&hellip;</p>
+<main id="rest" hidden></main>
+<main id="chapter" hidden></main>
+<footer class="band" id="about"><div class="in" id="foot"></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+ "key": "clemson-knijnenburg-1",
+ "headline": "The missing domino between picks and happy viewers",
+ "title": "Explaining the user experience of recommender systems",
+ "authors_html": "**Bart P. Knijnenburg**, Martijn C. Willemsen, Zeno Gantner, Hakan Soncu and Chris Newell",
+ "venue": "User Modeling and User-Adapted Interaction, volume 22",
+ "year": 2012,
+ "citations": 1156,
+ "url": "https://doi.org/10.1007/s11257-011-9118-4",
+ "problem": "A movie app guesses what you will like. Before 2012, most tests only asked how good such guesses were. Yet when six programs picked science articles, users rated the best guesser least helpful. Few asked what people noticed.",
+ "idea": "Think of a row of dominoes. First, the app picks. Next, people notice good picks, or miss them. That shapes how they feel, then what they do. So the team measured the second domino too: did the picks seem good and varied?",
+ "steps": [
+  "Make app versions that differ in one thing, such as the program that picks. Hand them out by chance.",
+  "Record what people click as they use the app. Then ask what they noticed and how they felt.",
+  "Use statistics to trace which domino tips which."
+ ],
+ "found": [
+  {
+   "big": "All 6",
+   "text": "studies agreed: people were more pleased when the picks seemed good or varied."
+  },
+  {
+   "big": "15.17",
+   "text": "full clips watched per person with personal picks, and 10.15 with random ones."
+  },
+  {
+   "big": "Zero",
+   "text": "extra satisfaction from 20 top movie picks instead of 5, because choosing got harder."
+  }
+ ],
+ "assume": "An app that guesses better makes people happier.",
+ "actually": "Not always. In a test with 137 people, more kinds of movies were mixed into a list of hits. The app scored it lower, yet people liked it more, about as much as personal picks. The team called for a retest.",
+ "unknown": "whether the dominoes fall this way beyond films, TV and videos. Only a few apps were tested.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "recommender system",
+  "def": "software that suggests films, songs or products it expects you to like."
+ },
+ "caption": "Chip tips the first domino, the app's picks. The push reaches people's feelings mainly through the gold one: what they notice. Earlier studies often left that one out.",
+ "alt": "In a town square at night, Chip pushes the first of four giant dominoes, and a golden one with a wide open eye tips into a pink one with a heart.",
+ "topic": "people and AI",
+ "scene": "PLACE: a town square at night, crossed by a giant domino run, with strings of lights and a cheering crowd. BIG THING: four huge dominoes, three times as tall as Chip, tipping from left to right like a wave. The first is purple with a play button, the second is gold with a wide open eye, the third is pink with a heart, the fourth is teal with a pointing hand. The gold one is the brightest thing in the picture. Chip, at the far left, shoves the first domino with both hands. MUST BE TRUE: the push runs from left to right, and the gold domino stands between the picks and the feeling. LABELS: The picks, What you notice, How you feel, What you do.",
+ "evidence": [
+  {
+   "claim": "Problem and caption: few earlier studies measured what people noticed. Page 1: research 'typically focuses on the accuracy of prediction algorithms'. Page 10 calls perception the 'apparent missing link' (headline)",
+   "quote": "few researchers have tested the effect of their algorithms on the users’ perception, behavior and experience.",
+   "page": 11
+  },
+  {
+   "claim": "Problem: in one earlier test of six programs, users rated the best guesser least helpful. Those programs suggested research papers ('science articles' on the page), not films. Page 62 gives the title of the test: 'On the recommending of citations for research papers'",
+   "quote": "In a comparison of six recommender algorithms, McNee et al. (2002) found that although the “Item-Item CF” algorithm provided the best predictions, users rated it the least helpful.",
+   "page": 10
+  },
+  {
+   "claim": "Idea and caption: the push runs from the picks, through what people notice, to how they feel and what they do (Fig. 1, page 7). Page 21: 'This creates a causal chain of effects from manipulated OSAs, via subjectively measured SSAs and EXPs, to objectively measured INTs'. It is the main route, not the only one: page 43 says that in three studies it was 'only partial'",
+   "quote": "In all cases, the main mediator that causes these experience variables is the perceived recommendation quality.",
+   "page": 45
+  },
+  {
+   "claim": "Steps, in this order: versions are 'assigned randomly to each participant' (page 20), clicks are recorded during use ('click-stream logs', page 22), the questions come after that, and the statistics come last",
+   "quote": "After half an hour of interaction with the system, several questionnaires",
+   "page": 22
+  },
+  {
+   "claim": "All 6 studies: how good or varied the picks seemed shaped how people felt. Page 17: 'The six studies are described in Table 1'. Table 2 on page 44 lists 'All' studies for this result",
+   "quote": "In all studies we observe that perceptions of recommendation quality and/or variety are important mediators in predicting the effects of objective system aspects on the three components of user experience",
+   "page": 2
+  },
+  {
+   "claim": "15.17 clips watched from beginning to end with personalized picks, 10.15 with random picks (Fig. 3, first study). Page 21: 'The trial was conducted with 43 EMIC colleagues and partners'",
+   "quote": "15.17 vs 10.15",
+   "page": 23
+  },
+  {
+   "claim": "Zero extra satisfaction with the chosen movie from the best 20 picks instead of the best 5 (174 people, page 36). The reason: 20 picks seemed more varied, but were 'also more difficult' to choose from, 'and these effects level out'",
+   "quote": "The marginal effect of our manipulation of the recommendation set composition on choice satisfaction is zero",
+   "page": 37
+  },
+  {
+   "claim": "Actually: mixing movie types lowered the predicted rating of a list of popular films, yet people found that list more accurate and had a better experience than with the unmixed list (137 people, page 39). Page 45: 'diversification was as effective in improving the user experience as the introduction of a good algorithm'. Retest, page 42: 'we would suggest a replication with other datasets to confirm this surprising observation'",
+   "quote": "Diversified GMP recommendations are also perceived as more accurate than non-diversified GMP recommendations (OSA → SSA), even though their predicted rating has been traded off with diversity",
+   "page": 40
+  },
+  {
+   "claim": "Left open: other kinds of content. Computer used: no hardware is named anywhere in the 64 pages",
+   "quote": "we only tested a small number of media-oriented recommender systems.",
+   "page": 47
+  }
+ ]
+}

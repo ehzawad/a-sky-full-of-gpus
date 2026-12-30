@@ -1,0 +1,90 @@
+{
+ "key": "mit-barzilay-1",
+ "headline": "An AI spots an antibiotic on the wrong shelf",
+ "title": "A Deep Learning Approach to Antibiotic Discovery",
+ "authors_html": "Jonathan M. Stokes, Kevin Yang, Kyle Swanson, **Regina Barzilay** and 16 others",
+ "venue": "Cell",
+ "year": 2020,
+ "citations": 3487,
+ "url": "https://doi.org/10.1016/j.cell.2020.01.021",
+ "problem": "Antibiotics are drugs that fight bacteria. But more and more of these germs survive them. New drugs are hard to find: nature keeps offering the same molecules, and labs can test only a few million, slowly and at high cost.",
+ "idea": "Let an AI look first. The team showed it 2,335 molecules and which 120 stop *E. coli*, a common germ. It learned to guess the answer from a molecule's atoms and how they join. Then it scored thousands of new ones, later millions, so people could test the best bets first. One was halicin.",
+ "steps": [
+  "Try each molecule on *E. coli* and note the result.",
+  "Train the AI to guess that result from each molecule's map of joined atoms. The next page shows how.",
+  "Let it score new molecules. Test the top ones, and favor those that look unlike known antibiotics."
+ ],
+ "found": [
+  {
+   "big": "51 of 99",
+   "text": "top picks from a drug library stopped *E. coli*. Of the 63 scored lowest, 2 did."
+  },
+  {
+   "big": "8 of 23",
+   "text": "later picks from 107 million molecules stopped at least one of five germs."
+  },
+  {
+   "big": "5 of 6",
+   "text": "mice showed no germs in wounds after halicin cream. Plain cream did not help."
+  }
+ ],
+ "assume": "The AI invented a brand new medicine all by itself.",
+ "actually": "Halicin already existed, as a possible diabetes drug. The AI put it in its top 99. People then saw it kill many germs, even drug-resistant ones, but not all.",
+ "unknown": "whether halicin is safe and works in people. Here it was tested only in lab dishes and in mice.",
+ "compute": "The paper names no hardware. It says that scoring the 107 million molecules could be done in four days.",
+ "word": {
+  "term": "molecule",
+  "def": "a tiny group of atoms joined together."
+ },
+ "caption": "Each jar stands for one molecule. Chip reads how its atoms are joined and gives it a score. The best jars ride to the lab, where people test them on germs. Halicin sat on the diabetes shelf.",
+ "alt": "In a supermarket of molecules, Chip leans out from a ladder and scans a glowing jar labeled Halicin under a Diabetes research sign, and the score dial swings high. At the lab counter a scientist tests chosen jars on a dish of germs, and an arch leads to 107 million more jars.",
+ "topic": "health and biology",
+ "scene": "A bright supermarket aisle seen from the front, with shelves so tall that they run off the top of the page. Colorful jars fill them. Each jar label shows a small made-up molecule, balls joined by sticks. The ONE big thing is a glowing jar, tagged Halicin, on a shelf signed Diabetes research. Chip stands on a step stool and holds a scanner to it, and the score dial swings high. A cart holds a few chosen jars. On the right is a checkout counter with petri dishes, because the lab decides, not Chip. Must be true: halicin stands among known drug candidates. A separate archway leads to endless shelves signed 107 million more. Labels: Halicin, Diabetes research, Score, Lab test, 107 million more.",
+ "evidence": [
+  {
+   "claim": "Problem: lab screens reach a few million molecules at most, slowly and at high cost (searches in nature: 'Natural product discovery is now plagued by the dereplication problem, wherein the same molecules are being repeatedly discovered')",
+   "quote": "These screens, which are upper bound by hundreds of thousands to a few million molecules, are expensive, time consuming, and can fail to capture an expansive breadth of chemical space.",
+   "page": "Figure 1 caption (searches in nature: Introduction, paragraph 3)"
+  },
+  {
+   "claim": "Idea: 2,335 molecules were tried on E. coli and 120 of them stopped it; the AI learned from these results. Step 2, 'the next page shows how': the AI is the network of the next paper in this chapter ('we utilized a directed-message passing deep neural network model (K. Yang et al., 2019)', Results, Initial model training)",
+   "quote": "Our initial training dataset consisted of 2,335 molecules, with 120 compounds (5.14%) showing growth inhibitory activity against E. coli, as defined by endpoint OD600 < 0.2.",
+   "page": "STAR Methods, Model training and predictions (after the Ensembling paragraph)"
+  },
+  {
+   "claim": "51 of 99 AI picks (its top 99) stopped E. coli; of the 63 it scored lowest, 2 did. All came from the Drug Repurposing Hub: 'This library consists of 6,111 molecules at various stages of investigation for human diseases' (one paragraph earlier), hence 'possible drugs'. 'Thousands of new ones, later millions' in the idea: first this library of 6,111, later the 107 million",
+   "quote": "We observed that 51 of the 99 predicted molecules displayed growth inhibition against E. coli, based on a cut-off of OD600 < 0.2 (Figure 2D). Importantly, higher prediction scores correlated with a greater probability of growth inhibition (Figure 2E). Furthermore, empirically testing the lowest predicted 63 molecules that were unique to the Drug Repurposing Hub revealed that only two of these compounds displayed growth inhibitory activity (Figure 2F).",
+   "page": "Results, Initial model training and the identification of halicin"
+  },
+  {
+   "claim": "8 of 23 later picks stopped at least one of five germs. Step 3, favor those unlike known antibiotics: 'these compounds were curated based on high prediction scores and low Tanimoto similarities to known antibiotics' (Discussion)",
+   "quote": "eight of the 23 molecules displayed detectable growth inhibitory activity against at least one of the tested species",
+   "page": "Results, Predicting new antibiotic candidates from vast chemical libraries (the five species are listed two sentences earlier)"
+  },
+  {
+   "claim": "107 million molecules, scored in four days; no hardware is named anywhere in the text",
+   "quote": "This more focused approach resulted in the in silico curation of 107,349,233 molecules; for perspective, this is two orders of magnitude larger than empirical screening permits (D. G. Brown et al., 2014), and our in silico screen of the library could be performed in four days.",
+   "page": "Results, Predicting new antibiotic candidates from vast chemical libraries"
+  },
+  {
+   "claim": "5 of 6 mice showed no germs in the wound (none above the limit of detection) after a cream with halicin. The same cream without halicin, the vehicle control, did not help: those wounds held as many germs as they could carry. The text file drops superscripts: read 10 to the 8th, 10 to the 3rd and 10 to the 5th",
+   "quote": "We observed that wound-carrying capacity had reached ~108 CFU/g in the vehicle control group, whereas 5 of the 6 mice treated with halicin contained <103 CFU/g (below the limit of detection) and one contained ~105 CFU/g",
+   "page": "Results, Halicin displays efficacy in murine models of infection"
+  },
+  {
+   "claim": "Actually: halicin kills many germs, even drug-resistant ones, but not all",
+   "quote": "Excitingly, we observed that halicin was rapidly bactericidal against M. tuberculosis (Figure 3E, 3F) and had strong growth inhibitory activity against CRE and A. baumannii clinical isolates (Figure 3G, Table S3). While it remains to be experimentally elucidated, the lack of efficacy against P. aeruginosa may be explained by insufficient permeability to the cell membrane",
+   "page": "Results, Halicin is a broad-spectrum bactericidal antibiotic (these were multidrug-resistant samples from patients)"
+  },
+  {
+   "claim": "Actually: halicin already existed, as a possible diabetes drug, and was in the AI's top 99 (next paragraph: 'the prediction rank of halicin in our model (position 89)')",
+   "quote": "The compound that satisfied all of these criteria was the c-Jun N-terminal kinase inhibitor SU3327 (De et al., 2009; Jang et al., 2015) (renamed halicin), a preclinical nitrothiazole under investigation as a treatment for diabetes.",
+   "page": "Results, Initial model training and the identification of halicin"
+  },
+  {
+   "claim": "Left open: tested in lab dishes and mice, no tests in people",
+   "quote": "Halicin also effectively treated Clostridioides difficile and pan-resistant Acinetobacter baumannii infections in murine models.",
+   "page": "Summary (mouse tests: Results, Halicin displays efficacy in murine models of infection)"
+  }
+ ]
+}

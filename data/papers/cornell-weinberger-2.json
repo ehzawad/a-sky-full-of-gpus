@@ -1,0 +1,90 @@
+{
+ "key": "cornell-weinberger-2",
+ "headline": "One dial can stop an AI from sounding too sure",
+ "title": "On Calibration of Modern Neural Networks",
+ "authors_html": "Chuan Guo, Geoff Pleiss, Yu Sun and **Kilian Q. Weinberger**",
+ "venue": "ICML",
+ "year": 2017,
+ "citations": 17677,
+ "url": "https://proceedings.mlr.press/v70/guo17a.html",
+ "problem": "When a medical AI is in doubt, a doctor should step in. So the AI must be honest: of all the times it says \"80% sure,\" it should be right 8 times out of 10. In 2005, AIs called neural networks mostly passed this test. By 2017, they made fewer mistakes. But did they still know when to doubt?",
+ "idea": "The team found that newer networks tend to be too sure. One dial, a number called temperature, was often the best fix. Turn it up, and every answer comes with more doubt. The answers themselves stay the same. So the AI gets more honest, not more right.",
+ "steps": [
+  "Train the AI as usual, then freeze it.",
+  "Quiz it on examples it did not train on.",
+  "Turn the dial until the AI's doubt best fits its mistakes: \"80% sure\" means right about 8 times in 10."
+ ],
+ "found": [
+  {
+   "big": "16.53%",
+   "text": "average gap between how sure one photo AI was and how often it was right. Typical gap: 4 to 10%."
+  },
+  {
+   "big": "1.26%",
+   "text": "the same AI's gap once its dial was set."
+  },
+  {
+   "big": "27.83%",
+   "text": "of its answers wrong, before and after."
+  }
+ ],
+ "assume": "A more accurate AI also knows when it may be wrong.",
+ "actually": "Not in this test. A 2016 design beat one from 1998 at sorting photos, but it was far too sure. The old one was about as sure as it should be.",
+ "unknown": "why bigger, better networks grow too sure. The team saw a link, but could not claim a cause. The fix also assumes that new cases look like the old ones.",
+ "compute": "Not given for training. In 2017, setting the dial took a fraction of a second on most modern machines.",
+ "word": {
+  "term": "calibration",
+  "def": "matching how sure an AI says it is to how often it is right."
+ },
+ "caption": "The ten pills are ten answers: eight right, two wrong. The gold weight is how sure the AI says it is. As Chip turns the dial, the weight shrinks until the pans are level. The pills never change.",
+ "alt": "In an old pharmacy, Chip in a white coat turns a temperature dial on a giant brass scale, and a gold weight marked 80% sure shrinks until it balances a pile of ten pills, eight with check marks and two with crosses. A dashed outline shows the pan hanging lower before, with a bigger weight marked Too sure.",
+ "topic": "safety and fairness",
+ "scene": "PLACE: an old-time pharmacy with tall shelves of colored glass jars and warm lamps. BIG THING: a giant brass balance scale on the counter, filling over half of the frame. The right pan holds a tray of ten big pills, which are ten answers: eight green with a check mark, two red with a cross. The left pan holds one gold weight, how sure the AI says it is. Chip, in a white coat, turns a big dial on the post, marked like a thermometer, toward hot. The weight shrinks in puffs of steam. MUST BE TRUE: both pans are level now. A dashed outline shows the left pan hanging low before, with a bigger weight. The pills never change. LABELS: Temperature, Too sure, 80% sure, 8 of 10 right.",
+ "evidence": [
+  {
+   "claim": "Problem, step 3 and picture: what '80% sure' should mean. 80 out of 100 is the same as 8 out of 10",
+   "quote": "given 100 predictions, each with confidence of 0.8, we expect that 80 should be correctly classified.",
+   "page": 2
+  },
+  {
+   "claim": "Problem: in 2005 neural networks mostly passed this test (on yes-or-no questions); the newer ones are more accurate but too sure of themselves. The year of the paper is printed on page 1: 'PMLR 70, 2017'. The doctor is the paper's own example, page 1: 'in automated health care, control should be passed on to human doctors when the confidence of a disease diagnosis network is low'. Page 8 shows which way they miss: 'the uncalibrated ResNet tends to be overconfident in its predictions'",
+   "quote": "In 2005, Niculescu-Mizil & Caruana (2005) showed that neural networks typically produce well-calibrated probabilities on binary classification tasks. While neural networks today are undoubtedly more accurate than they were a decade ago, we discover with great surprise that modern neural networks are no longer well-calibrated.",
+   "page": 2
+  },
+  {
+   "claim": "Headline, idea, steps and picture: the dial is one number, T, 'called the temperature', which 'softens' every answer when it is turned above 1 (same page). The answers do not change: 'the parameter T does not change the maximum of the softmax function'. T is set on examples held out from training (pages 4 and 6), while the network stays fixed (page 4: 'All methods are post-processing steps'). Page 8: of the methods compared, it 'is often the most effective'. Step 3, same page: 'T is optimized with respect to NLL on the validation set'. NLL is a score that punishes sure but wrong answers, so the dial stops where doubt and mistakes fit best. Page 8, after the fix: 'Each of the bins are well calibrated'",
+   "quote": "In other words, temperature scaling does not affect the model’s accuracy.",
+   "page": 6
+  },
+  {
+   "claim": "Found: 16.53% belongs to one photo AI, a 110-layer ResNet that sorts tiny photos into 100 kinds (CIFAR-100). The number is its ECE, the average gap between confidence and accuracy, before the fix ('Uncalibrated' column of Table 1). It is the largest in that column but not in the paper: curves in Figure 2 on page 3 reach 20 to 24%, so the page does not call it the widest. The typical gap is on page 7: 'ECE typically between 4 to 10%'. The quote is the column for the picture tests",
+   "quote": "9.19% 4.3% 4.6% 4.12% 4.52% 3.28% 3.02% 16.53% 12.67% 15.0% 10.37% 4.85% 6.28% 5.48% 0.44%",
+   "page": 6
+  },
+  {
+   "claim": "Found: 1.26% for the same network after temperature scaling (Table 1, same row). The quote is the 'Temp. Scaling' column for the picture tests",
+   "quote": "1.85% 2.35% 0.83% 0.6% 0.54% 0.33% 0.93% 1.26% 0.96% 2.32% 1.18% 2.02% 1.99% 1.86% 0.17%",
+   "page": 6
+  },
+  {
+   "claim": "Found: 27.83% of the same network's answers were wrong, before and after (Table S2, row CIFAR-100, ResNet 110; the numbers in the quote stand in both the 'Uncalibrated' and the 'Temp. Scaling' column). The caption says: 'Error with temperature scaling is exactly the same as uncalibrated.'",
+   "quote": "6.21% 5.64% 6.96% 5.91% 15.57% 27.83% 24.91% 28.0% 26.45% 44.92%",
+   "page": 13
+  },
+  {
+   "claim": "Actually: Figure 1 on page 1 compares 'LeNet (1998)' and 'ResNet (2016)' on the same photos (CIFAR-100): 44.9% against 30.6% wrong",
+   "quote": "The average confidence of LeNet closely matches its accuracy, while the average confidence of the ResNet is substantially higher than its accuracy.",
+   "page": 2
+  },
+  {
+   "claim": "Left open: the cause. Page 3: 'Though we cannot claim causality, we find that increased model capacity and lack of regularization are closely related to model miscalibration.' New cases must look like the old ones, page 4: 'We assume that the training, validation, and test sets are drawn from the same distribution.'",
+   "quote": "It remains future work to understand why these trends affect calibration while improving accuracy.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: time to set the dial. The paper names no hardware and no training time for the networks. Its word 'modern' means 2017, the year printed on page 1",
+   "quote": "the optimal temperature can be found in 10 iterations, or a fraction of a second on most modern hardware.",
+   "page": 8
+  }
+ ]
+}

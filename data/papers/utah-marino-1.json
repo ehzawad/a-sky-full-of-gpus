@@ -1,0 +1,90 @@
+{
+ "key": "utah-marino-1",
+ "headline": "A photo quiz where looking is not enough",
+ "title": "OK-VQA: A Visual Question Answering Benchmark Requiring External Knowledge",
+ "authors_html": "**Kenneth Marino**, Mohammad Rastegari, Ali Farhadi and Roozbeh Mottaghi",
+ "venue": "CVPR",
+ "year": 2019,
+ "citations": 2019,
+ "url": "https://arxiv.org/abs/1906.00067",
+ "problem": "What color is the bowl? AIs of the time did well on photo questions like this. But people who went through 10,000 of them judged that a child of ten could answer over 78%. Few tests asked for facts that the photo does not show.",
+ "idea": "Make a quiz where every question needs a fact from outside the photo. You see a cow. Which liquid does this animal make? The photo does not say, so you must know it or look it up. OK in the title means outside knowledge.",
+ "steps": [
+  "Ask people to write photo questions that would fool a smart robot.",
+  "Keep only those that need outside facts. Drop overused answers. Of 86,700 questions, 14,055 stay.",
+  "Train strong AIs on 9,009 questions and test them on the rest. Repeat with help from Wikipedia."
+ ],
+ "found": [
+  {
+   "big": "72.41",
+   "text": "of 100 points: the best AI in a 2018 contest with the older, easier questions."
+  },
+  {
+   "big": "26.41",
+   "text": "of 100 points: the best AI the team tried on the new quiz, without outside help."
+  },
+  {
+   "big": "27.84",
+   "text": "of 100 points: the same AI with matching Wikipedia sentences. Only a small gain."
+  }
+ ],
+ "assume": "For a photo quiz, an AI only needs good eyes.",
+ "actually": "Giving the AI better eyes raised the score only from 23.64 to 26.41. The team thinks the hard part is finding the right facts and reasoning with them.",
+ "unknown": "where to find the missing facts. Most of these questions need knowledge from outside Wikipedia, such as common sense.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "visual question answering",
+  "def": "a task where an AI gets a photo and a question, and must answer in words."
+ },
+ "caption": "Two players get the same cow photo and the same question. The one that only looks says beef. Chip also looks it up and says milk. Two AIs in the paper really gave these answers.",
+ "alt": "On the stage of a TV quiz show hangs a giant photo of a cow under the question: Which liquid does it make? An orange robot with a huge magnifying glass says beef and gets a red cross. Chip points at a bottle of milk in a giant open book, says milk and gets a green check.",
+ "topic": "vision",
+ "scene": "Place: a crowded science fair in a big striped tent, with a foaming paper volcano and a model rocket behind. The ONE big thing: a giant framed photo of a cow in a bright green field, taller than everyone, filling half the frame. A girl in front holds up the question card. On the left, a small orange robot presses a huge magnifying glass against the cow and says Beef. On the right, Chip stands on a crate at an open book as big as a table, one finger on a line, and says Milk. True: both get the same photo and question, but only Chip has the book. No milk shows in the photo. Labels: Which liquid does it make?, Only looks, Looks it up, Beef, Milk.",
+ "evidence": [
+  {
+   "claim": "Problem: people went through 10,000 questions from one popular test, the VQA dataset (same page: 'For each question and image pair, an MTurk worker was asked how old someone would need to be to answer the question'), and by their judgment a child of ten could answer more than 78%. The sample question about the color of a bowl is on this page too",
+   "quote": "The analysis shows that more than 78% of the questions can be answered by people who are 10 years old or younger.",
+   "page": 3
+  },
+  {
+   "claim": "Idea, picture and caption: the cow question, with the real answers of two AIs, beef without Wikipedia and milk with it (the name: page 2, 'named Outside Knowledge VQA (OK-VQA), which includes only questions that require external resources for answering them')",
+   "quote": "Q: What type of liquid does this animal produce? GT Ans: milk MUTAN: beef MUTAN+AN: milk",
+   "page": 8
+  },
+  {
+   "claim": "Steps 1 and 2: people wrote questions to fool a 'smart robot' that 'should require some outside knowledge' (same page). Then the questions were 'manually filtered to get only questions requiring knowledge' from a pool of 86,700",
+   "quote": "From a pool of 86,700 questions, we filtered down to 34,921 questions.",
+   "page": 3
+  },
+  {
+   "claim": "Steps 2 and 3: overused answers were removed (same page: 'we removed questions if there were more than 5 instances of that answer as the most common answer'), and so were questions whose answers people did not agree on. That left 14,055 questions. The AIs train on 9,009 of them and are tested on the other 5,046. (Few such tests: Table 1 on this page lists two earlier ones that need outside facts, with 2,402 and 5,826 questions)",
+   "quote": "Performing this filtering brought us down to 9,009 questions in train and 5,046 questions in test for a total of 14,055 questions.",
+   "page": 4
+  },
+  {
+   "claim": "Found 1: 72.41 was the best 2018 contest score on the older VQA test",
+   "quote": "no method gets close to numbers on standard VQA dataset such as VQA [16] (where the best real open-ended result for the 2018 competition is 72.41).",
+   "page": 7
+  },
+  {
+   "claim": "Found 2 and 3: Table 2, first number column (whole quiz), rows Q-Only, MLP, ArticleNet, BAN, MUTAN, BAN + AN, MUTAN + AN and the two oracles. MUTAN is the best without Wikipedia, 26.41. With Wikipedia sentences (AN) it gets 27.84. The oracles are not real players: they peek at the right answer. Step 3, same page: the sentences are added 'During VQA training and testing', and the search words come from 'combining words from the question and words that are identified by pre-trained image and scene classifiers'",
+   "quote": "14.93 20.67 5.28 25.17 26.41 25.61 27.84 27.59 28.47",
+   "page": 6
+  },
+  {
+   "claim": "Actually: better picture readers helped little (Table 3 on this page: the AI scores 23.64 with the picture reader ResNet18, 24.74 with ResNet50 and 26.41 with ResNet152)",
+   "quote": "better image features do not hugely improve the results, suggesting the difficulty lies in the retrieving the relevant knowledge and reasoning required to answer the questions.",
+   "page": 7
+  },
+  {
+   "claim": "Left open: most questions need facts that are not in Wikipedia",
+   "quote": "It should be noted that the major portion of our dataset requires knowledge outside Wikipedia such as commonsense or visual knowledge.",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: the paper names no hardware and gives no hours. Its training section (Appendix D) only counts rounds: this quote, and 'The BAN models were trained for 200 epochs'",
+   "quote": "The MUTAN models as well as the MLP and Q-Only models were trained for 500 epochs.",
+   "page": 14
+  }
+ ]
+}

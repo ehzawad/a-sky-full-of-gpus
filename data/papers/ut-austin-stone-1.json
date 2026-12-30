@@ -1,0 +1,90 @@
+{
+ "key": "ut-austin-stone-1",
+ "headline": "130 chores to test a forgetful robot",
+ "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+ "authors_html": "Bo Liu, Yifeng Zhu, Chongkai Gao, **Peter Stone** and 3 others",
+ "venue": "NeurIPS Datasets and Benchmarks Track",
+ "year": 2023,
+ "citations": 3289,
+ "url": "https://arxiv.org/abs/2306.03310",
+ "problem": "Teach a robot to fetch juice from the fridge, then teach it other jobs. Now it may fail at the juice. Did it forget where the fridge is, or how to open the door? Its brain is like wet clay, and new lessons can squash old ones. The team saw no good way to measure what gets lost.",
+ "idea": "LIBERO is an exam of 130 simulated chores, like setting a bowl on a plate. One big set mixes everything. In three small sets, only one thing changes: the place, the object or the goal. So a failure there hints at what was forgotten.",
+ "steps": [
+  "Turn written notes on daily life into robot chores.",
+  "Have people steer the robot arm 50 times per chore.",
+  "Let the robot copy them, ten chores in a row. After each one, test the old ones again."
+ ],
+ "found": [
+  {
+   "big": "81",
+   "text": "fewer wins per 100 tries, on average, at bowl chores after plain training on newer ones."
+  },
+  {
+   "big": "7",
+   "text": "fewer, for one AI design, when part of the robot's brain was locked after each chore."
+  },
+  {
+   "big": "4 of 4",
+   "text": "chore sets where plain training, with no protection, learned new chores fastest."
+  }
+ ],
+ "assume": "A head start on other chores must help a robot.",
+ "actually": "Not the simple kind tested here. In all five setups, the robot did worse on ten longer chores if it had first practiced 90 shorter ones.",
+ "unknown": "whether this holds for real robot arms. Every chore here was done in a simulator.",
+ "compute": "One NVIDIA A100 or A40 GPU for each experiment. No training time is given.",
+ "word": {
+  "term": "catastrophic forgetting",
+  "def": "when learning a new task wipes out an old skill."
+ },
+ "caption": "One lump of clay stands for the robot's one brain. Shaping a new vase ruins the old bowl, which fails Chip's water test. Baked pots stay safe, but leave less soft clay for later.",
+ "alt": "In a pottery studio, a teal robot shapes a new vase from one big lump of clay while the old bowl in the same lump cracks and leaks the water that Chip pours in, and a baked mug and jar sit safe behind the padlocked door of a glowing kiln.",
+ "topic": "robots",
+ "scene": "A sunny pottery studio with shelves of bright plates, bowls and mugs. The ONE big thing is a potter's wheel with one huge lump of wet orange clay. Chip sits at the wheel and pulls a new mug up out of the lump. On the other side of the same lump, the bowl Chip made earlier sags and loses its shape. At the right, a glowing kiln holds two small baked pots behind a padlocked glass door. A checklist on the wall shows that old pieces get tested again. Must be true: there is only ONE lump for all lessons, the new shape damages the old one, and the baked pots stay perfect but have used up some clay. Labels: New skill, Old skill, Locked and safe, Test again.",
+ "evidence": [
+  {
+   "claim": "Problem: the juice example, and no good way to measure what gets lost. Left open: the whole study is a simulation, with no test on a real robot arm.",
+   "quote": "This could be due to forgetting the juice or fridge’s location (declarative knowledge) or how to open the fridge or grasp the juice (procedural knowledge). So far, we lack methods to systematically and quantitatively analyze this complex knowledge transfer. To bridge this research gap, this paper introduces a new simulation benchmark",
+   "page": 2
+  },
+  {
+   "claim": "Idea: 130 chores in a simulator, in four sets. Three small sets of 10 chores change only the place, the object or the goal. One big set of 100 mixes all three (caption of Figure 1 on the same page, topic T1 on page 3, and page 5).",
+   "quote": "LIBERO generates 130 language-conditioned robot manipulation tasks inspired by human activities [22] and, grouped into four suites. The four task suites are designed to examine distribution shifts in the object types, the spatial arrangement of objects, the task goals, or the mixture of the previous three",
+   "page": 2
+  },
+  {
+   "claim": "Step 1: the chores are made from written notes on people's everyday activities, taken from the Ego4D data set.",
+   "quote": "extract behavioral templates from language annotations of human activities and generate sampled tasks described in natural language based on such templates",
+   "page": 4
+  },
+  {
+   "claim": "Step 2: people steered the robot arm 50 times per chore, by remote control in the simulator. The robot then learns by copying these examples (behavioral cloning, same page).",
+   "quote": "50 trajectories of high-quality demonstrations for every single task in the generated task suites. The demonstrations are collected by human experts through teleoperation",
+   "page": 6
+  },
+  {
+   "claim": "Step 3: after each new chore, all the earlier ones are tested again. Ten chores in a row: page 5 says that LIBERO-Spatial, LIBERO-Object and LIBERO-Goal have 10 tasks each, and LIBERO-Long has 10.",
+   "quote": "the agent with the best checkpoint is then evaluated on all previously learned tasks, with 20 test rollout trajectories for each task.",
+   "page": 25
+  },
+  {
+   "claim": "81 and 7: Table 2, LIBERO-Spatial, column NBT. The four cells are the rows SeqL 0.81, ER 0.27, EWC 0.33 and PackNet 0.07. In that set every chore is to put a bowl on a plate (page 5). NBT is the average drop in success rate on earlier tasks after learning later ones (page 6, equation 3), on a scale from 0 to 1. So 0.81 means 81 fewer successes per 100 tries. SeqL is plain training on one chore after another (page 25). PackNet freezes part of the network after each task (page 20).",
+   "quote": "0.81 ± 0.01 0.27 ± 0.03 0.33 ± 0.01 0.07 ± 0.02",
+   "page": 8
+  },
+  {
+   "claim": "4 of 4: plain training on one chore after another (SeqL) has the best average FWT in all four sets of Table 2, ahead of the three protection methods. Higher FWT means that a new task is learned faster (page 6). Only the lead in LIBERO-Goal is marked as statistically significant.",
+   "quote": "shows the best FWT over all task suites. This is surprising since it indicates all lifelong learning algorithms we consider actually hurt forward transfer",
+   "page": 8
+  },
+  {
+   "claim": "Actually: five setups, a head start on 90 short chores, then the ten long chores of LIBERO-Long. Bars in Figure 5, with and without the head start: 0.04 and 0.08, 0.22 and 0.32, 0.10 and 0.25, 0.01 and 0.02, 0.17 and 0.25. Worse with it in all five. The text under Figure 5 says that this basic supervised pretraining can hurt, and page 10 adds that better pretraining techniques are needed.",
+   "quote": "five combinations of algorithms and policy architectures, when the underlying model is pretrained on the 90 short-horizion tasks in LIBERO-100 or learned from scratch.",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: one A100 or one A40 per experiment. No training time is given anywhere in the paper.",
+   "quote": "For all experiments, we use a single Nvidia A100 GPU or a single Nvidia A40 GPU (CUDA 11.7)",
+   "page": 18
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "virginia-hartvigsen-2",
+ "headline": "Bench the giant AI, and the forecast is just as good",
+ "title": "Are Language Models Actually Useful for Time Series Forecasting?",
+ "authors_html": "Mingtian Tan, Mike A. Merrill, Vinayak Gupta, Tim Althoff and **Thomas Hartvigsen**",
+ "venue": "NeurIPS",
+ "year": 2024,
+ "citations": 569,
+ "url": "https://arxiv.org/abs/2406.16964",
+ "problem": "How busy will the roads be tomorrow? How many people will have the flu next week? Forecasting programs guess such numbers from past ones. By 2024, some had a language model inside, the kind of AI behind chatbots. But did it help?",
+ "idea": "Each program is like a relay team. The first runner takes in past numbers. The star, a language model, runs the middle leg. The last delivers the forecast. Is the star needed? Leave it on the bench, or try a small newcomer, and race again.",
+ "steps": [
+  "Take three popular programs of this kind: Time-LLM, OneFitsAll and CALF.",
+  "Make three new versions of each: skip the language model, or swap in one of two tiny parts.",
+  "Train old and new on 13 sets of numbers. Score in two ways how close each forecast came to the truth."
+ ],
+ "found": [
+  {
+   "big": "26/26",
+   "text": "tests were lost by the original Time-LLM to at least one version without a language model."
+  },
+  {
+   "big": "19/26",
+   "text": "tests were lost in the same way by OneFitsAll, the closest race. CALF lost 22."
+  },
+  {
+   "big": "3,003",
+   "text": "minutes (50 hours) to train Time-LLM on past weather. No language model: about 2 minutes."
+  }
+ ],
+ "assume": "An AI that has read so much must forecast better.",
+ "actually": "The reading hardly helped. One language model was wiped clean and trained from scratch. It came first in 8 of 16 tests, the original in 3, a third version in 5.",
+ "unknown": "whether language models help with other jobs, such as answering questions about the numbers.",
+ "compute": "An NVIDIA A100 GPU for Time-LLM and an RTX A6000 for the rest, on University of Virginia computers.",
+ "word": {
+  "term": "ablation",
+  "def": "removing a part to see if it matters."
+ },
+ "caption": "The star runner is the language model: huge, famous and slow. Here it sits on the bench. The first runner hands the past numbers straight to Chip, who brings home the forecast.",
+ "alt": "In a stadium at night, a giant robot in a gold star jersey, with a tower of books on its back, sits on a sagging bench. A small orange runner, trailing a paper tape of past numbers, hands the baton straight to Chip, who sprints toward an arch marked Forecast.",
+ "topic": "graphs and data",
+ "scene": "PLACE: a relay race track at dusk under stadium lights, with a cheering crowd behind. BIG THING: the star runner, a giant robot in a gold jersey with a tower of books strapped to its back. It sits on a bench that sags under the weight and fills the left half of the frame. In front of it, a small runner passes a baton printed with a row of numbers. Chip, in a running shirt, grabs it at full speed and heads for the finish arch on the right. TRUE: the baton goes straight from the first runner to Chip and skips the star. The star is fit and ready, just not needed. LABELS: Star: language model. On the bench. Past numbers. Forecast. Training with the star: 3,003 minutes.",
+ "evidence": [
+  {
+   "claim": "Problem: it was not clear how much language models help. The three forecasters tested came out between December 2023 and May 2024 (page 3)",
+   "quote": "direct connections between language modeling and time series forecasting remain largely undefined. So to what extent is language modeling really beneficial for traditional time series tasks?",
+   "page": 1
+  },
+  {
+   "claim": "Idea and Step 2: skip the language model and pass the numbers straight to the last part. The other two versions replace it with 'a single randomly-initialized multi-head attention layer' or 'a single randomly-initialized transformer block' (same page)",
+   "quote": "We remove the language model entirely, instead passing the input tokens directly to the reference method’s final layer.",
+   "page": 4
+  },
+  {
+   "claim": "Steps 1 and 3: three forecasters, named on page 3, and 13 sets of numbers. Page 4 lists road traffic, weekly flu-like illness and weather among them. Page 5 says that two scores, MAE and MSE, compare predicted with true values",
+   "quote": "We then ablate three top-tier methods on thirteen standard datasets",
+   "page": 2
+  },
+  {
+   "claim": "Headline, Found 1 and Found 2: how often the best score went to one of the three versions without the language model. 26 tests are 13 sets of numbers scored in two ways. Table 3 on page 6 splits the 26 wins over Time-LLM into 12, 2 and 12, so no single version won them all. The team ran the original programs again itself. The table also prints scores from the original papers, and for Time-LLM some of those are better than any score of the new versions",
+   "quote": "ablations out perform Time-LLM methods in 26/26 cases, CALF in 22/26 cases, and OneFitsAll in 19/26 cases",
+   "page": 5
+  },
+  {
+   "claim": "Found 3: training minutes on the weather records. 3,003 minutes are 50 hours. The three versions without the language model took 1.91, 2.22 and 2.38 minutes (Table 4, page 7)",
+   "quote": "takes 3003 minutes to train on the Weather dataset whereas ablation methods have only 0.245 M parameters and take 2.17 minutes on average",
+   "page": 6
+  },
+  {
+   "claim": "Actually: the original (Pretraining + Finetune) was best 3 times, the wiped and retrained one (Random Initialization + Finetune) 8 times. A third version, which kept its reading but got no training on the numbers, was best 5 times and a fourth never. Eight sets of numbers, scored in two ways, make 16 tests",
+   "quote": "the \"Pretraining + Finetune\" method performed the best 3 times, while \"Random Initialization + Finetune\" achieved this 8 times. This indicates that language knowledge offers very limited help for forecasting.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: other jobs were not tested. The next item on this page adds that the test sets all have 'even time-intervals', unlike payment records or online purchases",
+   "quote": "this ability should be evaluated across other downstream tasks as well, such as time-series classification and question-answering",
+   "page": 14
+  },
+  {
+   "claim": "Computer used: the GPUs",
+   "quote": "For Time-LLM [15], applying LlaMA-7B [34], we use NVIDIA A100 GPU with 80GB memory. For other methods [50, 22], applying GPT-2 [29], we use NVIDIA RTX A6000 GPU with 48GB memory.",
+   "page": 14
+  },
+  {
+   "claim": "Computer used: the work ran on University of Virginia computers",
+   "quote": "We thank the University of Virginia’s Research Computing team for maintaining the excellent high-performance computing resources that allowed us to conduct this research.",
+   "page": 10
+  }
+ ]
+}

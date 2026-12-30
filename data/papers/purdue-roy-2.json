@@ -1,0 +1,90 @@
+{
+ "key": "purdue-roy-2",
+ "headline": "A brain-like AI with tuned leaks needs just 5 looks",
+ "title": "DIET-SNN: A Low-Latency Spiking Neural Network With Direct Input Encoding and Leakage and Threshold Optimization",
+ "authors_html": "Nitin Rathi and **Kaushik Roy**",
+ "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+ "year": 2021,
+ "citations": 631,
+ "url": "https://arxiv.org/abs/2008.03658",
+ "problem": "AI drains batteries, and spiking AI could help. Like brain cells, its cells send short pulses, and without a pulse there is no math to do. The catch was speed. A photo went in as random pulses, so naming it often took hundreds of looks.",
+ "idea": "Show it the true photo, and let its first layer learn to make the pulses. Training also tunes two settings that were usually set in advance: how full a cell must get before it fires, and how fast it leaks. A good leak drains stray signals before they cause a useless pulse.",
+ "steps": [
+  "Turn a trained network into a spiking copy.",
+  "Show the copy the same photo five times.",
+  "Nudge its knobs, the two settings included, to make its answer less wrong. Repeat with many photos."
+ ],
+ "found": [
+  {
+   "big": "69%",
+   "text": "of test photos named right after 5 looks. The ordinary network got 70.08%."
+  },
+  {
+   "big": "2,500",
+   "text": "looks in the slowest network compared, by Roy and others in 2019. It got 69.96%."
+  },
+  {
+   "big": "12×",
+   "text": "less energy for the math than the ordinary network, by the team's estimate."
+  }
+ ],
+ "assume": "A leaky cell forgets, so a leak can only do harm.",
+ "actually": "Here it helped. In one test, the true photo and tuned rims cut the looks from 150 to 15. Tuned leaks cut them to 5, with fewer pulses and about the same score.",
+ "unknown": "the energy it takes to fetch data from memory. The estimate leaves it out, and every look needs extra trips.",
+ "compute": "The paper names no GPU. It says training spiking networks takes several days, even on fast GPUs.",
+ "word": {
+  "term": "time step",
+  "def": "one quick look at the photo. In it, each cell fires once or stays quiet."
+ },
+ "caption": "Each pool is a layer of the AI. All five waves bring the same photo. A pool spills into the next only when water tops its rim. A small leak drains it between waves. Chip tunes each rim and leak.",
+ "alt": "A sunny rocky shore, cut open at the front. Five numbered waves, each with the same photo of a fox, roll toward four tide pools set like steps. Water runs over the stones on each rim into the next pool, and thin leaks drain into the sand. Chip floats in the third pool, sets a stone on its rim and holds the chain of its drain plug. At the end, a crab says: It is a fox!",
+ "topic": "systems",
+ "scene": "Place: a rocky shore on a bright morning, with starfish, crabs and shells. The ONE big thing: four large tide pools in the rock, set like steps, from a ledge by the sea at the left down to the sand at the right. Five waves, numbered 1 to 5, roll in. The same photo of a fox rides on each. Water that tops a pool's stone rim spills into the next pool. A thin trickle leaks out through a crack and sinks into the sand. Chip, in rubber boots, kneels at the third pool, sets a stone on its rim and holds a cork at its leak. Must be true: leaked water never feeds the next pool. Lower pools spill less. Labels: 5 waves, Rim, Leak, It is a fox!",
+ "evidence": [
+  {
+   "claim": "Problem: AI costs a lot of energy, which matters for things that run on batteries. Without pulses there is no math to do (page 6: 'in the absence of spikes, there are no computations')",
+   "quote": "The tremendous energy costs and the demand for edge intelligence on battery-powered devices have shifted the focus on exploring lightweight energy-efficient inference models for machine intelligence.",
+   "page": 1
+  },
+  {
+   "claim": "Problem and idea: spiking networks were slow, because of how photos were fed in and how the settings were chosen. Page 2: photos became random pulses, the leak was fixed, and firing levels were fixed or 'selected based on some heuristics', so both were set in advance. Page 3: the best networks of the time took 100 to 2,000 looks (time steps)",
+   "quote": "The state-of-the-art SNNs suffer from high inference latency, resulting from inefficient input encoding, and sub-optimal settings of the neuron parameters (firing threshold, and membrane leak).",
+   "page": 1
+  },
+  {
+   "claim": "Idea, step 2 and caption: at every look the network gets the real brightness of the photo. Page 2: 'We train the first convolutional layer to act as the spike-generator'. New word, page 2: at each time step a cell either fires or stays inactive",
+   "quote": "The pixel intensities of an image are applied directly to the input layer of the SNN at each timestep",
+   "page": 4
+  },
+  {
+   "claim": "Idea, steps 1 and 3, and picture: an ordinary network is trained and converted, then training tunes its knobs (weights), the leak and the firing level so that the error shrinks. Page 2 calls the leak 'an additional knob'. Page 5: all cells of a layer share one leak and one firing level. Page 1: the leak 'attenuates irrelevant inputs'. Page 8: leak and firing level together 'suppress unnecessary firing activities'. Page 7: deeper layers leak more and have a higher firing level, so they spike less",
+   "quote": "the converted SNN is trained with error-backpropagation to optimize the weights, the membrane leak, and the firing thresholds of each layer",
+   "page": 6
+  },
+  {
+   "claim": "Found: 69% of ImageNet photos right with 5 looks, and 12 times less energy for the math than the ordinary network of the same shape. Table 1 (page 5), VGG16: ordinary 70.08%, DIET-SNN 69.00%. Table 3 (page 7): the ratio is 11.7, estimated from the cost of one add and one multiply and add",
+   "quote": "We achieve top-1 accuracy of 69% with 5 timesteps (inference latency) on the ImageNet dataset with 12× less compute energy than an equivalent standard ANN.",
+   "page": 1
+  },
+  {
+   "claim": "Found: the slowest network compared, by Sengupta, Roy and others in 2019, took 2,500 looks and got 69.96% on the same photos. Table 2 (page 6), ImageNet, first row: Sengupta et al. (2019), VGG16, 69.96%, 2500. The others listed there took 10 to 768",
+   "quote": "high inference accuracy at the cost of high inference latency (2000 − 2500 timesteps) (Sengupta et al., 2019)",
+   "page": 3
+  },
+  {
+   "claim": "Headline and Actually: a test on CIFAR10 photos with VGG16 (Figure 3). 'The network with Poisson input encoding required 150 timesteps', meaning random pulses. The true photo cut that to 25, then 'the addition of threshold optimization reduces the latency (spike-rate) to 15 timesteps (1.47)'. These are the true photo and the tuned rims. Tuned leaks came last and cut it to 5. The four scores were 92.10%, 92.41%, 92.37% and 92.70%, and in the last step pulses per cell fell from 1.47 to 0.39",
+   "quote": "Finally, the addition of the leak parameter reduces the latency (spike-rate) to 5 timesteps (0.39). The leak and threshold together eliminate the excess membrane potential and suppress unnecessary firing activities that improve the latency and the spike-rate.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: the energy for moving data to and from memory is not in the estimate, and every look needs extra trips to memory",
+   "quote": "We did not consider the data movement cost in our evaluation as it is dependent on the system architecture and the underlying hardware implementation. Although we would like to mention that in SNN the membrane potentials have to be fetched at every timestep, in addition to the weights and activations.",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: no GPU type, number or hours are given for the team's own training. The paper only makes this general remark",
+   "quote": "The training of SNNs is still a cause of concern for energy-efficiency because it requires several days, even on high-performance GPUs.",
+   "page": 7
+  }
+ ]
+}

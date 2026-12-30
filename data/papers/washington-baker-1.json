@@ -1,0 +1,90 @@
+{
+ "key": "washington-baker-1",
+ "headline": "Three crews swap notes to guess a protein's shape",
+ "title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+ "authors_html": "Minkyung Baek, Frank DiMaio, Ivan Anishchenko, **David Baker** and 28 others",
+ "venue": "Science",
+ "year": 2021,
+ "citations": 6368,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612213/",
+ "problem": "Proteins are tiny chains. Each folds into a shape that hints at its job. Guessing the shape was an old, hard puzzle. In 2020 a company's AI, AlphaFold2, did very well, but its full method was not out yet. Could a university do it too?",
+ "idea": "The team's AI, RoseTTAFold, works on three views of a protein at once: a row of letters for its parts, a flat map of which parts sit close, and a 3D shape. Picture a fire station with a crew on each floor. Notes keep going up and down, so a clue on one floor helps the others.",
+ "steps": [
+  "Find similar proteins and line up their letters. Parts that change together often sit close together.",
+  "Crews improve their views and keep swapping notes.",
+  "Do it piece by piece, blend, then build the final shape."
+ ],
+ "found": [
+  {
+   "big": "69",
+   "text": "proteins in a test with hidden answers. On average the AI beat all other online tools."
+  },
+  {
+   "big": "4 of 4",
+   "text": "stuck X-ray studies of proteins were solved once the AI gave them a good first guess."
+  },
+  {
+   "big": "30 min",
+   "text": "or so to guess how proteins join up. About a third of 68 test pairs came very close."
+  }
+ ],
+ "assume": "The 3D shape is the final step, so it can wait.",
+ "actually": "A rough 3D shape helps along the way. Trained on the same proteins, an AI with a 3D crew beat one without.",
+ "unknown": "why it was still less accurate than AlphaFold2. Limited hardware was one suspect, but not the only one.",
+ "compute": "Training took eight V100 GPUs about four weeks. A smaller protein then took roughly a 1.5-hour search and 10 minutes on one GPU.",
+ "word": {
+  "term": "protein",
+  "def": "a chain of small parts that folds up to do a job in a living thing."
+ },
+ "caption": "The fire hose is the protein. One crew reads its letters, one maps which parts sit close, one builds the 3D shape. Chip's note says orange touches blue: a clue that helps every floor.",
+ "alt": "A red fire station cut open to show three floors. The crews study the same rainbow-colored hose: on top as a row of letters, in the middle as a square map of tiles with a bright diagonal, below as a coiled 3D shape. Chip slides down the pole with a note, while a basket on a rope carries other notes up.",
+ "topic": "health and biology",
+ "scene": "Place: a red fire station on a sunny morning, cut open to show three floors. The ONE big thing is a long fire hose in rainbow colors, the same hose on every floor. Top floor: it lies straight, with a letter on each stretch. Middle floor: a crew lays tiles on a square map, bright where two parts of the hose sit close. Ground floor, beside the fire engine: a crew coils the hose into a 3D shape. Chip slides down the pole with a note, while a basket on a rope carries another note up. Must be true: notes go both ways, all crews work at once, and the map is mirrored along a bright diagonal. Labels: Letters. Map. 3D shape. Notes go both ways. One protein.",
+ "evidence": [
+  {
+   "claim": "Problem: a long-standing puzzle; DeepMind's AI did remarkably well at the 2020 contest called CASP14 (year: reference 2, page 5); its method was not yet published when this team built its own. Page 1 asks 'whether such accuracy could be achieved outside of' a leading company",
+   "quote": "In the absence of a published method, we experimented with a wide variety of approaches for passing information between different parts of the networks",
+   "page": 2
+  },
+  {
+   "claim": "Idea, headline and step 2: three views at once (letters, flat map of distances, 3D shape), with information going both ways. Step 3 is on the same page: 'we combined and averaged the 1D features and 2D distance and orientation predictions produced for each of the crops', and only then is the final 3D structure built",
+   "quote": "information flows back and forth between the 1D amino acid sequence information, the 2D distance map, and the 3D coordinates",
+   "page": 2
+  },
+  {
+   "claim": "Step 1: parts of the chain that change together across similar proteins are more likely to touch (official supplement, its page 3, printed page 23). The search for similar proteins is on page 19: 'It first iteratively searches homologous'",
+   "quote": "if the aggregated features have sharp distributions (indicating correlated mutations), they will have a higher chance of interacting directly",
+   "page": 16
+  },
+  {
+   "claim": "69 test proteins, predicted before their shapes were public. Same page: the CAMEO test checks 'structure prediction servers blindly on protein structures as they are submitted to the PDB'. Best average score in Fig. 1C, page 9. AlphaFold2 is not in that chart",
+   "quote": "over the 69 medium and hard targets released during this time (May 15th, 2021 ~ June 19th, 2021), it outperformed all other servers evaluated in the experiment",
+   "page": 3
+  },
+  {
+   "claim": "4 of 4 X-ray puzzles solved. The same page says that four datasets 'had eluded solution by MR using models available in the PDB', the public library of known shapes",
+   "quote": "In all four cases, the predicted models had sufficient structural similarity to the true structures that led to successful MR solutions",
+   "page": 3
+  },
+  {
+   "claim": "About 30 minutes to predict how proteins join up. Same page: 'two or more sequences (and possible templates for these) can be input' and 'in many cases, the resulting models were very close to the actual structures [TM-score (33) > 0.8]'. About a third: in the supplement's Table S4 (pages 47 and 48), 24 of the 68 test pairs score above 0.8, the paper's own mark for 'very close'",
+   "quote": "complex models are generated from sequence information in ~30 min on a 24G TITAN RTX GPU",
+   "page": 4
+  },
+  {
+   "claim": "Actually: with the same training proteins, three tracks beat two. The supplement (page 18 of paper.txt) adds that adding the 3D part only at the end, on top of two tracks, 'was not as good as the 3track end-to-end model'",
+   "quote": "The improved performance of the three-track models over the two-track model with identical training sets",
+   "page": 2
+  },
+  {
+   "claim": "Left open: still behind AlphaFold2, and hardware was one of several possible reasons",
+   "quote": "The performance of the three-track model on the CASP14 targets was still not as good as AlphaFold2 (Fig. 1B). This could reflect hardware limitations that limited the size of the models we could explore, alternative architectures or loss formulations, or more intensive use of the network for inference.",
+   "page": 2
+  },
+  {
+   "claim": "Computer used: eight V100 GPUs, about four weeks (official supplement, its page 5, printed page 25). One smaller protein, page 2: 'following sequence and template search (~1.5 hours), the end-to-end version of RoseTTAFold requires ~10 min on an RTX2080 GPU to generate backbone coordinates for proteins with less than 400 residues'",
+   "quote": "Using eight 32GB V100 GPUs, it took about four weeks to train the model up to 200 epochs",
+   "page": 18
+  }
+ ]
+}

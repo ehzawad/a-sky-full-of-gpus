@@ -1,0 +1,90 @@
+{
+ "key": "chicago-li-2",
+ "headline": "Give every phone its own AI, cut from one pattern",
+ "title": "Ditto: Fair and Robust Federated Learning Through Personalization",
+ "authors_html": "**Tian Li**, Shengyuan Hu, Ahmad Beirami and Virginia Smith",
+ "venue": "International Conference on Machine Learning (ICML)",
+ "year": 2021,
+ "citations": 2053,
+ "url": "https://proceedings.mlr.press/v139/li21h.html",
+ "problem": "One size rarely fits all. When many devices, such as phones, train one shared AI, it may suit some owners and fail others. A few cheaters can also spoil it by sending in harmful changes. And fixing one problem can make the other worse.",
+ "idea": "The method, Ditto, trains one shared AI plus a personal AI for each phone. Like a coat, the personal one is fitted to its owner's data, yet kept close to the shared pattern. If cheaters spoil the pattern, the coat can follow it less.",
+ "steps": [
+  "Hand the shared AI to a few phones, picked at random.",
+  "On each phone, train a copy of it, plus a personal AI kept close to the shared one.",
+  "Send back only the copy's changes, to be averaged. The personal AI stays on the phone."
+ ],
+ "found": [
+  {
+   "big": "90.2%",
+   "text": "of clothing pictures named right by Ditto in a strong poisoning attack by 1 in 5 phones."
+  },
+  {
+   "big": "55.1%",
+   "text": "for one shared AI with no defense in that attack. Phones that trained alone got 87.4%."
+  },
+  {
+   "big": "6%",
+   "text": "on average, 6 more right in 100 than the best rival defense. Rivals won some tests."
+  }
+ ],
+ "assume": "Giving everyone the same AI is the fairest choice.",
+ "actually": "Ditto's personal AIs were fairer here. With no cheaters, they got 94.3% of clothing pictures right. One shared AI got 91.1%, with bigger gaps between phones.",
+ "unknown": "whether it stops sneakier attacks, such as a secret trigger hidden in the AI. The tests also assumed that each phone knows if an attack is strong.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "poisoning attack",
+  "def": "feeding an AI bad data or harmful changes on purpose, to spoil it while it learns."
+ },
+ "caption": "The paper pattern is the shared AI, and each coat is one phone's personal AI. A cheater has scribbled on the pattern. But Chip fits each coat to its owner, so the harm stays small.",
+ "alt": "In a tailor’s shop, Chip measures the blue coat of a wide phone. A tall phone and a tiny phone wear the same design in their own sizes. Behind them hangs a huge paper pattern with a red scribble on one sleeve, and a masked phone with a red marker sneaks out of the door.",
+ "topic": "safety and fairness",
+ "scene": "Place: a cozy tailor's shop, seen close up, with rolls of bright cloth, spools and buttons around. The ONE big thing: a huge paper pattern of a coat that hangs from the ceiling and fills half of the frame. A thick red scribble spoils one sleeve. In front stand three phones on short legs: one tall, one wide, one tiny. Each wears a coat of the same design in its own size. Chip, with a tape measure around the neck, pins the wide phone's coat. A sneaky fourth phone tiptoes away with a red marker. Must be true: all coats come from the one pattern, each fits its owner, and of the scribble only one small red stitch shows on a coat. Labels: 'Shared pattern', 'Cheater', 'Same design, my size'.",
+ "evidence": [
+  {
+   "claim": "90.2% of clothing pictures right with Ditto when 20% of the devices attack by model replacement, called a strong attack (Table 1, Fashion, column A3 20%). Scores are averages over the honest devices. Fashion MNIST is a public set of small clothing pictures; page 27 lists it as image data with 10 classes",
+   "quote": ".943 (.06) .944 (.07) .937 (.07) .907 (.10) .938 (.07) .930 (.08) .913 (.09) .921 (.09) .902 (.09) .873 (.11)",
+   "page": 8
+  },
+  {
+   "claim": "55.1% with one shared AI and no defense (row global) and 87.4% when each device trained alone (row local), in the same test: Table 1, Fashion, column A3 20%. The words \"no defense\" matter: six of the seven shared AIs with a defense scored .829 to .904 in this test, the best being FedMGDA+ (Table 9, page 31). The first cell of the global row, .911 (.08), is its score with no cheaters",
+   "quote": "global .911 (.08) .897 (.08) .855 (.10) .753 (.13) .900 (.08) .882 (.09) .857 (.10) .753 (.10) .551 (.13) .275 (.12) local .876 (.10) .874 (.10) .876 (.11) .879 (.10) .874 (.10) .876 (.11) .879 (.10) .877 (.10) .874 (.10) .876 (.11)",
+   "page": 8
+  },
+  {
+   "claim": "6% average gain over the strongest other defense, in absolute accuracy, so 6 more right answers in every 100 (page 30 repeats it as '6% absolute accuracy improvement'). Recomputed from Tables 5, 7, 8, 9, 11 and 12: Ditto averages 70.8% over all 45 tests with cheaters, the best rival defense (FedMGDA+) 64.2%. Rivals won some tests: the best defense beat Ditto in 16 of the 45, among them the attack behind the 90.2%, and page 7 speaks of 'scenarios where a robust baseline outperforms Ditto'",
+   "quote": "On average across all datasets and attacks, Ditto results in ∼6% absolute accuracy improvement compared with the strongest robust baseline",
+   "page": 7
+  },
+  {
+   "claim": "The problem: with one shared AI, the fixes work against each other. Page 1 adds that defenses against attacks may filter out rare but useful updates, causing unfairness",
+   "quote": "current fairness approaches can render FL systems highly susceptible to training time attacks from malicious devices.",
+   "page": 1
+  },
+  {
+   "claim": "The big idea: a personal model kept close to the shared one. Page 4 also says that a smaller lambda lets it move away from a spoiled shared model",
+   "quote": "we incorporate a regularization term that encourages the personalized models to be close to the optimal global model.",
+   "page": 4
+  },
+  {
+   "claim": "How it works: Algorithm 1 on page 5 has these steps. Only the shared copy's changes are sent, so nothing extra leaves the device",
+   "quote": "Ditto communicates the same information over the network as typical FL solvers for the global objective",
+   "page": 5
+  },
+  {
+   "claim": "Actually: one shared model can serve devices unevenly. With no cheaters, Table 1 (Fashion, clean) gives .911 (.08) for one shared model and .943 (.06) for Ditto. The number in brackets is the spread between devices, which the paper uses to measure fairness. Phones that trained alone were not fairer, with .876 (.10), so the page names Ditto's personal AIs",
+   "quote": "it is possible that the performance of a model will vary significantly across the devices.",
+   "page": 2
+  },
+  {
+   "claim": "Left open: devices were assumed to know if an attack is strong. Page 9 lists other attacks, such as backdoor attacks (a secret trigger hidden in the AI), as future study",
+   "quote": "We further assume the devices can make a binary decision on whether the attack is strong or not.",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: no hardware and no training time are named anywhere, appendix and published supplement included (searched for GPU, TPU, CPU, NVIDIA, hours, days). The closest the paper comes is the number of training rounds",
+   "quote": "For every dataset, we first run FedAvg on clean data to determine the number of communication rounds. Then we run the same number of rounds for all attacks on that dataset.",
+   "page": 30
+  }
+ ]
+}

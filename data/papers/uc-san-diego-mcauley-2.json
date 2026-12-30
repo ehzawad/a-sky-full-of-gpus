@@ -1,0 +1,86 @@
+{
+ "key": "uc-san-diego-mcauley-2",
+ "headline": "An AI builds a town where sneakers live near jeans",
+ "title": "Image-Based Recommendations on Styles and Substitutes",
+ "authors_html": "**Julian McAuley**, Christopher Targett, Qinfeng Shi and Anton van den Hengel",
+ "venue": "ACM Conference on Research and Development in Information Retrieval (SIGIR)",
+ "year": 2015,
+ "citations": 3330,
+ "url": "https://arxiv.org/abs/1506.04757",
+ "problem": "You can see at a glance that a shirt goes with a pair of jeans. How could a computer learn that? Labeling pairs by hand is a huge job. And in 2015, shopping sites mostly went by past sales and reviews, so a brand-new item was hard to suggest.",
+ "idea": "Let shoppers be the teachers. The team gathered 180 million links between Amazon products, such as “also viewed” and “bought together.” From these links and the photos, a program learned to build a town of style. Linked things are neighbors there, even if they look nothing alike.",
+ "steps": [
+  "Turn each photo into 4,096 numbers that describe it.",
+  "Pull linked things together. Push random pairs apart.",
+  "Pick a shoe. Add the nearest pants, top and bag."
+ ],
+ "found": [
+  {
+   "big": "92.5%",
+   "text": "right at telling which clothes were bought together. Pairing look-alikes got 78.3%."
+  },
+  {
+   "big": "12",
+   "text": "of 17 TV makeovers beat the old outfit on the program's match score. A small test."
+  }
+ ],
+ "assume": "You cannot judge a book by its cover.",
+ "actually": "You can, a little. Shown only two covers, the program guessed if shoppers bought both books. It was right about 70% of the time. A coin flip gets 50%. Comics and romance novels each have their own look.",
+ "unknown": "how often people would agree with its taste. It was graded on Amazon's links, and some, like hammers with nails, have nothing to do with looks.",
+ "compute": "No GPU is named. The largest job, books, took about one day on a computer with 12 cores (workers).",
+ "word": {
+  "term": "embedding",
+  "def": "a list of numbers that works like an address. Related things live nearby."
+ },
+ "caption": "Things that go together are neighbors here. A rope means that shoppers bought both. So Chip's crane sets the sneaker beside the jeans. The high heel lives across the river, near the handbag.",
+ "alt": "On a sunny building site, Chip works a tall yellow crane that lowers a sneaker as big as a house beside giant jeans, a T-shirt and a watch, while a giant high heel and a handbag stand together across a river.",
+ "topic": "vision",
+ "scene": "Place: a sunny construction site on a green plain, seen from slightly above. The ONE big thing: a tall yellow crane lowers a giant sneaker, as big as a house, onto an empty lot. Around the lot, giant blue jeans, a T-shirt and a wristwatch stand like buildings. Ropes tie the sneaker to all three. Chip sits in the crane's cabin, works the levers and looks at a photo of the sneaker. Across a river, a second neighborhood has a giant high heel and a handbag, roped to each other. Tiny workers in hard hats show the scale. Must be true: roped things stand close, neighbors do not look alike, and no rope crosses the river. Labels: 'Style Town', 'Bought together', 'Empty lot', 'Other side of town'.",
+ "evidence": [
+  {
+   "claim": "Problem: such systems went by reviews and past purchases. Page 2: new products without reviews 'are thus invisible to the recommender system'. Page 1: 'Creating a labeled dataset is particularly onerous when modeling pairwise distances'",
+   "quote": "typically built by analysing meta-data, reviews, and previous purchasing patterns.",
+   "page": 1
+  },
+  {
+   "claim": "Idea: over 180 million links between almost 6 million Amazon products. Table 1, page 3, gives 180,827,502 links and 5,933,184 items. Page 2 lists four kinds of link. The first is users 'who viewed X also viewed Y', the last is users who bought 'X and Y simultaneously'",
+   "quote": "over 180 million relationships between a pool of almost 6 mil",
+   "page": 2
+  },
+  {
+   "claim": "Idea and headline: linked things end up close even if they look different. Figure 4, page 7, shows a sneaker, jeans, a T-shirt, shorts and a watch from one style group. Its caption calls them 'widely separated members', so the headline says near, not next to. Page 6: 'the learned model has reference to the object images only'",
+   "quote": "fall close to each other despite being visually dissimilar",
+   "page": 4
+  },
+  {
+   "claim": "Steps 1 and 2: 4,096 numbers per photo. The program then raises the chance of a link for real pairs and lowers it for random pairs (page 5: 'we randomly select a negative set')",
+   "quote": "results in a feature vector of length F = 4096.",
+   "page": 5
+  },
+  {
+   "claim": "Step 3: from one item to an outfit. Page 8: an outfit is 'a combination of pants, a top, shoes, and an accessory', and the program picks 'the minimum distance according to our measure'. In Figure 8 the accessory is often a bag, such as a handbag picked for a high heel. The paper calls the results 'apparently reasonable', so the step does not say that they suit",
+   "quote": "given a query item our goal is simply to select items from each of these categories that are most likely to be connected based on their visual style.",
+   "page": 8
+  },
+  {
+   "claim": "Found: 92.5% for clothes, shoes and jewelry bought together (Table 4, 'bought together', K = 100). The three cells are the look-alike method, K = 10 and K = 100. The look-alike method, a weighted nearest neighbor, got 78.3%. Page 4: it can only model the 'visual similarity between objects'. Page 6: 'the performance of a random classifier is 50% for all experiments'",
+   "quote": "78.3% 89.7% 92.5%",
+   "page": 11
+  },
+  {
+   "claim": "Found: 12 of 17 makeovers from the TV show What Not to Wear scored higher. Page 9 calls this an '(albeit small) validation'",
+   "quote": "made-over outfits have a higher log likelihood in 12 of the 17 cases we observed",
+   "page": 8
+  },
+  {
+   "claim": "Actually: about 70% for books, from covers alone. Table 4, page 11, K = 100: 71.2% for 'also bought' and 68.6% for 'bought together'. Page 8: 'children’s books, self-help books, romance novels, and comics (for example) all seem to have characteristic visual features'",
+   "quote": "it is somewhat surprising that an accuracy of even 70% can be achieved when predicting book co-purchases.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: no record of what people really like together, so the test used Amazon's links. Page 2 on links that have nothing to do with looks: 'People co-purchase hammers and nails due to their' 'functions, for example, not their appearances'. Computer used, page 5: training on books 'required around one day on a 12 core machine'. No GPU is mentioned",
+   "quote": "We have no ground truth relating the true human visual preference for pairs of objects",
+   "page": 6
+  }
+ ]
+}

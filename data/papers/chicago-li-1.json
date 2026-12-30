@@ -1,0 +1,86 @@
+{
+ "key": "chicago-li-1",
+ "headline": "Let slow phones help train AI, on a stretchy rope",
+ "title": "Federated Optimization in Heterogeneous Networks",
+ "authors_html": "**Tian Li**, Anit Kumar Sahu, Manzil Zaheer, Maziar Sanjabi, Ameet Talwalkar and Virginia Smith",
+ "venue": "Conference on Machine Learning and Systems (MLSys)",
+ "year": 2020,
+ "citations": 4997,
+ "url": "https://arxiv.org/abs/1812.06127",
+ "problem": "Many phones can train one shared AI while your data stays on your phone. But some are slow, and each holds different data. Back then the usual method threw out late work and let the rest pull the AI in different directions.",
+ "idea": "The team's method, FedProx, makes two small changes. Unfinished work now counts. And each phone's copy of the AI is tied to the shared one, as if by a stretchy rope. The farther it drifts, the harder the rope pulls it back.",
+ "steps": [
+  "Send the shared AI to a few random phones.",
+  "Let each copy learn from its phone's data, on its rope, until time is up.",
+  "Collect all copies, finished or not, and average them into the next shared AI."
+ ],
+ "found": [
+  {
+   "big": "22%",
+   "text": "average gain over the usual method in the hardest tests: 22 more right out of 100."
+  },
+  {
+   "big": "90%",
+   "text": "of picked phones were slowed on purpose in those tests. One task: read handwriting."
+  }
+ ],
+ "assume": "A phone that runs out of time has nothing to offer.",
+ "actually": "Using unfinished work made training steadier and quicker than leaving slow phones out. It mattered little when all phones held the same kind of data.",
+ "unknown": "how it works on real phones, as one computer imitated them all. A rule to pick the best rope strength was tried only on made-up data.",
+ "compute": "One machine with eight NVIDIA 1080 Ti GPUs and two Intel processors. No training time is given.",
+ "word": {
+  "term": "federated learning",
+  "def": "training one shared AI on many devices while each keeps its own data."
+ },
+ "caption": "Each boat is one phone's copy of the AI, and the phone's data is the wind. Stretchy ropes keep the fleet near the buoy, the shared AI. When Chip's horn sounds, even the slow boat counts.",
+ "alt": "Seen from high above, five sailboats with phones as sailors fan out from a giant orange buoy on springy ropes. Chip stands on the buoy and blows a horn. Every boat flies a green check flag, even the slow one close to the buoy, which has a snail on its deck.",
+ "topic": "systems",
+ "scene": "Place: a sailing race in a blue bay, seen from high above at a slant. The ONE big thing: a giant orange buoy in the middle. Chip stands on top and blows a horn, because time is up. Six sailboats with sails in six colors fan out in different directions, each pushed by its own puff of wind and tied to the buoy by a stretchy, springy rope. Must be true: every boat has a rope, the winds blow different ways, and the farthest boats stretch their ropes the most. One slow boat with a snail on its sail is still near the buoy, yet gets a green check mark like all the others. Labels: 'Shared AI', 'Time is up!', 'One phone's copy', 'Its own data', 'Slow, but it counts'.",
+ "evidence": [
+  {
+   "claim": "22% average gain in accuracy over the usual method (FedAvg) when 90% of the picked devices were too slow. The gain is absolute, so it means 22 more right answers in every 100. It is an average over five data sets and holds only for this hardest setting. Read off the last round of Figure 7 (page 20, bottom row), the five gaps are about 13, 5, 46, 13 and 32 points, which averages to 22",
+   "quote": "improves absolute testing accuracy relative to FedAvg by 22% on average in highly heterogeneous environments (90% stragglers) (see Figure 7).",
+   "page": 9
+  },
+  {
+   "claim": "90%: in those tests, 90% of the picked devices were made to stop early on purpose (Figure 1, page 9: 'forcing 0%, 50%, and 90% devices to be the stragglers'). The usual method dropped them, FedProx used their unfinished work. The tests used five data sets: MNIST (handwritten digits), FEMNIST (handwritten letters), Shakespeare, Sent140 (tweets) and one synthetic set (pages 7, 8 and 18)",
+   "quote": "FedAvg will simply drop these 0%, 50%, and 90% stragglers upon reaching the global clock cycle, and FedProx will incorporate the partial updates from these devices.",
+   "page": 8
+  },
+  {
+   "claim": "The problem: phones and other devices train without moving their data, they differ in speed and battery (page 2), and the usual method dropped the late ones",
+   "quote": "it is common to simply drop devices that fail to compute E epochs within a specified time window",
+   "page": 1
+  },
+  {
+   "claim": "The problem: copies trained on different data drift apart",
+   "quote": "Intuitively, large E may cause local models to drift too far away from the initial starting point, thus leading to potential divergence",
+   "page": 9
+  },
+  {
+   "claim": "The big idea: the stretchy rope is the proximal term, half of mu times the squared distance to the shared model, so its pull grows with the distance, like a spring. It makes unfinished work safe to use",
+   "quote": "restricting the local updates to be closer to the initial (global) model without any need to manually set the number of local epochs. (2) It allows for safely incorporating variable amounts of local work resulting from systems heterogeneity.",
+   "page": 4
+  },
+  {
+   "claim": "How it works: pick a few devices at random, train on each, send back, average (Algorithm 2 on page 4 gives the same steps)",
+   "quote": "a subset of devices are selected at each round, local updates are performed, and these updates are then averaged to form a global update.",
+   "page": 4
+  },
+  {
+   "claim": "Actually: using unfinished work beats dropping slow devices. With the same kind of data on every device it mattered little: page 8 says it 'may not cause major improvement', and Figure 5 (page 19) says it 'would not have much effect on convergence'. In that figure the usual method even ends slightly ahead with 90% slow devices, so there was no gain to report",
+   "quote": "incorporating variable amounts of work (FedProx, µ = 0) is beneficial and leads to more stable and faster convergence.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: a simple rule that adjusts the rope strength was shown only on synthetic data (Figures 3 and 11, pages 10, 21 and 22). Everywhere else the best of four strengths was found by trying them, and automatic tuning is named as future work. Devices were imitated, not real (page 18: 'We simulate the federated learning setup')",
+   "quote": "Future work includes developing methods to automatically tune this parameter for heterogeneous datasets",
+   "page": 10
+  },
+  {
+   "claim": "Computer used: one machine imitated the server and all devices. No training time is reported",
+   "quote": "We simulate the federated learning setup (1 server and N devices) on a commodity machine with 2 Intel R Xeon R E5-2650 v4 CPUs and 8 NVidia R 1080Ti GPUs.",
+   "page": 18
+  }
+ ]
+}

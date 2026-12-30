@@ -1,0 +1,90 @@
+{
+ "key": "northwestern-kriegman-2",
+ "headline": "Tiny swimmers that build their babies from loose cells",
+ "title": "Kinematic self-replication in reconfigurable organisms",
+ "authors_html": "**Sam Kriegman**, Douglas Blackiston, Michael Levin and Josh Bongard",
+ "venue": "Proceedings of the National Academy of Sciences (PNAS) 118(49), e2112672118",
+ "year": 2021,
+ "citations": 200,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670470/",
+ "problem": "A cat grows kittens inside its body. A strawberry grows new plants on its runners. Could clumps of cells make young another way, by pushing loose parts together? In nature, only molecules were known to do that.",
+ "idea": "Balls of frog cells swim among loose cells and bump them into heaps. Big heaps become new swimmers. To get more generations, an AI reshaped the parents, from ball to ring to C. The mouth of a C catches and carries cells.",
+ "steps": [
+  "Put 12 swimmers among loose frog cells overnight. In about five days, big heaps swim too.",
+  "On a computer, test body shapes. Copy and tweak those whose family lines last longest.",
+  "Carve the best one you can build, a C, from frog cells."
+ ],
+ "found": [
+  {
+   "big": "1.2",
+   "text": "generations of young, on average, for ball-shaped parents. At best 2, in five trials."
+  },
+  {
+   "big": "3",
+   "text": "generations, on average, for C-shaped parents. At best 4, in three trials."
+  },
+  {
+   "big": "0",
+   "text": "young formed when loose cells were left alone, with no parents to push them."
+  }
+ ],
+ "assume": "If a thing can copy itself, it will never stop.",
+ "actually": "In the lab, every family line stopped, after four generations at most. Most ended with young too small to swim. With no loose cells, no copies form.",
+ "unknown": "how long a family line could last. A fungus cut short one of only three trials with C-shaped parents.",
+ "compute": "Each search used eight NVIDIA V100 GPUs in Vermont for up to 48 hours. The team ran 49 searches.",
+ "word": {
+  "term": "kinematic self-replication",
+  "def": "making copies by moving loose parts together, not by growing."
+ },
+ "caption": "The AI tries shapes for a parent: ball, ring, C. The C scoops loose frog cells into a heap, which will turn into a round swimmer. Each pool is a fresh dish. After generation 4, a dead end.",
+ "alt": "In a garden maze seen from above, a big pink C-shaped swimmer scoops loose golden cells into a heap in the front pool. A path leads past four smaller pools with fewer and smaller round pink swimmers to a tall hedge marked Dead end. Chip, in a sun hat, clips bushes into a ball, a ring and a C.",
+ "topic": "health and biology",
+ "scene": "Place: a garden maze seen from above at a slant, with a round pool in each hedge room. The ONE big thing: a berry-pink C-shaped swimmer in the front pool, fringed with tiny hairs. Its open mouth pushes loose teal cells into a heap. A path leads on past four smaller pools, one per generation, with fresh loose cells and round pink young: many first, few and tiny last. A tall hedge blocks the way there. A shorter path, for ball-shaped parents, stops after two pools. Chip, the gardener, holds shears beside bushes cut as a ball, then a ring, then a C. Must be true: only the first parents are C-shaped, all young are round, no faces. Labels: C-shaped parent, Loose cells, Generation 1, Generation 4, Dead end.",
+ "evidence": [
+  {
+   "claim": "Problem: all known plants and animals make young by growing them in or on the body, while some molecules put copies together from loose parts. Same page: 'nor was it known whether multicellular systems were even capable of it'.",
+   "quote": "all involve growth within or on the body of the organism",
+   "page": 1
+  },
+  {
+   "claim": "Big idea and step 1: loose cells pushed into heaps, and heaps that become swimmers in about five days. Same page: 'When 12 wild-type reconfigurable organisms are placed in a Petri dish amid dissociated stem cells'. Page 7: parents and loose cells were 'allowed to interact overnight (20-h total trial length)'.",
+   "quote": "Piled cells adhere, compact, and over 5 d, develop into more ciliated spheroids",
+   "page": 1
+  },
+  {
+   "claim": "Big idea and step 2: the search in Fig. 3 went from ball to ring to C (page 4: 'The most successful lineage in this evolutionary trial originated from a spheroid', then 'nine flexible tori', then 'a swarm of semitori'). A C has 'a single narrow mouth'. Page 4: 'progenitor shapes are copied, mutated, and replace shapes in the population with poorer performance'. The score is 'the number of filial generations achieved' (page 4). Caption: the young are round even when the parents are C-shaped, since 'both progenitor groups produced spheroid offspring' (page 4).",
+   "quote": "can be captured, transported, and aggregated",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: the C was the best shape that could also be built, not the top scorer. In Fig. 3H on page 4 the C (in the black box) scores 2.81, and other shapes score up to 3.83. The C was then made from real cells: 'This evolved shape was fabricated and released in vivo' (page 3).",
+   "quote": "The most performant geometry discovered by the evolutionary algorithm in silico and manufacturable in vivo was a semitorus",
+   "page": 2
+  },
+  {
+   "claim": "1.2 and 3: average number of generations for ball-shaped and for C-shaped parents in real dishes, with the best of each (2 and 4). Five trials with balls: 'In four of five independent trials' there was one generation; 'In the fifth trial, two generations were achieved' (page 2). Three trials with Cs gave 2, 3 and 4 (page 7); the one with 2 'was terminated early due to fungal contamination' (page 4).",
+   "quote": "The replication rounds achieved by progenitor spheroids (mean = 1.2 ± 0.4 SD, max of 2 shown in Fig. 2F) was increased 250% by the progenitor semitoroids (mean = 3 ± 0.8 SD, max of four shown in Fig. 2G)",
+   "page": 4
+  },
+  {
+   "claim": "0 young without parents. SI Appendix page 20: 'offspring were never produced across three trials with dissociated stem cells only'.",
+   "quote": "no offspring self-assembled at any of the stem cell concentrations tested",
+   "page": 2
+  },
+  {
+   "claim": "Actually: lines stopped after at most four rounds (page 3: 'a maximum of four rounds'). The quote is about the five lines with ball-shaped parents, which is most of the eight lines; a fungus ended one of the other three. The words In the lab are needed, because in the computer forecast the copying kept going through 50 splits into new dishes (page 8: 'After 50 simulation bifurcations, 5,024 light emitters were switched on'). No loose cells, no copies: 'This process can be disrupted by withholding additional dissociated cells' (page 2).",
+   "quote": "the size and number of offspring decreased until offspring were too small to develop into self-motile organisms",
+   "page": 2
+  },
+  {
+   "claim": "Left open: only three trials with C-shaped parents, and a fungus stopped the first of them after two generations. Page 7: 'The first of three independent trials using the semitoroidal organisms resulted in two filial generations at 61 cells/mm2 but was then halted because the organisms all contracted a motility-compromising fungal infection'. (Until December 29 this line was about useful work, joining up tiny circuits, which was tried only in a computer model, page 5. It was too close to the line on the facing page.)",
+   "quote": "The only trial using semitoroids that reproduced less than three rounds was terminated early due to fungal contamination.",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: eight Tesla V100 GPUs for each search, 48 hours at most ('for a maximum of 48 hours wall-clock time', SI Appendix page 9, at the end of paper.txt; https://pmc-oa-opendata.s3.amazonaws.com/PMC8670470.1/pnas.2112672118.sapp.pdf), and 49 searches for body shapes (page 4: 'A total of 49 independent optimization trials'). Eight is the number per search, not in total: 'We parallelized evolutionary trials across different nodes' (SI Appendix page 23). The computer, Deepgreen, is 'at the University of Vermont' (same page).",
+   "quote": "is repeated for 48 h of wall-clock time on eight NVIDIA Tesla V100s",
+   "page": 7
+  }
+ ]
+}

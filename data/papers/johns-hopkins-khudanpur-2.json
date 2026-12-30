@@ -1,0 +1,90 @@
+{
+ "key": "johns-hopkins-khudanpur-2",
+ "headline": "Stir each word into a memory, then guess the next",
+ "title": "Recurrent neural network based language model",
+ "authors_html": "Tomáš Mikolov, Martin Karafiát, Lukáš Burget, Jan “Honza” Černocký and **Sanjeev Khudanpur**",
+ "venue": "Interspeech",
+ "year": 2010,
+ "citations": 6854,
+ "url": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html",
+ "problem": "“At the beach we opened a big blue ...” You would guess umbrella. Programs called language models make such guesses to help turn speech into text. In 2010 the usual ones just counted how often short runs of words appear. They saw only the last few words and would miss the beach.",
+ "idea": "Give the language model a memory. A neural network stirs each new word into a few hundred numbers that sum up the text so far. That mix goes back in with the next word. A network with such a loop, an older idea, is called recurrent.",
+ "steps": [
+  "Stir the new word into the memory of earlier words.",
+  "From that mix, rate every word's chance to come next.",
+  "In training, see which word really came and adjust the network. Then pass the memory on."
+ ],
+ "found": [
+  {
+   "big": "221",
+   "text": "was the counting method's perplexity: as unsure as if 221 words were equally likely."
+  },
+  {
+   "big": "128",
+   "text": "for three recurrent networks that kept learning during the test. One network that did not: 171."
+  },
+  {
+   "big": "11.3%",
+   "text": "of words wrong with those three, on news read aloud. Counting, fed as much text, got 13.5%."
+  }
+ ],
+ "assume": "The only way to guess words better is to read more text.",
+ "actually": "The authors call it a myth. On recorded meetings, networks fed 5.4 million words of similar talk slightly beat a counting model fed over 1.3 billion.",
+ "unknown": "how to remember words from far back. The authors saw signs that a simple network like this one cannot.",
+ "compute": "Not named. A small network took around 6 hours to train, the most complex ones several weeks.",
+ "word": {
+  "term": "perplexity",
+  "def": "a score for how unsure a language model is. Lower is better."
+ },
+ "caption": "The giant bowl is the memory. Chip stirs each new word into one mix. A trace of “beach” is still in it, so the biggest guess is umbrella. The old machine sees only the last four words.",
+ "alt": "At a beach juice bar at dusk Chip stirs a giant glass bowl of swirling color and pours in a bottle marked “blue”, a big bubble with an umbrella rises, and an old cash register shows only the last four words.",
+ "topic": "language",
+ "scene": "PLACE: a magic show on a beach at night, a wooden stage under lanterns, dark sea behind. BIG THING: a giant upside-down top hat that fills half of the frame, with a glowing swirl inside. Eight word cards fly into it in one curved line: At, the, beach, we, opened, a, big, blue. Each melts into the swirl. Yellow from “beach” still shows, older colors are pale. Chip, on a ladder, stirs with a wand as long as an oar. Out rise guess cards: a big “umbrella”, a small “door”, a tiny “soup”. LEFT: an old box whose window shows only the last four cards: opened, a, big, blue. TRUE: the hat never grows and holds one blend, not cards. LABELS: One memory. Next word? Only the last 4 words.",
+ "evidence": [
+  {
+   "claim": "Problem: the usual language models count how often short runs of words, called n-grams, appear (printed as ngram in the text file because of a line break). The same page says that the goal of such a model is 'to predict the next word in textual data given context', and that speech recognition uses them. The beach sentence is our own example, not the paper's",
+   "quote": "Even the most widely used and general models, based on ngram statistics, assume that language consists of sequences of atomic symbols",
+   "page": 1
+  },
+  {
+   "claim": "Problem and caption: the counting method is a 5-gram model. It counts runs of five words, so each guess rests on the last four. How it helps with speech: the tests 'report results after rescoring 100-best lists' (same page), which means that the language model chooses among the 100 best sentences of a speech system",
+   "quote": "we denote modified Kneser-Ney smoothed 5-gram as KN5.",
+   "page": 3
+  },
+  {
+   "claim": "Idea and step 1: the current word and the memory from the step before go in together. A few hundred numbers: the memory is 'usually 30 − 500 hidden units' (same page). An older idea: the same page says that the design is 'usually called a simple recurrent neural network or Elman network'",
+   "quote": "Input vector x(t) is formed by concatenating vector w representing current word, and output from neurons in context layer s at time t − 1.",
+   "page": 2
+  },
+  {
+   "claim": "Step 2: the output gives each word in the list a probability. All rare words share one entry. Step 3, same page: 'At each training step, error vector is computed' by comparing the guess with the word that really came, and the 'weights are updated'. This happens in training only: normally 'models do not get updated as test data are being processed' (same page). The networks behind 128 and 11.3% are the exception",
+   "quote": "Output layer y(t) represents probability distribution of next word given previous word w(t) and context",
+   "page": 2
+  },
+  {
+   "claim": "221, 128 and 171: Table 2, perplexity (PPL) on newspaper text. The first column (headed RNN) ends with 171 for the best single network (row RNN 400/10), 151 for three mixed networks (row 3xRNN static) and 128 for three mixed networks that kept learning from the test text (row 3xRNN dynamic). The second column starts with 221, the counting method alone (row KN5, the baseline). All models here learned from the same amount of text, 6.4 million words. The meaning of perplexity follows from its definition: a score of N equals choosing among N equally likely words",
+   "quote": "229 202 173 176 171 151 128 PPL RNN+KN 221 186 173 155 156 152 143 121",
+   "page": 3
+  },
+  {
+   "claim": "11.3% and 13.5%: Table 2, word error rate (WER) on the Wall Street Journal development test, same rows and the same amount of text. The first column ends with 11.3, for the three networks alone. The second column starts with 13.5, the counting method alone. Without the extra learning the three networks got 11.6%. Mixed with counting they got 11.1%, which is the 18% cut named in the abstract. News read aloud: the LibriSpeech paper (page 4) calls the Wall Street Journal recordings read speech",
+   "quote": "13.2 12.8 12.3 12.0 12.5 11.6 11.3 WER RNN+KN 13.5 12.6 12.2 11.7 11.9 12.1 11.3 11.1",
+   "page": 3
+  },
+  {
+   "claim": "Actually: Table 4 on the same page, word error rate on recorded meetings. The counting model called RT05 LM got 24.5%; its 'Total amount of LM training data was more than 1.3G words' (same page). Networks alone got 24.2 to 24.3%, or 23.7 to 24.1% when they kept learning. Their 5.4 million words were similar talk: 'in domain data that consists of meeting transcriptions and Switchboard corpus'. Counting on such matched text only (row KN5 in-domain) got 25.7%. A later counting model with still more text (RT09 LM) got 24.1%, which only the networks that kept learning matched or beat",
+   "quote": "models trained on just 5.4M words of in-domain data can outperform big backoff models, which are trained on hundreds times more data. Obtained results are breaking myth that language modeling is just about counting n-grams, and that the only reasonable way how to improve results is by acquiring new training data.",
+   "page": 4
+  },
+  {
+   "claim": "Left open: a cache is a simple add-on that keeps a list of recent words. It still added something, so the network must have lost some of them",
+   "quote": "it does not seem that simple recurrent neural networks can capture truly long context information, as cache models still provide complementary information even to dynamic models trained with BPTT.",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: no machine is named. The small network read 800,000 words and had 100 hidden units. Of the biggest ones the paper says: 'it takes several weeks to train the most complex models' (same page)",
+   "quote": "it takes around 6 hours for our basic implementation to train RNN model based on Brown corpus (800K words, 100 hidden units and vocabulary threshold 5)",
+   "page": 3
+  }
+ ]
+}

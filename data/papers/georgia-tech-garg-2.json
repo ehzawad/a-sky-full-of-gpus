@@ -1,0 +1,90 @@
+{
+ "key": "georgia-tech-garg-2",
+ "headline": "One practice hive where robots lift, walk and fold",
+ "title": "Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments",
+ "authors_html": "Mayank Mittal, Calvin Yu, Qinxi Yu, **Animesh Garg** and 11 others",
+ "venue": "IEEE Robotics and Automation Letters",
+ "year": 2023,
+ "citations": 856,
+ "url": "https://arxiv.org/abs/2301.04195",
+ "problem": "Robots can practice in a simulator, a bit like a video game with lifelike physics. But most simulators had gaps. Some drew rooms quickly but used shortcuts when a robot gripped things. Others did well with cans and bolts but left out cloth and soft toys.",
+ "idea": "Orbit is like a hive of practice rooms, built on top of a simulator from the chip maker NVIDIA. Cans, cloth and soft toys share one lifelike world. You can swap the robot, the object or the sensor, such as a camera. A GPU does the physics, so thousands of rooms can run at once.",
+ "steps": [
+  "Build a room for a job: robot, objects, sensors.",
+  "Copy it, so many robots practice and learn at once.",
+  "Then try it for real. A four-legged robot walked."
+ ],
+ "found": [
+  {
+   "big": "10×",
+   "text": "the total speed, at best, of simulators without GPU physics. Against one with it, a tie."
+  },
+  {
+   "big": "3×",
+   "text": "the total speed, at best, of DEDO, an older simulator, when a robot hangs up a cloth."
+  },
+  {
+   "big": "270",
+   "text": "camera pictures a second, from ten cameras in all, was its limit. Physics ran far faster."
+  }
+ ],
+ "assume": "Thousands of practice robots need many computers.",
+ "actually": "One desktop computer with one GPU ran 4,096 practice rooms at once. On it, simulators without GPU physics ran out of memory at around 200 to 300.",
+ "unknown": "how true to life the whole simulator is, pictures and sensors included. The team tested only parts of it.",
+ "compute": "One desktop PC with an NVIDIA RTX 3090 GPU for the speed tests. The paper says training takes minutes.",
+ "word": {
+  "term": "sim-to-real",
+  "def": "moving a skill that a robot learned in a simulator into the real world."
+ },
+ "caption": "One honeycomb is one job, copied into many small rooms. Chip, the GPU, can run a whole comb at once, so its robots practice side by side. In the big front room, Chip swaps in a new robot arm.",
+ "alt": "A giant beehive in a garden is cut open to show three combs full of six-sided rooms where small robots lift cubes, walk or fold shirts. Chip, in a beekeeper's hat, lights up one whole comb with one hand and puts a new robot arm into a sample room with the other.",
+ "topic": "robots",
+ "scene": "Place: a giant golden beehive in a sunny garden, cut open. The ONE big thing: the inside of the hive, which fills the frame. Three combs hang side by side, packed with six-sided rooms that shrink toward the back, to suggest thousands. In comb one, every room has the same robot arm lifting a cube. In comb two, the same four-legged robot walks. In comb three, a pair of arms folds a shirt. Chip, one single GPU, glows at the bottom, holds a large sample room and swaps its robot. Light flows from Chip into one whole comb. Must be true: all rooms in a comb are copies of one job, at slightly different moments. Labels: 'Lift', 'Walk', 'Fold', 'One GPU', 'Swap a part', '4,096 rooms' on the lifting comb.",
+ "evidence": [
+  {
+   "claim": "Problem: simulators made for vision offer decent rendering throughput, which means that they draw pictures at a good speed, but they simplify gripping. Page 1 adds that other simulators provide fast and reasonably accurate rigid-body contact dynamics but do not include deformable objects. Fig. 5 on page 4 shows cans and bolts as Rigid, plush toys as Deformable and shirts as Cloth",
+   "quote": "simplify low-level interaction intricacies such as grasping",
+   "page": 1
+  },
+  {
+   "claim": "Headline, big idea and picture: the jobs include lifting (grasping), walking and folding. Fig. 6 on page 5 shows two arms at work on one shirt. Cloth jobs were shown with hand-written programs (pages 5 and 6), so the page does not say that a robot learned to fold. Page 1: powered by NVIDIA Isaac Sim, with photo-realistic scenes and high-fidelity rigid and deformable body simulation. Page 2: Within each task, we allow switching robots, objects, and sensors easily. Page 3 names third-person cameras as an example of a sensor",
+   "quote": "grasping, screwing, stacking, pushing/pulling, pouring, folding, and walking",
+   "page": 5
+  },
+  {
+   "claim": "Steps and new word: the four-legged robot ANYmal-D learned to walk only in the simulator. Page 7: The learned policy is deployed on the robot, a sim-to-real transfer (Fig. 10). Step 1: page 3 describes a world where robots, sensors and objects exist on the same stage, and page 4 a task logic that sets the goal",
+   "quote": "We train a locomotion policy entirely in simulation",
+   "page": 6
+  },
+  {
+   "claim": "10× and 3×: total speed (throughput, counted over all rooms together) against simulators that do physics on the main processor (CPU): RoboSuite and ManiSkill2 for a robot arm lifting a cube, DEDO for hanging a cloth. At best: page 2 says up to 10x and 3x. In Fig. 12 the 10x is Orbit with 4,096 rooms against ManiSkill2 with 256, the only mark where it appears. With 256 rooms each, the two are close. The tie is with Isaac Gym, an older simulator that also does physics on the GPU: the text of Fig. 12 says that Orbit performs at par with IsaacGym since they use the same physics engine",
+   "quote": "achieves a throughput of ∼10x faster for rigid body environments (Fig. 12) and ∼3x faster for deformable body environments (Fig. 13)",
+   "page": 7
+  },
+  {
+   "claim": "270 camera pictures a second, in total for ten cameras. The same sentence gives up to 125,000 FPS for physics",
+   "quote": "camera rendering is currently bottlenecked to a total of 270 FPS for ten cameras rendering 640 × 480 images on an RTX 3090",
+   "page": 8
+  },
+  {
+   "claim": "Big idea and Actually: 4,096 practice rooms (environments) at once is the last mark on the axis of both charts in Fig. 12, where Orbit still runs: a robot arm lifting a cube and a four-legged robot walking",
+   "quote": "512 1024 2048 4096",
+   "page": 7
+  },
+  {
+   "claim": "Actually: simulators that do physics on the main processor ran out of memory at around 200 to 300 practice rooms. You might assume: page 2 says that they need CPU clusters, which means many computers, to run very many rooms at once",
+   "quote": "at around 200-300 environments, their programs crash due to insufficient memory",
+   "page": 7
+  },
+  {
+   "claim": "Actually and Computer used: one desktop computer (workstation) with one RTX 3090 for the speed tests of all the simulators. The abstract says that robots can be trained in a matter of minutes. The paper gives no exact times",
+   "quote": "The evaluation is performed on a workstation with a 16-core AMD Ryzen 5950X, 64 GB RAM, and NVIDIA 3090RTX.",
+   "page": 7
+  },
+  {
+   "claim": "Left open: how true to life the whole simulator is. Parts were tested: a soft beam was compared with a real one (Fig. 11, page 7), and the walking robot was tried for real",
+   "quote": "quantitatively studying the fidelity of the entire simulator (such as rendering, sensors, and physics) remains an area for future exploration",
+   "page": 8
+  }
+ ]
+}

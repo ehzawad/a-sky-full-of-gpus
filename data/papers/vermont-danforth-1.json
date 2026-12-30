@@ -1,0 +1,90 @@
+{
+ "key": "vermont-danforth-1",
+ "headline": "Twitter's mood slid downhill from dawn to bedtime",
+ "title": "Temporal Patterns of Happiness and Information in a Global Social Network: Hedonometrics and Twitter",
+ "authors_html": "Peter Sheridan Dodds, Kameron Decker Harris, Isabel M. Kloumann, Catherine A. Bliss and **Christopher M. Danforth**",
+ "venue": "PLoS ONE",
+ "year": 2011,
+ "citations": 979,
+ "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026752",
+ "problem": "Countries track their money closely. Happiness is often overlooked, because it is harder to count, and asking people how they feel has many problems. Could a computer take the mood of millions from their tweets, the short posts on Twitter, now called X?",
+ "idea": "The computer does not need to understand a sentence. It counts words, and each common word has a happiness score. One word, like one snowflake, shows little. But billions pile up into a clear shape: the mood of the crowd.",
+ "steps": [
+  "Ask people to score 10,222 common words from 1 (sad) to 9 (happy). *Hate* got 2.34, *laughter* 8.50.",
+  "Leave out neutral words such as *the*. Count the other 3,686 in 4.6 billion tweets from 2008 to 2011.",
+  "Take the average score for each hour and each day."
+ ],
+ "found": [
+  {
+   "big": "6.10",
+   "text": "out of 9: the average from 5 to 6 am, the happiest hour. By 10 to 11 pm it was 6.02."
+  },
+  {
+   "big": "6.37",
+   "text": "on Christmas Day 2008, the happiest day in three years. The days around it averaged 6.11."
+  },
+  {
+   "big": "5.91",
+   "text": "on the day singer Michael Jackson died, the biggest one-day drop. Days around it: 6.05."
+  }
+ ],
+ "assume": "Monday must be the gloomiest day of the week.",
+ "actually": "People do rate the word *Monday* lowest of the seven days. But in ordinary weeks, the tweets themselves scored lowest on Tuesday and highest on Saturday.",
+ "unknown": "whether this fits people who do not tweet. The hedonometer sees only the words people share, and it trips over phrases such as *not happy*.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "hedonometer",
+  "def": "a tool that measures happiness."
+ },
+ "caption": "The slope is the mood of an average day, drawn extra tall. It falls fast until noon, then slowly. The night lift takes it back up. Every snowflake is a word: gold for happy, blue for sad.",
+ "alt": "Chip, in a long striped cap, skis down a steep snowy mountain that has the shape of a day's mood. The peak stands in the sunrise (5 to 6 am, mood 6.10). The run drops steeply to a sign for noon, then slopes gently to a low point under the stars (10 to 11 pm, mood 6.02). Chip grabs a big gold snowflake that says laughter 8.50. A blue one says hate 2.34. Sleepy people ride a night lift back up. The mountain is cut open and is made of gold and blue snowflakes.",
+ "topic": "language",
+ "scene": "PLACE: a snowy ski mountain in side view, filling the frame. BIG THING: the slope, shaped like one average day of mood (Figure 10). The sharp peak stands on the left. A steep run has lost 70 percent of the height by noon, two fifths of the way across. Then a long gentle run eases down to the lowest point, far right. The sky goes from pink dawn over the peak to starry night over the low point. A chairlift climbs back to the peak. Chip, in a woolly hat, skis down the steep part. Big snowflakes carry words: gold for happy, blue for sad. TRUE: the run never climbs before 11 pm. LABELS: 5 to 6 am, Noon, 10 to 11 pm, laughter 8.50, hate 2.34.",
+ "evidence": [
+  {
+   "claim": "Problem: asking people has many difficulties. Page 1 adds that happiness is 'overshadowed by more readily quantifiable economic indicators such as gross domestic product'. Idea: this page also says the method ignores the structure of a text",
+   "quote": "we avoid the many difficulties associated with self-report",
+   "page": 7
+  },
+  {
+   "claim": "Step 1 and labels: people scored words on a nine-point scale, with 'stylized faces, representing a sad to happy spectrum', and laughter got 8.50. The same list on this page has 'havg (hate) = 2.34'",
+   "quote": "havg (laughter) = 8.50",
+   "page": 4
+  },
+  {
+   "claim": "Steps 1 and 2: 10,222 scored words, of which 3,686 are left once neutral words such as 'the' (4.98, close to the middle score of 5) are dropped",
+   "quote": "For ∆havg = 1, 3,686 unique words of the original 10,222 remain.",
+   "page": 6
+  },
+  {
+   "claim": "Found 1: 6.10 in the happiest hour. The same graph (Fig. 12) has 'Tref : 10 pm to 11 pm (havg =6.02)', and Fig. S6 (page 33) repeats both. Do not use 6.12 from the caption of Fig. 10 (page 15): the dots in that figure sit at 6.11 and 6.01. Headline, picture and caption: this page describes 'a steep decline until midday followed by a more gradual descent to the on-average low of 10 to 11 pm, and then a return to the daily peak through the night'",
+   "quote": "Tcomp: 5 am to 6 am (havg =6.10)",
+   "page": 16
+  },
+  {
+   "claim": "Found 2: 6.37 on Christmas Day 2008. The 7 days before and 7 days after, taken together, averaged 6.11 (same page). Page 8: 'in 2008, 2009, and 2010, Christmas Day returned the highest levels of happiness'. The other two scored 6.33 and 6.25 (pages 44 and 50)",
+   "quote": "Tcomp: Thursday, 2008/12/25 (havg =6.37)",
+   "page": 37
+  },
+  {
+   "claim": "Found 3: 5.91 on the day Michael Jackson died. The 7 days before and 7 days after averaged 6.05 (same page). Page 8 calls it 'the largest single day drop we observed'. It was not the lowest day: May 2, 2011 scored 5.89 (page 11)",
+   "quote": "Tcomp: Thursday, 2009/06/25 (havg =5.91)",
+   "page": 40
+  },
+  {
+   "claim": "Actually: the word Monday is rated lowest of the seven days (4.30), but the tweets are lowest on Tuesday. Same page: 'Saturday has the highest average happiness'. That is for 'the data with outlier days removed' (Christmas and other unusual dates), which the page calls ordinary weeks. With every day counted, Friday sits just above Saturday (crosses in Fig. 5)",
+   "quote": "While people collectively have strong opinions about the word ‘Monday’, the reality, at least in terms of tweets, is that Tuesday is the week’s low point.",
+   "page": 13
+  },
+  {
+   "claim": "Left open: whether it fits the wider public. Page 7: 'we quantify only how people appear to others'. Page 24 lists 'not happy' as a phrase that the meter does not handle yet",
+   "quote": "The extent to which small-scale patterns can be elicited, e.g., for rare topics, also remains an open question, as does the true generalizability to the broader population.",
+   "page": 25
+  },
+  {
+   "claim": "Step 2: 4.6 billion tweets (4.586, rounded), collected from 'September 9, 2008 to September 18, 2011' (same page). Computer used: no hardware or running time is given anywhere in the 57 pages; this page only says that handling and storing the tweets caused 'considerable technical issues'",
+   "quote": "our data set comprises 46.076 billion words contained in 4.586 billion tweets posted by over 63 million individual users",
+   "page": 2
+  }
+ ]
+}

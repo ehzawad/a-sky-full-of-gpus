@@ -1,0 +1,86 @@
+{
+ "key": "florida-islam-2",
+ "headline": "Color-code the sea so robots know what is what",
+ "title": "Semantic Segmentation of Underwater Imagery: Dataset and Benchmark",
+ "authors_html": "**Md Jahidul Islam**, Chelsey Edge, Yuyang Xiao and 5 others",
+ "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+ "year": 2020,
+ "citations": 565,
+ "url": "https://arxiv.org/abs/2004.01241",
+ "problem": "On land, self-driving cars learn from huge sets of photos that people labeled. At the time, the sea had no such set for general use. Some sets served one job, such as spotting fish. AI trained on land photos could not simply be reused, as the sea looks so different.",
+ "idea": "Give the sea a color code. People colored every tiny dot of real sea photos by what it shows: yellow for fish, blue for divers, pink for reefs. An AI studies these, then colors new photos by itself. That tells a robot what is where.",
+ "steps": [
+  "Seven people color every dot of every photo, with eight colors for eight kinds of thing.",
+  "An AI colors 1,525 photos and learns from mistakes.",
+  "Test it on the other 110, next to eight rival AIs."
+ ],
+ "found": [
+  {
+   "big": "84.14",
+   "text": "out of 100 for matching the shapes that people colored. The best rival got 79.66."
+  },
+  {
+   "big": "28.65",
+   "text": "photos a second for a smaller version that scored 77.77. The fastest rival did 20.13."
+  }
+ ],
+ "assume": "A box drawn around each diver is all a robot needs.",
+ "actually": "Boxes are rough. In the team's examples, coloring dots gave tighter outlines. It also missed far fewer divers and robots, especially when they were half hidden or hard to see.",
+ "unknown": "how well it marks plants and sea floor. The scores cover only five of the eight kinds. Speed was timed on a graphics card, not inside a robot.",
+ "compute": "One NVIDIA GTX 1080 graphics card in a Linux computer. The paper gives no training time.",
+ "word": {
+  "term": "semantic segmentation",
+  "def": "giving every dot of a picture a label for the kind of thing it shows."
+ },
+ "caption": "Each cupcake stands for one dot of the sea photo. Its icing says what the dot shows. Green (plants) and white (sea floor) have no flag. Chip learned the code from trays that people iced.",
+ "alt": "In a sunny bakery, Chip pipes yellow icing onto a giant tray of cupcakes. Together they copy the sea photo on the wall: two yellow fish, a blue diver, a pink reef, a light blue shipwreck and a red robot in black water. Two human bakers hold up small trays iced in the same colors.",
+ "topic": "vision",
+ "scene": "Place: a busy, sunny bakery with an oven and full shelves behind. The ONE big thing is a giant tray of cupcakes in tight, even rows, tipped toward us and filling most of the frame. Each cupcake is one dot of a photo. Together their icing shows two yellow fish, a blue diver, a pink reef, a light blue shipwreck and a red robot in black water. Chip, in a baker's hat, pipes yellow icing onto the last bare cupcakes of one fish. The sea photo hangs above. Small finished trays, iced by people, stand on a shelf as examples. Must be true: one color per cupcake and one color per kind, so both fish are the same yellow. Labels: 'Fish', 'Diver', 'Reef', 'Wreck', 'Robot', 'Water'.",
+ "evidence": [
+  {
+   "claim": "Problem: AI trained on land photos could not simply be reused, and the sea had no labeled set for general use. The next sentence lists the single jobs that older sets served: corals and fish. The same page says that on land such models 'learn from large collections of annotated data' and names 'autonomous driving'",
+   "quote": "models trained on terrestrial data are not directly applicable. Secondly, there are no underwater datasets to facilitate large-scale training and benchmark evaluation of semantic segmentation models for general-purpose use.",
+   "page": 1
+  },
+  {
+   "claim": "Eight colors for eight kinds of thing. Table I prints fish yellow, divers blue, reefs magenta (pink), wrecks cyan (light blue), robots red, open water black, plants green and sea floor white",
+   "quote": "we use 3-bit binary RGB colors to represent these eight object categories in the image space",
+   "page": 2
+  },
+  {
+   "claim": "Step 1: seven people colored every dot (pixel) of every photo, the 110 test photos included",
+   "quote": "All images of the SUIM dataset are pixel-annotated by seven human participants",
+   "page": 2
+  },
+  {
+   "claim": "Steps 2 and 3: 1,525 photos to train and tune the AI (training and validation), and 110 others for the test",
+   "quote": "The SUIM dataset has 1525 RGB images for training and validation; another 110 test images are provided for benchmark evaluation of semantic segmentation models.",
+   "page": 2
+  },
+  {
+   "claim": "84.14 for the team's larger model (SUIM-Net VGG), 79.66 for the best rival (UNet RGB) and 77.77 for the team's smaller version (SUIM-Net RSB): Table II, mIOU (overlap of shapes, in percent, so out of 100), 'Combined' column. The quote runs down that column: UNet RGB, PSPNet, DeepLab V3, SUIM-Net RSB, SUIM-Net VGG",
+   "quote": "79.66 ± 2.24 77.41 ± 1.56 79.10 ± 2.34 77.77 ± 1.64 84.14 ± 1.43",
+   "page": 5
+  },
+  {
+   "claim": "28.65 photos a second for the smaller version (SUIM-Net RSB) and 20.13 for the fastest rival (UNet GRAY): Table III, timed on a single GTX 1080 GPU, not on a robot. The quote is the whole frame-rate column: eight rivals, then the team's smaller and larger models",
+   "quote": "17.11 FPS 8.79 FPS 17.52 FPS 10.86 FPS 20.13 FPS 19.98 FPS 6.65 FPS 16.00 FPS 28.65 FPS 22.46 FPS",
+   "page": 6
+  },
+  {
+   "claim": "Actually: coloring dots placed things more exactly than boxes and missed fewer half-hidden or dim divers and robots. This rests on example pictures (Figure 7) next to a box-drawing AI named DDD; the paper gives no counts. Page 3 says 'tighter object boundaries' than a box",
+   "quote": "incurs considerably fewer cases of missed detection, particularly in occluded or low-contrast regions in the image.",
+   "page": 6
+  },
+  {
+   "claim": "Left open: only five of the eight kinds were scored (divers, wrecks, robots, reefs, fish). Plants, sea floor and open water were lumped together as background",
+   "quote": "Semantic segmentation with the five major object categories (see Table I): HD, WR, RO, RI, and FV; the rest are considered as background",
+   "page": 5
+  },
+  {
+   "claim": "Computer used: one GTX 1080 card in a Linux computer, and no training time given. Step 2, learning from mistakes: the AI's label for each dot (pixel) is compared with the human one",
+   "quote": "evaluates the discrepancy between predicted and ground truth pixel labels. We use TensorFlow libraries [52] to implement the optimization pipeline; a Linux host with one NvidiaTM GTX 1080 graphics card is used for training.",
+   "page": 4
+  }
+ ]
+}

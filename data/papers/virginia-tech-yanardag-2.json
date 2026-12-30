@@ -1,0 +1,90 @@
+{
+ "key": "virginia-tech-yanardag-2",
+ "headline": "Never count past 21, and the video can keep going",
+ "title": "Infinity-RoPE: Action-Controllable Infinite Video Generation Emerges From Autoregressive Self-Rollout",
+ "authors_html": "Hidir Yesiltepe, Tuna Han Salih Meral, Adil Kaan Akan, Kaan Oktay and **Pinar Yanardag**",
+ "venue": "CVPR",
+ "year": 2026,
+ "citations": 124,
+ "url": "https://arxiv.org/abs/2511.20649",
+ "problem": "By 2025, AI made good short videos, but long ones often fell apart. One reason: it numbers each slice of time. The AI used here knew only 1 to 21, as it trained on five-second clips. Longer videos need numbers it has never seen.",
+ "idea": "Stop counting at 21. The newest slices are always 19, 20 and 21. Older ones slide to 18, 17 and so on. It is like pulling a numbered rope along a trail: however far you walk, you hold number 21. So the AI never meets a strange number.",
+ "steps": [
+  "Draw three slices of video at a time. Number them.",
+  "After 21, call the next three 19, 20 and 21 again. The rest slide down and drop off, all but the first.",
+  "New order, like 'sit'? Forget all but the first and newest slice, so old orders fade."
+ ],
+ "found": [
+  {
+   "big": "3.91",
+   "text": "out of 5 for quality, from 50 viewers of one-minute videos. The best rival got 3.55."
+  },
+  {
+   "big": "2.46",
+   "text": "was the same AI's score without the trick."
+  },
+  {
+   "big": "9 min",
+   "text": "is the length of one sample, a dog in a park. Tests with scores stopped at 4 minutes."
+  }
+ ],
+ "assume": "To make long videos, an AI must train on long videos.",
+ "actually": "This AI trained only on five-second clips, and it got no new training. A new way to number time was enough to keep a video going for minutes.",
+ "unknown": "whether it holds up for hours. Old faults stay, too: things in its videos can still break the laws of physics.",
+ "compute": "The paper names no GPU, only a speed: the AI makes 17 frames of video a second. It got no new training.",
+ "word": {
+  "term": "RoPE",
+  "def": "rotary position embedding (say 'rope'), which tells an AI where each piece belongs."
+ },
+ "caption": "The rope is the new RoPE. The newest picture is always at 21, and old ones drop off behind. The signs are the old way: they stay in place, and past 21 the AI gets lost in fog.",
+ "alt": "On a jungle trail Chip pulls a rope with photos of a dog, numbered 13 to 21. Older photos lie in the grass behind. In the back, old wooden signs count 19, 20 and 21, and 22 vanishes in fog.",
+ "topic": "generative",
+ "scene": "PLACE: a leafy jungle trail at sunrise that winds off to far hills. BIG THING: a long rope that Chip, in an explorer's hat, pulls from left to right. Nine tags hang on it, numbered 13 to 21, each holding a photo of the same brown and white dog, one moment later. Tag 21 is at Chip's hand. The very first photo stays in Chip's hat band. Behind the tail, older photos lie in the grass. The dog trots beside Chip. Farther back, a side path has old signs fixed in the ground: 19, 20, 21, then 22 and 23 in thick fog, with smeared photos. TRUE: tag numbers rise toward Chip and never pass 21, and the trail goes on. LABELS: 'Newest', 'Older', 'Dropped', 'First', 'Old way', 'New way'.",
+ "evidence": [
+  {
+   "claim": "Problem: the AI trained on five-second clips, cut into 21 numbered slices (the paper calls them latent frames). Page 4 also says that past its short training length 'the model enters unseen positional regimes and attention quality degrades'. Page 2 says that existing models 'are still limited to short video durations', and Figure 8 on page 8 shows how older tools slip in one-minute videos. The paper first came out in November 2025",
+   "quote": "In our experiments, the base model is trained on 5-second clips corresponding to flimit = 21 latent frames.",
+   "page": 4
+  },
+  {
+   "claim": "Headline, idea, steps and picture: new slices are numbered against the highest number the AI knows, 21, and older ones slide back. Figure 3(a) shows the newest slices as 19, 20, 21 and the older ones as 13 to 18. Page 4 also says that video is made 'in blocks of three latent frames' and that 'the oldest three latent frames are evicted'",
+   "quote": "As new latent blocks are generated, their temporal RoPE coordinates are rotated relative to the teacher’s maximum horizon flimit , while earlier latents are rotated backward to preserve their relative temporal geometry within the fixed cache window.",
+   "page": 4
+  },
+  {
+   "claim": "Steps 2 and 3, and the photo in Chip's hat: the very first slice (the 'global sink') always stays. In Figure 6(a) on page 6 its column is filled in every row, while other old slices drop out. The page calls it 'a persistent early-time sink column'. On a new order, everything is forgotten except that slice and the newest one, so that the order works 'without carrying over old semantics' (page 5). Sitting down is one of the paper's example orders, in Figure 1 and in Figure 4 (standing, jumping, sitting, singing)",
+   "quote": "When a new prompt arrives, all cached tokens are flushed except two anchors, the global sink latent frame and the last generated latent frame",
+   "page": 5
+  },
+  {
+   "claim": "Found: 50 viewers scored one-minute videos (Table 5: 'Evaluating 60 second video generations') from 1 to 5. Overall quality: 3.91 against 3.55 for the best rival, Rolling-Forcing",
+   "quote": "We conducted a user study with 50 participants recruited from Prolific, who rated each video independently on a 5-point Likert scale for two aspects: (i) overall quality given the prompt, and (ii) temporal consistency from start to end. We report the mean scores across all prompts and videos for each model. ∞-RoPE achieves the highest average overall quality (3.91) and temporal consistency (3.71), outperforming the strongest baseline, Rolling-Forcing (3.55 / 3.42)",
+   "page": 9
+  },
+  {
+   "claim": "Found: 2.458 (rounded to 2.46) for Self-Forcing, the same AI without the trick. Table 5, column Overall Quality, in the order CausVid, NOVA, SkyReels-V2, Self-Forcing, Rolling-Forcing, ∞-RoPE. Page 6 says that the team built ∞-RoPE on top of Self-Forcing, and page 3 names it as the ready-made model",
+   "quote": "3.113 1.333 2.579 2.458 3.554 3.911",
+   "page": 9
+  },
+  {
+   "claim": "Found: the longest videos scored were 240 seconds, or 4 minutes. The 9 minutes come from the row labels inside Figure 1 on page 1, '0-3 min', '3-6 min' and '6-9 min', next to a dog trotting past flowers in a park. They are part of the picture, so a text search does not find them",
+   "quote": "generate over 100 videos across four durations: 5, 60, 120, and 240 seconds",
+   "page": 7
+  },
+  {
+   "claim": "Actually: trained on five-second clips only, with no new training. Page 9 calls it 'a simple training-free mechanism' that needs no 'additional data'",
+   "quote": "a Self-Forcing model trained only on five-second videos produces highly dynamic, highquality long-form sequences",
+   "page": 2
+  },
+  {
+   "claim": "Left open: the method keeps the faults of the AI it is built on, such as wrong physics. No test in the paper runs for hours: the longest scored video is 240 seconds and the longest time label is 9 minutes",
+   "quote": "As a training-free method, ∞-RoPE inherits limitations of its base model, such as imperfect physics.",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: the AI makes 17.01 frames per second. Table 1, column Throughput (FPS), for CausVid, Self-Forcing, Rolling-Forcing and ∞-RoPE. This is how fast frames are made. The finished videos play at 16 frames a second (page 6). No GPU or other hardware is named on any of the 15 pages, nor in the two earlier arXiv versions of November and December 2025. No new training: page 9 says 'without additional data, model updates'",
+   "quote": "17.01 17.01 17.01 17.01",
+   "page": 7
+  }
+ ]
+}

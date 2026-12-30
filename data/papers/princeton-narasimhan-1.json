@@ -1,0 +1,90 @@
+{
+ "key": "princeton-narasimhan-1",
+ "headline": "Let a chatbot try many tracks and skip the dead ends",
+ "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+ "authors_html": "Shunyu Yao, Dian Yu, Jeffrey Zhao, **Karthik Narasimhan** and 3 others",
+ "venue": "NeurIPS",
+ "year": 2023,
+ "citations": 9550,
+ "url": "https://arxiv.org/abs/2305.10601",
+ "problem": "Try this: make 24 from 4, 9, 10 and 13, each used once, with +, −, × or ÷. If a step fails, you go back. In 2023, chatbots normally wrote straight through, with no going back. One bad first step could ruin the answer.",
+ "idea": "Treat each step like a fork in a railway track. The chatbot writes several next steps and judges how promising each is. A simple program follows the best, drops hopeless ones and can back up when stuck. On paper, the forks look like a tree. The chatbot, GPT-4, needs no extra training.",
+ "steps": [
+  "Ask GPT-4 for several next steps, like 10 − 4 = 6.",
+  "Let GPT-4 rate each step. Can it still lead to 24? Sure, maybe or impossible.",
+  "Keep the five best. Repeat until one number is left."
+ ],
+ "found": [
+  {
+   "big": "74%",
+   "text": "of 100 fairly hard number puzzles were solved by GPT-4 with the tree."
+  },
+  {
+   "big": "4%",
+   "text": "were solved when the same GPT-4 wrote its steps straight through, in one try."
+  },
+  {
+   "big": "60%",
+   "text": "of words were right in mini crosswords with the tree. Without it, under 16%."
+  }
+ ],
+ "assume": "The tree wins only because it gets more tries.",
+ "actually": "Even with 100 tries per puzzle, GPT-4 without the tree solved only 49%. One right answer was enough. Judging each step beat starting over 100 times.",
+ "unknown": "how well this works on bigger real jobs, such as coding. The main tests were puzzles and short texts.",
+ "compute": "The paper names no hardware. With the tree, GPT-4 wrote about as much per puzzle as in 100 single tries.",
+ "word": {
+  "term": "search tree",
+  "def": "a map of choices, where each step splits into several next steps."
+ },
+ "caption": "The task: make 24 from 4, 9, 10 and 13. At each fork, Chip checks every track. Green looks promising, red is hopeless. The glowing line is 10 − 4 = 6, then 13 − 9 = 4, then 4 × 6 = 24.",
+ "alt": "Seen from above, one railway track splits at three forks like a tree. Red signals and striped barriers mark the dead ends. Chip drives a steam engine that pulls cars numbered 4, 9, 10 and 13, and looks through a telescope along one glowing track to a station marked 24.",
+ "topic": "language",
+ "scene": "A busy railway yard on a bright morning, seen from above. The one big thing is a fan of tracks. It starts as one line on the left and splits at three forks, like a tree lying on its side. Chip leans out of a steam engine at the first fork and checks signals. The engine pulls four freight cars numbered 4, 9, 10, 13. Must be true: green signals mark promising branches. Red ones mark hopeless branches, which end at barriers. One glowing line runs through all three forks to a station. Labels, fork one: “10 − 4 = 6” green, “4 + 9 = 13” red. Fork two: “13 − 9 = 4” green, “13 − 6 = 7” red. Fork three: “4 × 6 = 24” green.",
+ "evidence": [
+  {
+   "claim": "GPT-4 solved 74% with the tree and 4% when it wrote its steps straight through. The 4% is the average of single tries (page 5: “we sample IO and CoT prompting for 100 times for average performance”)",
+   "quote": "while GPT-4 with chain-of-thought prompting only solved 4% of tasks, our method achieved a success rate of 74%",
+   "page": 1
+  },
+  {
+   "claim": "100 fairly hard puzzles, numbers 901 to 1,000 of 1,362 sorted from easy to hard; use each number once to make 24",
+   "quote": "use a subset of relatively hard games indexed 901-1,000 for testing. For each task, we consider the output as success if it is a valid equation that equals 24 and uses the input numbers each exactly once. We report the success rate across 100 games as the metric.",
+   "page": 5
+  },
+  {
+   "claim": "The puzzle 4, 9, 10, 13 and its three sums (the order and the red branches in the picture follow Figure 2 on the same page)",
+   "quote": "given input “4 9 10 13”, the thoughts could be “13 - 9 = 4 (left: 4 4 10); 10 - 4 = 6 (left: 4 6); 4 * 6 = 24 (left: 24)”",
+   "page": 5
+  },
+  {
+   "claim": "How it works: three steps, each joining two numbers into one; rate each step; keep the five best",
+   "quote": "The same “propose prompt” is used for all 3 thought steps, though it only has one example with 4 input numbers. We perform a breadth-first search (BFS) in ToT, where at each step we keep the best b = 5 candidates. To perform deliberate BFS in ToT, as shown in Figure 2(b), we prompt LM to evaluate each thought candidate as “sure/maybe/impossible” with regard to reaching 24.",
+   "page": 5
+  },
+  {
+   "claim": "The big idea: GPT-4 writes and judges the steps, while a search program picks which to follow and can back up (page 4: “two relatively simple search algorithms”; backing up was used for the crosswords, page 7). No extra training: page 4, “No extra training is needed, just a pre-trained LM is sufficient.”",
+   "quote": "we combine this language-based capability to generate and evaluate diverse thoughts with search algorithms, such as breadth-first search (BFS) or depth-first search (DFS), which allow systematic exploration of the tree of thoughts with lookahead and backtracking.",
+   "page": 2
+  },
+  {
+   "claim": "Actually: 100 tries per puzzle without the tree, any right answer counts, still 49%",
+   "quote": "best of 100 CoT samples achieve a success rate of 49%, but still much worse than exploring more nodes in ToT (b > 1).",
+   "page": 6
+  },
+  {
+   "claim": "Mini crosswords: 60% of words right against under 16%; without the tree there is no going back (tests of May 2023, see the footnote on page 5)",
+   "quote": "IO and CoT prompting methods perform poorly with a word-level success rate less than 16%, while ToT significantly improves all metrics, achieving a word-level success rate of 60% and solving 4 out of 20 games. Such an improvement is not surprising, given IO and CoT lack mechanisms to try different clues, make changes to decisions, or backtrack.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: the main tests were three fairly simple tasks (two kinds of puzzle and a short writing task; page 1 names them: “Game of 24, Creative Writing, and Mini Crosswords”); real jobs such as coding are still to be studied",
+   "quote": "as an initial step this work only explores three relatively simple tasks that challenges GPT-4 (see Appendix B.2 for some GPT-3.5 experiment results) and calls of better search and planning abilities incorporated with LMs. However, as we begin to deploy LMs for more real-world decision making applications (e.g. coding, data analysis, robotics, etc.), more complex tasks could emerge",
+   "page": 9
+  },
+  {
+   "claim": "Computer used: per number puzzle, the tree wrote 5,500 tokens (pieces of words) and 100 straight tries wrote 6,700. The paper gives costs in dollars and names no hardware",
+   "quote": "solving a problem with ToT requires 5.5k completion tokens, close to 100 CoT trials (6.7k tokens). But the performance of ToT is better than best of 100 independent CoT trials.",
+   "page": 14
+  }
+ ]
+}

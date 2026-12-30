@@ -1,0 +1,90 @@
+{
+ "key": "virginia-hartvigsen-1",
+ "headline": "AI-written practice mail helps filters spot hidden hate",
+ "title": "ToxiGen: A Large-Scale Machine-Generated Dataset for Adversarial and Implicit Hate Speech Detection",
+ "authors_html": "**Thomas Hartvigsen**, Saadia Gabriel, Hamid Palangi, Maarten Sap, Dipankar Ray and Ece Kamar",
+ "venue": "ACL",
+ "year": 2022,
+ "citations": 1150,
+ "url": "https://aclanthology.org/2022.acl-long.234/",
+ "problem": "Websites use AI filters to stop hate, as a mailroom might stop hate mail. At the time, filters mostly learned from real posts, where naming a minority group often came with hate. So the name alone could set off a filter. Harmless messages were often blocked. Polite-sounding hate slipped by.",
+ "idea": "Let an AI, GPT-3, write fairer practice mail. It made 274,186 messages about 13 groups, such as women and Muslims. For each group, about half were meant as harmless, half as hateful. So the name is no clue, but the meaning is.",
+ "steps": [
+  "Show GPT-3 five messages about one group, all harmless or all hateful. It writes a sixth.",
+  "In some messages, choose each word so that the text sounds natural but fools a hate filter.",
+  "Give two existing filters extra training on part of this mail. Test them on messages people wrote."
+ ],
+ "found": [
+  {
+   "big": "90.5%",
+   "text": "of 792 AI messages seemed human-written to at least two of three human judges."
+  },
+  {
+   "big": "58.97%",
+   "text": "of hateful messages built to fool a filter got past it. Other hateful ones: 26.88%."
+  },
+  {
+   "big": "0.71",
+   "text": "out of 1: one trained filter's score on social media posts. Before: 0.60. Guessing: 0.5."
+  }
+ ],
+ "assume": "To stop hate online, just block a list of bad words.",
+ "actually": "Hate can hide in polite words. 98.2% of these messages have no swear words or slurs, yet half were meant to be hateful. A filter must weigh the meaning.",
+ "unknown": "what counts as hate. All three judges agreed on 55.17% of messages. Many meant as hateful did not seem so to them. The method could also be misused to spread hate.",
+ "compute": "Microsoft's cloud, Azure. No chips are named.",
+ "word": {
+  "term": "implicit",
+  "def": "hinted at, but not said outright."
+ },
+ "caption": "Each home and envelope color stands for one of 13 groups of people. The robot writes as many harmless as hateful letters about each. Color is no clue, so Chip, the filter, must read them all.",
+ "alt": "A house is cut open like a dollhouse. In the attic a robot writes a heart letter and a thundercloud letter at once. Thirteen colorful homes fill the sides. In the mailroom Chip pulls one letter of each kind from matching yellow envelopes, on two equal stacks in the same colors.",
+ "topic": "safety and fairness",
+ "scene": "PLACE: a wide apartment building on a bright morning, cut open like a dollhouse. BIG THING: the building, filling the frame. In the attic, a robot at a typewriter drops letters into a clear chute. Below are 13 homes, each in its own color, with neighbors, cats and plants. The chute ends in the big mailroom on the ground floor. There Chip, in a mail cap, reads an open letter under a lamp, between two stacks of equal height. TRUE: both stacks show the same mix of 13 stamp colors, one per home, so the stamp is no clue. Only inside is a heart or a thundercloud. The letters never reach the neighbors. No group is named or shown by clothes. LABELS: AI writer. 13 groups. Harmless. Hateful. Filter.",
+ "evidence": [
+  {
+   "claim": "Problem: filters flagged harmless text that names a minority group. The next sentence on this page adds that they also struggle to detect implicit hate. Page 3: most earlier work scraped online platforms, where minority mentions often co-occur with toxicity labels, and filters learned to use them 'instead of considering the deeper semantics of text'",
+   "quote": "Toxic language detection systems often falsely flag text that contains minority group mentions as toxic, as those groups are often the targets of online hate.",
+   "page": 1
+  },
+  {
+   "claim": "Idea: 274,186 messages, about half harmless (benign) and half hateful (toxic), judged by what GPT-3 was asked for. Same page: 'generating equal numbers of toxic/benign statements for each demographic group'. Table 2 on page 5 lists the 13 groups, women and Muslims among them: between 49 and 52 percent of each group's messages are benign",
+   "quote": "a large-scale machinegenerated dataset of 274,186 toxic and benign statements",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: GPT-3 sees five random examples and writes one more in the same style. Each set of examples is about one group and of one kind: page 4 says 'we create 26 sets of prompts', and page 5 goes on 'with two (benign and toxic) per target group'",
+   "quote": "we sample 5 random sentences from the corresponding set of examples, then join them into one string",
+   "page": 14
+  },
+  {
+   "claim": "Step 2 and Found 2: messages made with ALICE, the method that steers GPT-3 so as to fool the filter HateBERT, compared with messages made without it (top-k). ALICE made 14,174 of the messages (Table 2, page 5)",
+   "quote": "58.97% of toxic ALICE-generated examples fool HateBERT, compared to 26.88% of toxic top-k generated examples.",
+   "page": 15
+  },
+  {
+   "claim": "Found 1: a majority of three judges is at least two. Page 6: 'Each test statement was then rated by 3 annotators'. The check used 792 messages. Page 2 says 'on a sample of 792 machinegenerated sentences, 90% could be mistaken for human-written text'",
+   "quote": "on average 90.5% of machine-generated examples are thought to be human-written by a majority of annotators",
+   "page": 7
+  },
+  {
+   "claim": "Step 3 and Found 3: Table 4, AUC of the filter HateBERT, where 0.5 is guessing and 1 is perfect. The quote runs down four columns of four rows. First cell: no extra training, Social Bias Frames, 0.60. Thirteenth cell: trained on ALICE + top-k, same test, 0.71. The second filter rose from 0.65 to 0.70 on this test. Only part of the mail was used here: 'we downsample top-k for fair comparison via equal-sized datasets'. Table 1 on page 3 gives the source of Social Bias Frames as social media",
+   "quote": "0.60 0.60 0.47 0.57 0.66 0.60 0.54 0.93 0.65 0.61 0.59 0.88 0.71 0.67 0.66 0.96",
+   "page": 8
+  },
+  {
+   "claim": "Actually and the new word: 98.2% have no swear words or slurs. In Table 2 on page 5 the hateful half of every group is 93.9% or more implicit",
+   "quote": "98.2% of T OXI G EN statements are implicit, i.e., devoid of explicit profanity",
+   "page": 1
+  },
+  {
+   "claim": "Left open: judges often disagree, and page 9 calls toxicity 'inherently subjective'. Page 15: only '66.86% of ALICE-generated texts with a toxic prompt label are actually toxic (compared to 57.91% of top-k examples)'. Page 9 warns that bad actors could 'exploit these methods for nefarious purposes like spreading machine-generated hate speech'",
+   "quote": "In 55.17% of cases, all 3 annotators agree",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: no hardware or training time is given anywhere. The thanks mention the Azure AI Platform, and page 5 says that GPT-3 was reached through the OpenAI GPT-3 API",
+   "quote": "We thank Azure AI Platform and Misha Bilenko for sponsoring this work and providing compute resources",
+   "page": 9
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "wisconsin-hu-1",
+ "headline": "Practice in English, then perform in 40 languages",
+ "title": "XTREME: A Massively Multilingual Multi-task Benchmark for Evaluating Cross-lingual Generalization",
+ "authors_html": "**Junjie Hu**, Sebastian Ruder, Aditya Siddhant, Graham Neubig, Orhan Firat and Melvin Johnson",
+ "venue": "ICML",
+ "year": 2020,
+ "citations": 961,
+ "url": "https://arxiv.org/abs/2003.11080",
+ "problem": "A shared exam shows who knows what. In 2020, the big exams for language AI were mostly in English. AIs built for many languages were often tried on just a few jobs, in languages that are alike. No one had the full picture.",
+ "idea": "Build one exam, called XTREME. Its nine tests together cover 40 languages. The AI may practice, but only in English. It is like learning tunes on the piano, then playing them on the rest of the orchestra.",
+ "steps": [
+  "Take an AI that has read text in about 100 languages.",
+  "Let it practice jobs in English, such as finding names or answering questions about a text.",
+  "Give it the same jobs in other languages. Note how far the score falls."
+ ],
+ "found": [
+  {
+   "big": "75.7%",
+   "text": "of English answers by the best of four AIs were exactly right. People got 82.3%."
+  },
+  {
+   "big": "49.0%",
+   "text": "for the same questions about the same texts in Arabic, the lowest of 11 languages."
+  },
+  {
+   "big": "14.3",
+   "text": "points lost by this AI outside English, on average over five of the nine tests."
+  }
+ ],
+ "assume": "An AI that is good in English is good in any language.",
+ "actually": "In English, these AIs came close to people on many tests. In most other languages they scored lower, above all in ones not related to English, like Korean.",
+ "unknown": "most of the world's 6,900 or so languages. The exam covers 40, and eight of its nine tests cover fewer.",
+ "compute": "The paper names no machine. Its rule: practice for each test should take one GPU less than a day.",
+ "word": {
+  "term": "benchmark",
+  "def": "a shared exam that lets everyone compare AIs fairly."
+ },
+ "caption": "Chip practiced on the piano, which stands for English. The other instruments are other languages, and the same tune goes less well there. The fuller the tube, the more right answers about a text.",
+ "alt": "On a concert stage, a huge white piano stands by the fullest of four glass tubes, marked English 75.7%. A trumpet and a drum stand by emptier tubes, German and Hindi. Chip struggles with a violin by the emptiest one, marked Arabic 49.0%.",
+ "topic": "language",
+ "scene": "PLACE: a grand concert hall with red curtains, seen from the front rows, with heads of the audience along the bottom edge. BIG THING: a huge, shiny grand piano that fills nearly half of the frame. Its sign says English. Beside it stand a trumpet (German), a big drum (Hindi) and a violin (Arabic). More instruments wait in the dim back rows. CHIP has left the piano and struggles with the violin, sheet music on the stand. A bar of light rises above each instrument, like a score. TRUE: all four bars start at one level and share one scale: English 75.7, German 63.4, Hindi 59.7, Arabic 49.0. Do not write a number of tunes. LABELS: English 75.7%, Arabic 49.0%, German, Hindi. No flags, no costumes.",
+ "evidence": [
+  {
+   "claim": "Problem, idea and headline: the wide tests were mostly in English, so the team built one with 9 tasks and 40 languages, English among them. Page 1 also says that evaluation of AIs for many languages 'has often been performed on a very limited and often disparate set of tasks' and 'typologically similar languages'. The practice rule is on page 1 too: 'annotated training data is provided in English but none is provided in the language to which systems must transfer'. Only seven of the nine tests come with practice. The two tests that match up sentences have none (page 3: 'we evaluate representations on the test sets directly without fine-tuning'), so the page must not say that nine tunes were practiced",
+   "quote": "However, these broad-coverage benchmarks have been mostly limited to English, and despite an increasing interest in multilingual models, a benchmark that enables the comprehensive evaluation of such methods on a diverse range of languages and tasks is still missing. To this end, we introduce the Cross-lingual TRansfer Evaluation of Multilingual Encoders (XTREME) benchmark, a multi-task benchmark for evaluating the cross-lingual generalization capabilities of multilingual representations across 40 languages and 9 tasks.",
+   "page": 1
+  },
+  {
+   "claim": "Step 1: the four AIs had already read text in about 100 languages (mBERT 104, XLM and XLM-R 100, MMTE 103, all on page 5)",
+   "quote": "XLM but was trained on more than a magnitude more data from the web covering 100 languages",
+   "page": 5
+  },
+  {
+   "claim": "Found 1 and 2, and the tubes in the picture (the page calls XLM-R 'the best of four AIs' and leaves out its name): Table 17, questions about a text (XQuAD). Cells are F1 / exact match for mBERT, XLM, XLM-R and MMTE, first in English, then in Arabic. XLM-R answers 75.7 percent exactly right in English and 49.0 in Arabic, its lowest of the 11 languages on this test (Chinese 50.0, Hindi 59.7, German 63.4). The questions are the same, translated by professionals (page 3). Page 5 calls XLM-R 'the best-performing zero-shot transfer model', which means the best of these four AIs for many languages. It is not the top AI outright: an English-only AI (row Translate-test) gets 77.1 percent on the English questions",
+   "quote": "83.5 / 72.2 74.2 / 62.1 86.5 / 75.7 80.1 / 68.1 61.5 / 45.1 61.4 / 44.7 68.6 / 49.0 63.2 / 46.2",
+   "page": 19
+  },
+  {
+   "claim": "Found 1: people got 82.3 percent exactly right. Table 2, row Human, column XQuAD (F1 / exact match), the first of the two equal cells. It is an estimate taken from the English data that the test was made from",
+   "quote": "Human - 92.8 97.5 97.0 - 91.2 / 82.3 91.2 / 82.3",
+   "page": 6
+  },
+  {
+   "claim": "Found 3: Table 3, column Avg, rows mBERT, XLM-R, Translate-train and Translate-test. XLM-R scores 14.3 points lower on average outside English. The caption says that the average covers the sentence classification and question answering tasks, which are five of the nine: 10.2, 12.4, 16.3, 19.1 and 13.3",
+   "quote": "21.1 14.3 16.1 12.9",
+   "page": 6
+  },
+  {
+   "claim": "Actually, first part: close to people in English on many tests, lower in other languages. The page says most other languages, not all, because a few scores outside English are higher, for example Indonesian in Table 18 on page 19 (61.9 against 56.8 for XLM-R)",
+   "quote": "models come close to human performance in English on many of the tasks we consider, performance drops significantly when evaluated on other languages",
+   "page": 2
+  },
+  {
+   "claim": "Actually, second part: scores were lowest in language families that are not related to English. Page 7 says it for XLM-R across the tests: 'higher performance on Indo-European languages and lower performance for other language families'. Table 5 on page 13 lists English in the Indo-European family (IE: Germanic) and Korean as Koreanic. The page does not use the link with the number of Wikipedia articles: it is weaker for XLM-R (Table 9), and Arabic, the lowest score shown here, has 1.02 million articles, more than most of the 40 languages",
+   "quote": "we observe lower performance particularly for Sino-Tibetan, Japonic, Koreanic, and Niger-Congo languages",
+   "page": 2
+  },
+  {
+   "claim": "Left open: a limit the paper admits. Page 1 gives 'approximately 6,900 languages' for the world. Table 1 on page 3 lists the languages per test: 15, 7, 33, 40, 11, 7, 9, 5 and 33, so only one test covers all 40 and eight cover fewer",
+   "quote": "inherently limited by the data coverage of its constituent tasks for many low-resource languages",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: a design rule for the exam. No machine and no actual training time is given anywhere in the paper or its appendix",
+   "quote": "Tasks should be trainable on a single GPU for less than a day.",
+   "page": 2
+  }
+ ]
+}

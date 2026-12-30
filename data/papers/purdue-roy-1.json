@@ -1,0 +1,90 @@
+{
+ "key": "purdue-roy-1",
+ "headline": "Make a trained AI talk in flashes, like fireflies",
+ "title": "Going Deeper in Spiking Neural Networks: VGG and Residual Architectures",
+ "authors_html": "Abhronil Sengupta, Yuting Ye, Robert Wang, Chiao Liu and **Kaushik Roy**",
+ "venue": "Frontiers in Neuroscience",
+ "year": 2019,
+ "citations": 1531,
+ "url": "https://arxiv.org/abs/1802.02627",
+ "problem": "Brain cells talk a bit like fireflies: a short pulse, called a spike, then quiet. AI built this way could save power, if a chip switches off its quiet parts. But back then, most such networks had few layers of cells and only read single digits.",
+ "idea": "Make a spiking copy of a trained network. Each cell adds up pulses and sends its own once the total hits a mark. Too high, and deep layers stay quiet too long. Too low, and weak and strong look alike. An older recipe read the marks off the original. This one sets them while real pulses run.",
+ "steps": [
+  "Train an ordinary network to name photos. Copy it.",
+  "Send in pulses. The strongest burst sets layer 1's mark.",
+  "Do the same for each layer below. Then show it photos: the answer with the most spikes wins."
+ ],
+ "found": [
+  {
+   "big": "30.04%",
+   "text": "of photos named wrong by a 16-layer copy. Original: 29.48%. Older recipe: 30.61%."
+  },
+  {
+   "big": "34.53%",
+   "text": "wrong for a deeper, 34-layer copy. Its original: 29.31%, so it lost more."
+  },
+  {
+   "big": "2,500",
+   "text": "quick looks at each of 50,000 photos. An ordinary network needs just one."
+  }
+ ],
+ "assume": "A spiking network saves energy by doing less math.",
+ "actually": "In a run of 500 looks, the 16-layer copy did about twice the original's math. But it only adds. The original multiplies too, at about ten times the energy per step.",
+ "unknown": "how much energy a real chip would save, and how much time it would take.",
+ "compute": "Eight GPUs for the big photo set, two for a smaller one. The paper gives no GPU type or hours.",
+ "word": {
+  "term": "threshold",
+  "def": "the mark that a cell's total must reach before it sends a spike."
+ },
+ "caption": "Each firefly is a cell. Flashes fill its belly. At the red mark it flashes once, then starts over. Chip sets the marks level by level, as real flashes fall: the strongest burst shows how high.",
+ "alt": "At dusk in a rainforest, a glowing photo of a sailboat on a giant tree drops flashes on a row of small fireflies with glass bellies. The ones lit up to their red hoop flash too. On the branch below, Chip, in a climbing helmet, slides the red hoop on a big firefly to the top of its light. On the dark lowest level, fireflies sleep and have no hoops yet.",
+ "topic": "systems",
+ "scene": "Place: a rainforest canopy walk at dusk, with rope bridges, huge leaves and hanging vines. The ONE big thing: a giant tree that fills the frame. On its branches, four levels one below another, sit big friendly fireflies. A glowing photo of a sailboat hangs at the top and sends the first flashes. Each belly is a lamp that fills with light. A red mark shows how full it must be. Chip, on the bridge at level three, sets that mark while flashes arrive from level two. Must be true: flashes are all alike and go only downward. On one level, all marks sit equally high. Each lower level is darker. Level four has no marks yet. No numbers. Labels: Photo in, Mark set, Setting the mark, Next level.",
+ "evidence": [
+  {
+   "claim": "Problem: brain cells use spikes (page 1: neurons in the brain process 'binary spike-based information'), a chip made for spikes can switch off the parts that get none, and most spiking networks were shallow, with few layers, and read digits (MNIST is a set of handwritten digits). The fireflies are a comparison made for this book and do not come from the paper",
+   "quote": "the hardware overhead (power consumption) for such a spike or event-based hardware would be significantly reduced since large sections of the network that are not driven by incoming spikes can be power-gated (Chen et al. (1998)). However, the vast majority of research on SNNs have been limited to very simple and shallow network architectures on relatively simple digit recognition datasets like MNIST",
+   "page": 1
+  },
+  {
+   "claim": "Idea, new word and caption: a cell adds up incoming pulses, fires when the total crosses its mark (the threshold), then starts again from zero",
+   "quote": "integrates incoming spikes and generates an output spike whenever the membrane potential cross a particular threshold vth . The membrane potential is reset to zero at the generation of an output spike.",
+   "page": 4
+  },
+  {
+   "claim": "Idea: with too high a mark, deep layers stay quiet for a long time. The same page says that a mark that is too low makes the network 'lose any ability to distinguish between different magnitudes', so weak and strong look alike",
+   "quote": "A relatively high firing threshold can cause a huge delay for neurons to generate output spikes. For deep architectures, such a delay can quickly accumulate and cause the network to not produce any spiking outputs for relatively long periods of time.",
+   "page": 4
+  },
+  {
+   "claim": "Idea, steps 2 and 3, and picture: each layer has one mark, set to the strongest input that the layer gets at one moment while real spikes run, one layer after another. The older recipe (Diehl et al. 2015) read the marks off the ordinary network (page 5). Page 3: the answer goes by the spike count of the last layer. Page 13: deeper layers spike less, so lower levels are darker. Page 4: every input has its own weight and some weights are negative, so the caption does not say that every flash adds light",
+   "quote": "we weight-normalize the first layer depending on the maximum spike-based input received by the first layer. After the threshold of the first layer is set, we are provided with a representative spike train at the output of the first layer which enables us to generate the input spike-stream for the next layer. The process is continued sequentially for all the layers of the network. The main difference between our proposal and prior work (Diehl et al. (2015)) is the fact that the proposed weight-normalization scheme accounts for the actual SNN operation during the conversion process.",
+   "page": 6
+  },
+  {
+   "claim": "Found: wrong first guesses, 30.04% for the 16-layer spiking copy, 29.48% for its original, 30.61% for the older recipe. Table 2, 16-layer VGG network, numbers outside the brackets",
+   "quote": "VGG-16 (ANN model based conversion) 29.48% (10.61%) 30.61% (11.21%) 1.13% (0.6%) VGG-16 (SPIKE-NORM) 29.48% (10.61%) 30.04% (10.99%) 0.56% (0.38%)",
+   "page": 12
+  },
+  {
+   "claim": "Found: the deeper copy (ResNet-34, a different design with 34 layers) got 34.53% wrong, its original 29.31%, after 2,500 quick looks (time steps) at each photo. Page 9: the 16-layer network was also scored after 2,500. Page 11: tested on 'the entire 50, 000 ImageNet 2012 validation set'. Page 13: an ordinary network needs 'a single feed-forward pass per image'. Page 8: in the 34-layer copy only the first layers got their marks this way, 'while using a unity threshold-balancing factor for the later residual layers', so the page does not say that the full recipe was used there",
+   "quote": "The baseline ANN is trained with an error of 29.31% while the converted SNN error is 34.53% at the end of 2500 timesteps.",
+   "page": 11
+  },
+  {
+   "claim": "Actually: the 16-layer spiking copy did 1.975 times as many steps of math as its original. This was counted over 500 looks, not the 2,500 looks behind the scores (page 13: 'We used 500 timesteps for accumulating the spike-counts for VGG networks while 2000 time-steps were used for ResNet architectures'). The 34-layer copy did 2.4 times as many over 2,000 looks. Each step is a plain add (AC) instead of a multiply and add (MAC). An order of magnitude is roughly ten times",
+   "quote": "for the VGG network, the ratio of SNN AC operations to ANN MAC operations is 1.975 while the ratio is 2.4 for the ResNet (the metric includes only ReLU/IF spiking neuron activations in the network). However, note the fact that a MAC operation involves an order of magnitude more energy consumption than an AC operation",
+   "page": 14
+  },
+  {
+   "claim": "Left open: the energy saved and the time needed are not worked out. Page 14 on time: 'An exact estimate of the delay comparison is outside the scope of this article.'",
+   "quote": "While an estimate of the actual energy consumption reduction for SNN mode of operation is outside the scope of this current work",
+   "page": 13
+  },
+  {
+   "claim": "Computer used: eight GPUs to train on the big photo set (ImageNet), two for the smaller one (CIFAR-10). No GPU type and no hours appear anywhere in the paper",
+   "quote": "Networks used for the CIFAR-10 dataset are trained on 2 GPUs with a batchsize of 256 for 200 epochs, while ImageNet training is performed on 8 GPUs for 100 epochs with a similar batchsize.",
+   "page": 9
+  }
+ ]
+}

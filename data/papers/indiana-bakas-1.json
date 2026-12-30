@@ -1,0 +1,90 @@
+{
+ "key": "indiana-bakas-1",
+ "headline": "Mark 243 brain tumors once, so anyone can study them",
+ "title": "Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features",
+ "authors_html": "**Spyridon Bakas**, Hamed Akbari, Aristeidis Sotiras and 6 others",
+ "venue": "Scientific Data",
+ "year": 2017,
+ "citations": 3943,
+ "url": "https://doi.org/10.1038/sdata.2017.117",
+ "problem": "An MRI scanner can look inside your head without cutting. A public archive already held such scans from over 400 people with brain tumors. But the scans came without marks to show where each tumor was, or which part was which. So nobody could make full use of them.",
+ "idea": "Work like a painter's studio: a helper paints first, and a master has the last word. A program colors in each tumor. People fix its slips until an expert doctor approves. Then anyone can study the marked scans or train AI on them.",
+ "steps": [
+  "Pick the 243 scans with no clear sign of surgery.",
+  "Click some sample spots. A program then colors the tumor's bright part, darker part and swelling.",
+  "Have three people fix its mistakes, small and big, until a doctor with 14 years of experience is satisfied."
+ ],
+ "found": [
+  {
+   "big": "0.96",
+   "text": "typical overlap of the program's whole-tumor marks with the fixed ones. A full match is 1."
+  },
+  {
+   "big": "0.86",
+   "text": "the same for the bright part alone. For its size, it needed more fixing."
+  },
+  {
+   "big": "700+",
+   "text": "measurements per tumor are shared too, such as size and brightness."
+  }
+ ],
+ "assume": "Experts always know exactly where a tumor ends.",
+ "actually": "Even experts are often unsure of the exact edge. So the team fixed only the clear mistakes. If a small patch was unclear, the program's color stayed.",
+ "unknown": "what each measurement says about a tumor's biology. The team shares them so others can find out.",
+ "compute": "The paper does not say. Its software is public.",
+ "word": {
+  "term": "annotation",
+  "def": "a mark that explains part of a picture."
+ },
+ "caption": "The giant canvas is a brain scan. Chip is the program and colors in the tumor first, one color for each part. A painter mends a slip, a doctor checks, and copies go out to everyone.",
+ "alt": "In a sunny painter's studio, Chip stands on a ladder and paints a tumor in three colors on a giant gray brain scan. A painter covers one spill with a fine brush, a doctor checks through a magnifying glass, and small copies hang on a line that runs to the neighbors' windows.",
+ "topic": "health and biology",
+ "scene": "A sunny painter's studio with a slanted glass roof, jars of brushes and a paint-splashed floor. The ONE big thing is a giant canvas on an easel: a gray brain scan seen from above. On one side sits the tumor in three flat colors: a bright ring, a darker middle and a wide, soft patch of swelling around both. Chip, in an apron, stands on a ladder with a dripping brush. One blob of paint ran too far. A person on a stool fixes it with a fine brush while a doctor checks. Small copies hang on a line that runs out of the open door. Must be true: Chip paints first, people fix after, just one spot changes here. Labels: Brain scan. Program paints. People fix. Open to everyone.",
+ "evidence": [
+  {
+   "claim": "Problem: scans from over 400 people came without marks. Page 2 counts 262 + 199 scans ('consist of 262 [Data Citation 1] and 199 [Data Citation 2] mMRI scans') and Table 1 on page 3 counts them as patients",
+   "quote": "the data available in TCIA lack accompanying annotations allowing to fully exploit their potential in clinical and computational studies",
+   "page": 2
+  },
+  {
+   "claim": "Headline, step 1 and the end of the idea: 243 scans (135 + 108), open to all. Page 8 says how they were picked: scans that 'do not have clear evidence of prior instrumentation', so no clear sign of surgery. Page 2 says the marks are for study and for 'evaluation and training of computational models', so also for training AI",
+   "quote": "(n = 243) of the multi-institutional glioma collections of The Cancer Genome Atlas (TCGA), publicly available in The Cancer Imaging Archive (TCIA)",
+   "page": 1
+  },
+  {
+   "claim": "Step 2: people click sample spots in each scan before the program runs (page 8: 'manually initialize seed-points required for the initialization of GLISTRboost'; page 5: three or more 'for each brain tissue label'). Then three parts get a color. Bright = 'enhancing' ('hyper-intensity in T1-Gd'), darker = 'non-enhancing' ('typically hypo-intense in T1-Gd'), swelling = edema (page 4)",
+   "quote": "delineate the enhancing part of the tumor core (ET), the non-enhancing part of the tumor core (NET), and the peritumoral edema (ED)",
+   "page": 4
+  },
+  {
+   "claim": "Idea and step 3: three people ('two computational imaging scientists (S.B., A.S.) and a medical doctor (H.A.)', same page) fix the program's marks until a doctor with 14 years of experience is satisfied",
+   "quote": "with 14 years of experience. The corrected labels were then iteratively re-evaluated by the latter and re-iterated until they were satisfactory segmented.",
+   "page": 9
+  },
+  {
+   "claim": "0.96 for the whole tumor (WT) and 0.86 for the bright part (ET): the median overlap (Jaccard, 1 = full match) of the program's marks with the corrected ones. The lower number means that more of the bright part changed, for its size. The scene shows one small fix. Figure 3 on page 7 shows that other scans needed major corrections",
+   "quote": "Jaccard values for the three regions of interest i.e., WT, TC, ET, were equal to 0.96 (0.93 ± 0.1), 0.87 (0.78 ± 0.23), and 0.86 (0.73 ± 0.29), respectively.",
+   "page": 9
+  },
+  {
+   "claim": "700+ ('more than 700') measurements per tumor, such as size ('volumetric') and brightness ('intensity')",
+   "quote": "An extensive panel of more than 700 radiomic features is extracted volumetrically (in 3D)",
+   "page": 7
+  },
+  {
+   "claim": "Actually: experts are often unsure of the edge ('there is high uncertainty'). Clear mistakes were fixed ('obvious under- or over-segmented' regions) and unclear small patches 'were left as segmented by GLISTRboost', the program (all on the same page)",
+   "quote": "uncertainty among neurosurgeons, neuroradiologists, and imaging scientists in delineating these boundaries",
+   "page": 6
+  },
+  {
+   "claim": "Left open: what each measurement says about a tumor's biology (the sentence starts 'The biological significance')",
+   "quote": "of these individual radiomic features remains unknown, but we include them here to facilitate research on their association with molecular markers",
+   "page": 7
+  },
+  {
+   "claim": "Computer used: no hardware or training time is named for this work. Page 8 only says that the public web portal runs on the lab's 'High Performance Computing resources'. The software is public",
+   "quote": "segmentation labels are based on publicly available tools",
+   "page": 8
+  }
+ ]
+}

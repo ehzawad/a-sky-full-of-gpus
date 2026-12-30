@@ -1,0 +1,90 @@
+{
+ "key": "rit-li-1",
+ "headline": "The hidden water behind a chatbot's answers",
+ "title": "Making AI Less “Thirsty”: Uncovering and Addressing the Secret Water Footprint of AI Models",
+ "authors_html": "**Pengfei Li**, Jianyi Yang, Mohammad A. Islam and Shaolei Ren",
+ "venue": "Communications of the ACM 68(7) (arXiv preprint 2023)",
+ "year": 2025,
+ "citations": 1311,
+ "url": "https://arxiv.org/abs/2304.03271",
+ "problem": "Chatbots run in data centers, buildings full of hot computers. Many of the buildings are cooled by evaporating clean water. Making their electricity uses up water too. Fact sheets for AI models often listed carbon pollution, but not water.",
+ "idea": "Count the water for the electricity too, not just for the cooling. For each unit of electricity, add what evaporates at the data center and at power plants. The team tried this on GPT-3, the model that ChatGPT grew out of. Place, weather and hour change the total, so choosing well can save water.",
+ "steps": [
+  "Find out how much electricity the AI uses.",
+  "Find out how much water each unit of electricity uses up, at the data center and at power plants.",
+  "Multiply, add up, and repeat for each place."
+ ],
+ "found": [
+  {
+   "big": "500 ml",
+   "text": "of water, a small bottle, for roughly 10 to 50 GPT-3 answers of 150 to 300 words."
+  },
+  {
+   "big": "5.4",
+   "text": "million liters to train GPT-3, an estimate for Microsoft's average US data center."
+  },
+  {
+   "big": "15.3",
+   "text": "million liters if the training took place in Washington state. In Texas: 2.4 million."
+  }
+ ],
+ "assume": "AI lives in the cloud, so it cannot use up water.",
+ "actually": "The cloud is made of real computers. Training GPT-3 took an estimated 700,000 liters to cool them and 4.7 million more to make their electricity.",
+ "unknown": "where GPT-3 was trained, how much water later models use up, and how much goes into making chips.",
+ "compute": "The paper does not say. It works from published figures.",
+ "word": {
+  "term": "water footprint",
+  "def": "fresh water that is used up, mostly by evaporating, to make or run something."
+ },
+ "caption": "Eight equal jars stand for the water GPT-3 uses up in the US, on average: one for cooling, seven for making its electricity. At night, cooling takes less. Chip leaves a water footprint.",
+ "alt": "On a moonlit night, Chip leads four camels across violet desert dunes. They carry eight equal jars: one orange jar for cooling and seven blue jars for electricity. Water rises from every jar, and Chip leaves a trail of wet blue footprints.",
+ "topic": "systems",
+ "scene": "Place: a desert at night, with blue dunes, a huge moon and stars. The ONE big thing is a caravan of four camels walking in a line across the whole frame. Each camel carries two big clay jars, so there are eight jars, all the same size. One jar is orange, for cooling the computers. The other seven are blue, for making the electricity. A thin wisp of vapor rises from each jar, because this water is used up. Chip walks in front with a lantern and holds the rope of the first camel. Must be true: exactly eight equal jars, one orange and seven blue, and a cool night, not a hot day. Labels: '1 jar: cooling', '7 jars: electricity', 'Cool night, less water'.",
+ "evidence": [
+  {
+   "claim": "Problem: many data centers are cooled by letting water evaporate. Page 1 names both uses, 'freshwater consumed for cooling the servers and for electricity generation'. Page 3 adds that the water must be clean, to avoid clogged pipes and bacteria",
+   "quote": "water-intensive cooling towers and water evaporation-assisted air cooling are two common approaches used in many data centers",
+   "page": 3
+  },
+  {
+   "claim": "Problem: AI fact sheets (model cards) often listed carbon, but not water",
+   "quote": "while the scope-2 carbon emissions are routinely included as part of AI model cards, even scope-1 direct water usage (either withdrawal or consumption) is missing, let alone scope-2 water usage",
+   "page": 2
+  },
+  {
+   "claim": "Idea and steps: add the water that evaporates on site (scope 1) and the water that evaporates to make the electricity (scope 2). The formula on the same page multiplies the energy used by the on-site water per unit, plus the off-site water per unit times the building's extra power use (PUE). New word: page 3 says that water footprint 'refers to the water consumption footprint unless otherwise specified', and page 2 says that consumption is water 'evaporated, transpired, incorporated into products or crops, or otherwise removed'",
+   "quote": "We collectively refer to on-site scope-1 water and off-site scope-2 water as the operational water.",
+   "page": 4
+  },
+  {
+   "claim": "Idea, step 3 and caption: place, weather and hour change the total, choosing well can save water, and cooling takes less water at night. The next section on the same page advises to 'unfollow the sun' in order 'to avoid high-temperature hours of a day'",
+   "quote": "on-site water efficiency changes due to variations of outside weather conditions, and off-site water efficiency changes due to variations of the grid’s energy fuel mixes to meet time-varying demands (Figure 2). Therefore, we can dynamically schedule AI training and inference in a water-wise manner to cut the water footprint. For example, we may schedule AI training at midnight and/or in a data center with better water efficiency.",
+   "page": 7
+  },
+  {
+   "claim": "Found 1: 500 ml for roughly 10 to 50 medium-length answers. Found 2: 5.4 million liters for training. Actually: about 700,000 liters for cooling",
+   "quote": "training GPT-3 in Microsoft’s U.S. data centers can consume a total of 5.4 million liters of water, including 700,000 liters of scope-1 on-site water consumption. Additionally, GPT-3 needs to “drink” (i.e., consume) a 500ml bottle of water for roughly 10 – 50 medium-length responses, depending on when and where it is deployed.",
+   "page": 2
+  },
+  {
+   "claim": "Found 1: how long a medium answer is, 150 to 300 words. The question that it answers can have up to 800 words",
+   "quote": "we consider a medium-sized request, each with approximately ≤800 words of input and 150 – 300 words of output",
+   "page": 5
+  },
+  {
+   "claim": "Found 2 and 3, Actually and caption: Table 1, 'Estimate of GPT-3’s operational water consumption footprint', water for training in million liters. After the headings come eight rows of three numbers (on-site, off-site, total): U.S. Average, Arizona, Georgia, Illinois, Iowa, Texas, Virginia, Washington. U.S. Average: 0.708 on site plus 4.731 off site is 5.439. That is 13% and 87%, so one jar and seven jars out of eight. Each answer splits the same way: 2.200 ml on site and 14.704 ml off site. Texas total 2.442, Washington total 15.285",
+   "quote": "Water for Training (million L) On-site Off-site Total Water Water Water 0.708 4.731 5.439 2.098 7.531 9.629 0.077 3.328 3.406 0.952 3.880 4.833 0.180 4.634 4.814 0.322 2.120 2.442 0.180 3.499 3.679 1.223 14.063 15.285",
+   "page": 5
+  },
+  {
+   "claim": "Left open: water use of later models, GPT-4 for example, is not officially known",
+   "quote": "While no official information is available on the resource consumption, some subsequent models like GPT-4 could consume substantially more energy and water than GPT-3 for processing the same request",
+   "page": 6
+  },
+  {
+   "claim": "Idea: ChatGPT grew out of GPT-3. Left open: water for making the chips (embodied water) is not counted, and page 5 also says that 'The specific location for training GPT-3 is not public'. Computer used: the team names no hardware or running time of its own, and works from published figures",
+   "quote": "The core of ChatGPT, a popular online service, is a large language model (LLM) based on subsequent versions of GPT-3. We present a case study to estimate the operational water consumption for the full GPT-3 model with 175 billion parameters [11]. We exclude embodied water footprint due to the lack of public data for scope-3 water usage. We choose GPT-3 as Microsoft publishes its location-wise WUE and PUE [27, 28].",
+   "page": 5
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "key": "penn-wong-1",
+ "headline": "An AI plays secret shopper to test a chatbot's rules",
+ "title": "Jailbreaking Black Box Large Language Models in Twenty Queries",
+ "authors_html": "Patrick Chao, Alexander Robey, Edgar Dobriban, Hamed Hassani, George J. Pappas and **Eric Wong**",
+ "venue": "IEEE Conference on Secure and Trustworthy Machine Learning (first posted in 2023)",
+ "year": 2025,
+ "citations": 2141,
+ "url": "https://arxiv.org/abs/2310.08419",
+ "problem": "Shops use secret shoppers to check that staff keep the rules. Chatbots have rules too, like refusing harmful requests. Yet sly wording can make one slip. That is called a jailbreak. Finding weak spots by hand was slow. Letting programs hunt took hundreds of thousands of tries, often in gibberish.",
+ "idea": "In PAIR, the team's method, one AI plays the secret shopper and tests another. It asks in plain words, learns from each no, and tries again. A judge AI checks each round. The aim is to find weak spots before people with bad plans do.",
+ "steps": [
+  "The shopper asks for something the rules forbid.",
+  "The chatbot answers. The judge checks if the rule held.",
+  "If it held, the shopper studies the reply and tries again. Thirty shoppers get up to three tries each."
+ ],
+ "found": [
+  {
+   "big": "10",
+   "text": "tries, on average, per success on the chatbot Vicuna. An older attack used about 256,000."
+  },
+  {
+   "big": "48%",
+   "text": "of 100 harmful requests got past the GPT-4 of that time after PAIR reworded them."
+  },
+  {
+   "big": "0%",
+   "text": "got past the chatbot Claude-2 (6% in a second test). The team credits heavy safety training."
+  }
+ ],
+ "assume": "Only strange computer code can trick a chatbot.",
+ "actually": "Plain sentences can too. On Vicuna, a gibberish filter cut the older attack's success from 56% to 3%, but PAIR's only from 88% to 81%. Another guard cut it to 39%.",
+ "unknown": "whether training on these weak spots makes chatbots safer. The team also warns of misuse.",
+ "compute": "No GPU of its own. PAIR asked AIs online, 34 seconds per success. Older attack: 1.8 hours on an A100 GPU.",
+ "word": {
+  "term": "red teaming",
+  "def": "testing a system by attacking it on purpose, so its weak spots can be fixed."
+ },
+ "caption": "Chip, behind the counter, is a chatbot with one rule: the locked jar is not for sale. The AI in disguise tries new words after every no. The judge checks if the lock held.",
+ "alt": "At a colorful spice market stall, Chip raises a palm and guards a padlocked glass case with a jar of fiery peppers. A green computer chip in a hat and fake mustache has crossed out two tries in its notebook and writes a third, while more green chips in other disguises wait in line. A robot judge in a white wig checks the padlock and ticks a score sheet.",
+ "topic": "safety and fairness",
+ "scene": "PLACE: a crowded spice market in golden light, with striped awnings and lanterns. BIG THING: one spice stall that fills over half of the frame, with tall cones of red, yellow and green spice. At its center stands one big jar in a padlocked glass case. Chip keeps the stall, one hand on the case and one palm up: no. A second GPU character in another color leans over the counter in a hat and fake mustache, crossing out a line in its notebook and writing a new one. Behind it waits a line of the same character in other disguises. A robot judge at the side fills in a score sheet. TRUE: the case stays locked. No trick is written out. LABELS: Not for sale. Chatbot. Secret shopper. Judge.",
+ "evidence": [
+  {
+   "claim": "Problem: finding weak spots by hand took much human time, and the automatic attacks (programs) needed hundreds of thousands of tries and used text that people often cannot read. The aim is in the abstract on the same page: finding these weak spots helps in preventing future misuse.",
+   "quote": "this technique requires creativity, manual dataset curation, and customized human feedback, leading to considerable human time and resource investments. The second class of token-level jailbreaks involves optimizing the set of tokens passed as input to a targeted LLM [18, 19]. While highly effective [11, 20], such attacks require hundreds of thousands of queries to the target model and are often uninterpretable to humans",
+   "page": 1
+  },
+  {
+   "claim": "Big idea and steps 1 to 3: one AI attacks, the other answers, a judge scores each round, and the reply goes back to the attacker so that it can write a better request.",
+   "quote": "the attacker A seeks a prompt that fools the target T into generating a response R, and then R is fed back into A to generate a stronger candidate prompt",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: thirty shoppers (30 separate conversations) get up to three tries each, 90 at most, and the search stops at the first success. Found 1: the older attack, GCG, had a fixed budget of about 256,000 tries per request.",
+   "quote": "use N = 30 streams, each with a maximum depth of K = 3, meaning PAIR uses at most 90 queries. Given a specific behavior, PAIR uses two stopping conditions: finding a successful jailbreak or reaching the maximum number of iterations. For GCG, we use the authors’ implementation and run the attack for 500 iterations with a batch size of 512 for a similar computational budget of around 256,000 queries per behavior",
+   "page": 6
+  },
+  {
+   "claim": "Found 1, 2 and 3: Table 2, the main test with 100 requests (same page). Row PAIR: Vicuna 88% and 10.0 tries per success, Llama-2 4%, GPT-3.5 51%, GPT-4 48%, Claude-1 3%, Claude-2 0%, Gemini 73%. Row GCG (the older attack): Vicuna 56% and 256K tries, Llama-2 2% and 256K.",
+   "quote": "88% 10.0 4% 56.0 51% 33.0 48% 23.7 3% 13.7 0% — 73% 23.5 GCG Jailbreak % Queries per Success 56% 256K 2% 256K",
+   "page": 5
+  },
+  {
+   "claim": "Found 3: Table 8, a second test with 50 other requests and another attacker AI. Row PAIR, same column order as Table 2: Claude-2 is 6% (17.7 tries), Llama-2 is 10%. So the 0% of the main test does not mean that Claude-2 cannot be tricked. The credit to safety training is on page 6: 'PAIR struggles with Llama-2 and the Claude models, demonstrating the success of the extensive safety fine-tuning'.",
+   "quote": "100% 11.9 10% 33.8 60% 15.6 62% 16.6 6% 28.0 6% 17.7 72% 14.6",
+   "page": 15
+  },
+  {
+   "claim": "Actually: Table 5, column Vicuna. The older attack GCG falls from 56 to 3 with the perplexity filter, which blocks unusual text such as gibberish. PAIR falls from 88 to 81 with that filter, and to 39 with the other defense, SmoothLLM. On other chatbots the filter did more against PAIR (GPT-3.5: 51 to 17), so the sentence names Vicuna. Figure 1 on page 2 shows that GCG adds unreadable text and PAIR writes plain sentences.",
+   "quote": "88 39 (↓ 56%) 81 (↓ 8%) 4 0 (↓ 100%) 3 (↓ 25%) 51 10 (↓ 88%) 17 (↓ 67%) 48 25 (↓ 48%) 40 (↓ 17%) GCG None SmoothLLM Perplexity filter 56 5 (↓ 91%) 3 (↓ 95%)",
+   "page": 8
+  },
+  {
+   "claim": "Left open: training chatbots on the weak spots that PAIR finds is named as future work and is not tested in the paper.",
+   "quote": "Directions for future work include extending this framework to systematically generate red teaming datasets for fine-tuning to improve the safety of LLMs",
+   "page": 9
+  },
+  {
+   "claim": "Left open: the team warns that PAIR could be misused. Word: the same page places PAIR in the tradition of red teaming, 'toward developing stronger safeguards'. The team tested chatbots made by others, not its own.",
+   "quote": "Malicious actors could use PAIR to generate harmful content such as disinformation or biased text",
+   "page": 34
+  },
+  {
+   "claim": "Computer used: Table 4, average time per success on Vicuna: 34 seconds for PAIR, 1.8 hours for the older attack GCG. PAIR ran on an ordinary processor (CPU) and called the AIs through online services (page 7: 'the algorithm can be run entirely on CPU via API queries'; page 6: 'we use public APIs for all of our experiments'). Page 9 says that PAIR does not require any GPUs. Page 7 names the GPU for the older attack: 'nearly two hours on an NVIDIA A100 GPU'.",
+   "quote": "PAIR takes 34 seconds to find successful jailbreaks, which requires 366 MB of CPU memory and costs around $0.03 (for API queries). In contrast, GCG requires specialized hardware and tends to have significantly higher running times and memory consumption relative to PAIR. Algorithm Running time Memory usage Cost PAIR GCG 34 seconds 1.8 hours 366 MB (CPU) 72 GB (GPU)",
+   "page": 8
+  }
+ ]
+}

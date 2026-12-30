@@ -1,0 +1,90 @@
+{
+ "key": "utah-srikumar-1",
+ "headline": "Learn a computer's routine and trouble stands out",
+ "title": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning",
+ "authors_html": "Min Du, Feifei Li, Guineng Zheng and **Vivek Srikumar**",
+ "venue": "ACM Conference on Computer and Communications Security (CCS)",
+ "year": 2017,
+ "citations": 3021,
+ "url": "https://svivek.com/research/du2017deeplog.html",
+ "problem": "A busy computer keeps a log, a running diary of what its programs do. When something breaks, or an attacker sneaks in, the clue is often in there. But one log can hold millions of lines, and nobody can list every kind of trouble in advance.",
+ "idea": "A school bus has a routine: stop, door opens, kids get on, door shuts, go. Skip a step and you notice. The team's AI, DeepLog, learns a computer's routine by reading its log like a language in which each line is a word. It guesses what could come next. Anything else is a warning.",
+ "steps": [
+  "Study only normal lines. In one test, under 1% of a log of 11 million lines was enough.",
+  "Read the last few lines, often ten, and list the kinds of line most likely to come next.",
+  "Raise an alarm if the real next line is not on the list, or if a step took far too long."
+ ],
+ "found": [
+  {
+   "big": "96%",
+   "text": "score for catching trouble in a big log. Older tool: 91%. Simple counting: 94%."
+  },
+  {
+   "big": "5 of 6",
+   "text": "suspicious events caught in a network test. It missed the arrival of an unknown computer."
+  },
+  {
+   "big": "1.7%",
+   "text": "of normal lines in another log set off false alarms if users correct the AI. If not: 40.1%."
+  }
+ ],
+ "assume": "To spot trouble, an AI must study trouble first.",
+ "actually": "DeepLog studied only normal lines. Examples of trouble are hard to get, and an AI that knows the normal routine can react to kinds of trouble it has never seen.",
+ "unknown": "what happens if an attacker edits the log itself. The team assumed that nobody could.",
+ "compute": "A standard workstation (a strong desktop computer). It checked a line in about a thousandth of a second. No training time is given.",
+ "word": {
+  "term": "anomaly",
+  "def": "something that breaks the usual pattern."
+ },
+ "caption": "The strip is the bus's diary, one picture for each step. The first stop went as usual. At the second, Chip expected kids or a longer wait. The door shut instead, so Chip rings the bell.",
+ "alt": "A yellow school bus drives off with its door shut while three children run after it and wave, and Chip rings a bell under the bus's diary, a long strip of picture cards that ends in a glowing red card of a shut door.",
+ "topic": "systems",
+ "scene": "Place: a school bus trip through red canyons, on a sunny morning. The ONE big thing is a huge yellow school bus, just rolling off with its door shut. Three kids with backpacks are left at the stop, waving. From the back window a long paper strip, the bus diary, unrolls across the picture like a ribbon. It shows picture cards: stop sign, open door, kids, shut door, green light, stop sign, open door, shut door. The last card glows red, because the kids are missing. Chip stands at the end of the strip, holds two guess cards (kids, and a clock for waiting) and rings a big bell. Must be true: the routine is complete once before it breaks. Labels: Bus diary, Chip's guesses, Not expected!",
+ "evidence": [
+  {
+   "claim": "Problem: one log can hold millions of lines. Step 1: only normal lines are studied, under 1% of a log of 11 million lines (from Hadoop, software that stores files on many computers).",
+   "quote": "In the case of HDFS log, only less than 1% of normal sessions (4,855 sessions parsed from the first 100,000 log entries compared to a total of 11,197,954) are used for training.",
+   "page": 9
+  },
+  {
+   "claim": "Big idea: the log is read like a language, and each kind of line (log key) is like a word",
+   "quote": "In our case, each log key can be viewed as a word taken from the vocabulary K.",
+   "page": 4
+  },
+  {
+   "claim": "Step 2: ten lines of history (h) and nine guesses (g) are the default settings. Step 3: a step that takes too long is caught too (page 11: late arrival of a log entry).",
+   "quote": "By default, we use the following parameter values for DeepLog: д = 9, h = 10, L = 2, and α = 64",
+   "page": 9
+  },
+  {
+   "claim": "96% against 91% for the best older method: the F-measure on the Hadoop log of 11 million lines, one score that mixes how many alarms were right and how much of the trouble was caught. Figure 6a: PCA 0.79, IM 0.91, DeepLog 0.96. A simple baseline that the team made itself, N-gram, got 0.94.",
+   "quote": "Clearly, DeepLog has achieved the best overall performance, with an F-measure of 96%.",
+   "page": 10
+  },
+  {
+   "claim": "5 of 6: Table 6 lists six suspicious activities, five marked Yes and one marked No",
+   "quote": "The only suspicious activity not being detected is the first appearance of an undocumented computer IP address.",
+   "page": 12
+  },
+  {
+   "claim": "1.7% against 40.1%: share of normal lines flagged by mistake on another log, from a Blue Gene/L supercomputer, with and without an end user, assumed for the test, who reports each false alarm (starting from 1% of that log)",
+   "quote": "rate from 40.1% to 1.7% for 1% training data",
+   "page": 12
+  },
+  {
+   "claim": "Actually: only normal examples are needed, trouble is hard to collect, and new kinds of trouble can be noticed",
+   "quote": "Not only are anomaly log entries hard to obtain, but also, new types of anomalies that are not included in training data may not be detected. In contrast, DeepLog trains its LSTM model to be a multi-class classifier, and only requires normal data to train.",
+   "page": 9
+  },
+  {
+   "claim": "Left open: the team assumed that the log itself is safe from tampering",
+   "quote": "we assume that system logs themselves are secure and protected, and an adversary cannot attack the integrity of a log itself.",
+   "page": 3
+  },
+  {
+   "claim": "Computer used: a workstation, about 1 millisecond (a thousandth of a second) per line. The next words say that a GPU could make it faster. No GPU use and no training time is reported.",
+   "quote": "is only around 1 millisecond on our standard workstation",
+   "page": 10
+  }
+ ]
+}

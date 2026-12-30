@@ -1,0 +1,90 @@
+{
+ "key": "penn-loquercio-2",
+ "headline": "Give a trained AI a doubt meter",
+ "title": "A General Framework for Uncertainty Estimation in Deep Learning",
+ "authors_html": "**Antonio Loquercio**, Mattia Segu and Davide Scaramuzza",
+ "venue": "IEEE Robotics and Automation Letters 5(2)",
+ "year": 2020,
+ "citations": 467,
+ "url": "https://arxiv.org/abs/1907.06890",
+ "problem": "Ask a self-driving AI which way to steer, and it will answer even when the road is dark or strange. It does not warn you that it is guessing. That could cost lives. Older ways to measure doubt often meant training the AI again.",
+ "idea": "Keep the trained AI as it is, and measure two kinds of doubt. Outside doubt comes from noise, the tiny random specks in camera pictures. To find inside doubt, switch off random parts of the AI. For a familiar view, the answer barely changes. For a rare one, it jumps around.",
+ "steps": [
+  "Tell the AI how noisy its camera is, and track how much that noise blurs its answer.",
+  "Do this 20 times, with different random parts off.",
+  "Average the answers. The blur plus how much the answers differ is the doubt score."
+ ],
+ "found": [
+  {
+   "big": "17.13",
+   "text": "was the doubt score of a dark, confusing road photo. A bright, straight road got 0.61. There is no top score."
+  },
+  {
+   "big": "23%",
+   "text": "better doubt scores than the runner-up, when guessing how things in videos will move."
+  },
+  {
+   "big": "8%",
+   "text": "less error in a simulated figure-eight flight, once the drone ignored doubtful AI advice."
+  }
+ ],
+ "assume": "To admit doubt, an AI must be trained again.",
+ "actually": "Not here. The team added the score to AIs that were already trained. It beat retrained rivals in two of three picture tests, and came second in the third.",
+ "unknown": "how to measure inside doubt without so many runs. The team calls those runs the method's main limit.",
+ "compute": "One desktop with an NVIDIA RTX 2080 GPU. Training took about 2, 6 and 15 hours for three of the four tests.",
+ "word": {
+  "term": "uncertainty",
+  "def": "how unsure an AI is, given as a number."
+ },
+ "caption": "The mixing desk is the trained AI. Chip feeds it the same speckled photo 20 times, each time with different switches off. Specks and clashing answers both push the needle toward “not sure”.",
+ "alt": "In a radio studio at night, Chip pushes over two glowing switches on a giant mixing desk. A screen shows a dark, speckled photo of a forked road. Cards for takes 1, 2 and 20 show steering arrows that disagree, and a giant needle leans toward not sure.",
+ "topic": "robots",
+ "scene": "PLACE: a cozy radio studio at night, with foam walls, a red lamp and a window over city lights. The ONE big thing is a huge mixing desk with rows of glowing switches and one giant round needle meter in the middle. The desk is the trained network. A small screen feeds it one dark, speckled photo of a road. Chip wears headphones and flips a few random switches off before the next take. Three cards show the answers as steering arrows that point in slightly different directions. The needle leans toward Not sure. Must be true: photo and desk stay the same, only a few switches are off, and different ones in each take. Labels: Noisy photo, Take 1, Take 2, Take 20, Sure, Not sure.",
+ "evidence": [
+  {
+   "claim": "Problem: networks give answers that cannot be trusted when the input is noisy or unlike the training examples, and older ways to measure doubt needed changes to the network and its training. Page 1, Figure 1: an AI trained to steer works on a clean picture but gives unreliable answers on a damaged one. Page 1 also says that wrong decisions might put human lives at risk, for example in an autonomous car. Tables I to III (pages 5 and 6) mark every older method Re-train: Yes.",
+   "quote": "Neural networks predictions are unreliable when the input sample is out of the training distribution or corrupted by noise. Being able to detect such failures automatically is fundamental to integrate deep learning algorithms into robotics. Current approaches for uncertainty estimation of neural networks require changes to the network and optimization process",
+   "page": 1
+  },
+  {
+   "claim": "Idea and step 1: two kinds of doubt. Page 1: one comes from noise in the data, usually caused by the sensors, and one from the network. Page 3: the known sensor noise is passed forward through the network. The quote is about samples seen often in training (a familiar view). Page 4: rare samples get high model uncertainty, which means that the answers differ a lot from run to run.",
+   "quote": "Because of the redundancy, predictions for those samples will remain approximately constant when a part of the network is switched off with dropout.",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: the doubt score is the sum of the two kinds of doubt. Equation 16 on the same page: the average blur (variance) plus how far the answers lie from their average. The final answer is the average (Figure 2, same page).",
+   "quote": "generates the total uncertainty by summing the two components of data and model uncertainty.",
+   "page": 4
+  },
+  {
+   "claim": "Step 2: 20 runs per answer, which gave about 10 answers a second.",
+   "quote": "In our experiments, we selected T = 20 as it allows processing at ≈ 10Hz, which is acceptable for closed-loop control",
+   "page": 7
+  },
+  {
+   "claim": "Found: 0.61 for a bright, straight road and 17.13 for a dark, confusing one. The two numbers are printed inside the photos of Figure 3 (total variance of the steering angle, in thousandths of a square radian). They are two examples, not averages.",
+   "quote": "On well illuminated frames where the car is driving straight, a network trained to predict steering angles is very certain about its output (left). In contrast, for poorly illuminated, ambiguous frames, the network is highly uncertain about its predictions (right).",
+   "page": 5
+  },
+  {
+   "claim": "Found: 23% better doubt scores than the runner-up when predicting how objects in videos will move. Actually: best on two of three picture tests, second on the third. NLL score, lower is better, this method last in each list. Table II (this page): 6.96, 5.74, 5.28, 4.07. Table III (this page): 4.79, 15.2, 2.65. Table I (page 5): -0.72, -0.89, -1.1, -1.0. All three tables mark this method Re-train: No. Page 5: to show that it works on already trained networks, parts were switched off only at test time. The abstract calls the 23% 'accuracy', but the text and Table II show that it is about the uncertainty score.",
+   "quote": "even though our network has not been specifically trained to predict variances as in Kendall et al. [17], it estimates uncertainty 23% better than the runner-up method.",
+   "page": 6
+  },
+  {
+   "claim": "Found: 8% better tracking on a figure eight (lemniscate) when the drone used the network's corrections only if the network was sure. Table IV: error 0.234 against 0.255. Page 6: the drone was simulated.",
+   "quote": "additionally increases tracking performance by 2% and 8% on the circular and lemniscate trajectories, respectively.",
+   "page": 7
+  },
+  {
+   "claim": "Left open: many runs per answer are the main limit. The runs are there to measure model uncertainty, called inside doubt on our page. Page 8 adds that this is worst for networks that read long sequences, and names other ways to compute model uncertainty as future work.",
+   "quote": "the main limitation of our approach is that, in order to generate σtot , we need several network forward passes for each input.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: one desktop with an NVIDIA RTX 2080. Page 10 gives the training times: 6 hours (steering), around 15 hours (motion in videos) and approximately 2 hours (drone). No time is given for the object recognition test.",
+   "quote": "we use a desktop computer equipped with an NVIDIA-RTX 2080.",
+   "page": 9
+  }
+ ]
+}

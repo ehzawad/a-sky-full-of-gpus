@@ -1,0 +1,90 @@
+{
+ "key": "wisconsin-hu-2",
+ "headline": "To learn a new language, lean on its bigger cousin",
+ "title": "Rapid Adaptation of Neural Machine Translation to New Languages",
+ "authors_html": "Graham Neubig and **Junjie Hu**",
+ "venue": "EMNLP",
+ "year": 2018,
+ "citations": 273,
+ "url": "https://aclanthology.org/D18-1103/",
+ "problem": "After an earthquake, calls for help spread online. Rescue teams may not know the language. AI could translate, but it learns from big piles of translated sentences, and many languages have only small ones. Training can also take days or weeks. In a crisis, that is too slow.",
+ "idea": "Do the slow part early, then borrow from a relative. Keep an AI ready that turns many languages into English. For a new language, train the AI a bit more. Use the few sentences there are, plus a big pile from a similar language. The pile keeps it from just memorizing the few.",
+ "steps": [
+  "Ahead of time, train one AI on 57 languages.",
+  "Mix 10,000 translated sentences in Galician, from Spain, with 185,000 in Portuguese, a close relative.",
+  "Train the same AI on this mix, for hours, not days."
+ ],
+ "found": [
+  {
+   "big": "21.2",
+   "text": "points out of 100 for matching human translations, on average, with this recipe."
+  },
+  {
+   "big": "11.4",
+   "text": "points on average for AIs that started from zero, with only the new language to study."
+  },
+  {
+   "big": "15.5",
+   "text": "points for Galician, the best case, before the AI saw any. With only Galician to study: 16.2."
+  }
+ ],
+ "assume": "To learn a new language, study only that language.",
+ "actually": "That was quicker for the ready AI, but it ended up worse: 19.5 points on average. With the bigger relative mixed in, it got 21.2.",
+ "unknown": "what to do when a language has no close relative with lots of data. All four tested here had one. The tests also used TED talks, not real emergency messages.",
+ "compute": "The paper names none. In its two charts, step 3 ran for about six to nine hours. Step 1 is not timed.",
+ "word": {
+  "term": "seed model",
+  "def": "the AI from step 1: trained early on many languages, ready to learn one more."
+ },
+ "caption": "The tree is an AI trained on 57 languages. Galician is a thin new branch, so Chip's house also rests on the thick Portuguese one. One leaf is 1,000 sentences. Axuda! goes in, Help! comes out.",
+ "alt": "High in a huge old tree marked 57 languages, Chip hammers in a half-built treehouse that rests on two branches: a thin new one with 10 leaves, Galician, and a thick old one with 185, Portuguese. Paper planes marked Axuda! and Help! fly in and out.",
+ "topic": "language",
+ "scene": "PLACE: high up in one giant old tree on a windy evening, seen from the side, a small town far below. BIG THING: the thick trunk and one half-built treehouse, with no other houses or bridges. A sign on the trunk says 57 languages. The house rests on two branches at once: a thin, bright green new one, Galician, and a very thick old one beside it, Portuguese. CHIP kneels on the floor boards and hammers in a nail. A paper plane marked Axuda! (Galician for help) flies in at one window. Another marked Help! leaves by the other window. TRUE: trunk and thick branch are old, only the thin branch and the house are new. Alone, the thin branch would bend. LABELS: 57 languages, Galician, Portuguese, Axuda!, Help!",
+ "evidence": [
+  {
+   "claim": "Problem: a disaster, a language barrier and no time. The same page names news and social media, the earthquakes in Haiti, and says that such systems 'require large amounts of training data'",
+   "quote": "In a crisis situation, time is of the essence, and systems that require days or weeks of training will not be desirable or even feasible.",
+   "page": 1
+  },
+  {
+   "claim": "Idea, new word and headline: prepare a seed model early, then train on the new language together with a similar, bigger one, so that the AI does not just memorize the small pile (over-fitting). Page 2 says that all systems translate into English",
+   "quote": "We propose methods based on starting with massively multilingual “seed models”, which can be trained ahead-of-time, and then continuing training on data related to the LRL. We contrast a number of strategies, leading to a novel, simple, yet effective method of “similar-language regularization”, where we jointly train on both a LRL of interest and a similar high-resourced language to prevent over-fitting to small LRL data.",
+   "page": 1
+  },
+  {
+   "claim": "Step 1 and found 3: 57 languages, and 15.5 points with no sentence of the new language seen",
+   "quote": "a single monolithic model trained on 57 languages can achieve BLEU scores as high as 15.5 with no training data in the new source language whatsoever",
+   "page": 1
+  },
+  {
+   "claim": "Step 2: Table 1, number of training sentences. Galician (glg) 10.0k, its helper Portuguese (por) 185k. Each sentence comes with its English translation (page 2: 'parallel data between the LRL of interest and English'). The example word in the picture, axuda (Galician for help, ajuda in Portuguese), is from a dictionary, not from the paper. So is the note that Galician comes from Spain (it is spoken in Galicia, in the northwest)",
+   "quote": "LRL aze bel glg slk train 5.94k 4.51k 10.0k 61.5k dev 671 248 682 2,271 test 903 664 1,007 2,445 HRL tur rus por ces train 182k 208k 185k 103k",
+   "page": 3
+  },
+  {
+   "claim": "Found 1, found 2 and actually: Table 2, column Avg. (four languages), read top to bottom. The third value, 11.4, is row Sing.: from zero, on the new language alone. 21.2 is row All- to Bi in the cold-start half: the 57-language AI trained on the mix. 19.5 just before it (the second 19.5 in the list) is the same 57-language AI trained on the new language alone, so the mix gives 1.7 more. Do not compare 1.7 with the gap between 21.2 and 11.4: that AI had no early training. The score is BLEU, which by its usual definition runs from 0 to 100",
+   "quote": "15.4 0.2 11.4 20.1 19.5 20.6 20.8 21.8 21.4 21.4 21.3 5.1 7.5 18.2 19.5 21.2 20.7 21.0 21.1",
+   "page": 4
+  },
+  {
+   "claim": "Found 3: Table 2, column Galician with Portuguese. The third value, 16.2, is row Sing.: from zero, on Galician alone. 15.5 is row All-: 57 languages, no Galician. The other three languages got 3.7, 3.5 and 7.3 in that row, so Galician is the best case. The ready 57-language AI trained on Galician alone is a different row and got 26.5",
+   "quote": "glg/por 22.3 0.4 16.2 27.3 26.5 27.5 28.2 28.8 28.8 29.1 28.5 8.6 15.5 25.4 26.5 28.4 28.0 28.3 28.4",
+   "page": 4
+  },
+  {
+   "claim": "Actually: the new language alone is quicker but ends lower. In Figure 1 that line (yellow) stops after about 1.3 to 1.9 hours. The abstract on page 1 gives the difference of 1.7 points as an average over the four languages",
+   "quote": "the higher the density of target language training data, the faster the training converges to a solution, but the worse the final solution is",
+   "page": 4
+  },
+  {
+   "claim": "Left open: every language tested had a very similar, bigger helper. Page 3 says that all data are from TED talks (58 languages into English)",
+   "quote": "choosing an appropriate helper when this is not the case is an interesting problem for future work",
+   "page": 2
+  },
+  {
+   "claim": "Computer used and step 3: no machine is named. Read from the two charts of Figure 1: training on the full mix (green line, All- to Bi) ends after about 5.8 hours for Azerbaijani with Turkish and about 9.4 hours for Belarusian with Russian. The time for the first step, on 57 languages, is not given anywhere",
+   "quote": "Figure 1 showing BLEU vs. hours training for the aze/tur and bel/rus source language pairs (others were similar)",
+   "page": 4
+  }
+ ]
+}

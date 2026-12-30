@@ -1,0 +1,90 @@
+{
+ "key": "clemson-knijnenburg-2",
+ "headline": "People like music picks more when they see the roots",
+ "title": "Inspectability and Control in Social Recommenders",
+ "authors_html": "**Bart P. Knijnenburg**, Svetlin Bostandjiev, John O'Donovan and Alfred Kobsa",
+ "venue": "ACM Conference on Recommender Systems (RecSys)",
+ "year": 2012,
+ "citations": 195,
+ "url": "https://ics.uci.edu/~kobsa/papers/2012-RecSys-Kobsa.pdf",
+ "problem": "Some apps suggest bands that your friends like. A plain list hides which friend led to which band. And you cannot tell the app that one friend has odd taste. Does that matter? In 2012, little research had checked.",
+ "idea": "Show the roots of every pick. In the team's test app, lines run from your favorite bands to friends who share them, and on to the picks. Sliders work like garden taps: turn one up, and that friend, or that favorite band, counts more.",
+ "steps": [
+  "Score each friend by how much your tastes overlap.",
+  "Add up the scores of friends who like a band. The ten best that you have not liked yet make the list.",
+  "Give each of 267 Facebook users one version, with or without lines and sliders. Ask what they think."
+ ],
+ "found": [
+  {
+   "big": "Both",
+   "text": "lines and sliders helped, mainly by making the app easier to understand."
+  },
+  {
+   "big": "0.409",
+   "text": "of a step more satisfied, thanks to the lines. Most people are within 1 step of the average."
+  },
+  {
+   "big": "3.384",
+   "text": "stars out of 5 for picks with friend sliders, 3.267 with none, 3.146 with band sliders. Small gaps."
+  }
+ ],
+ "assume": "To please people, an app must find better music.",
+ "actually": "Showing the lines did not change a single pick. Yet people who saw them felt more in control, thought the picks were better and liked the app more.",
+ "unknown": "whether moving the sliders while you see the lines works even better. Here, the sliders came first.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "inspectability",
+  "def": "being able to look inside a system and see how it reached its answer."
+ },
+ "caption": "Each flower is a suggested band. Its roots run through friends who like it, down to favorites you share. Chip opens a tap so one friend counts more. A plain list would show only the flowers.",
+ "alt": "In a garden cut open to show its roots, giant flowers holding instruments grow from round bulbs with friends' faces, and Chip opens a tap on one friend's root.",
+ "topic": "people and AI",
+ "scene": "PLACE: a garden of giant flowers at sunset, its soil cut open so that we see below ground. BIG THING: five giant flowers that fill the upper half. Each bloom holds an instrument: guitar, drum, trumpet, piano, violin. These are the suggested bands. Below ground, stems run down to four friends, drawn as round bulbs with different faces. Thinner roots run from the friends down to glowing records, your favorite bands. Chip, below ground, opens a brass tap on one friend's root. Bright water rushes up, and the flowers fed by that friend stand tallest. MUST BE TRUE: roots link favorites to friends, and friends to flowers, never favorites straight to flowers. LABELS: Suggested bands, Your friends, Your favorites, Counts more.",
+ "evidence": [
+  {
+   "claim": "Problem: in 2012 little research had tested whether seeing and steering matter in recommenders built on friends",
+   "quote": "little research has been done to establish the effect of inspectability and control on the users’ experience with social recommender systems",
+   "page": 1
+  },
+  {
+   "claim": "Idea: lines link your bands, your friends and the picks (Figure 1, page 3). Sliders set the weight of a band or a friend (Figure 2, page 4)",
+   "quote": "users can adjust the weights of their items (initialized at 0.5) and their friends (initially weighted by similarity)",
+   "page": 3
+  },
+  {
+   "claim": "Steps 1 and 2: a friend's score 'is given by the overlap in music' likes, and a band gets the sum of the scores of the friends who like it, 'excluding the items that the user already' likes. Page 4: 'The number of recommendations was fixed to 10'. The page does not call the picks new to people: on average they already knew 8 to 9 of the 10 (Figure 4f, page 6)",
+   "quote": "the weight of a recommendation i is the sum of the weights of all friends that like i.",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: 267 Facebook users, each given one version. Page 4: 'In the control stage, participants are assigned to one of three' slider versions (none, bands, friends), and 'In the inspection stage, participants are assigned to one of two' views (list only, full graph)",
+   "quote": "We performed an online user experiment (N=267) with a Facebook music recommender system",
+   "page": 1
+  },
+  {
+   "claim": "Found 1: both lines and sliders helped, mainly through understanding",
+   "quote": "Both inspectability and control have a positive effect on the user experience, primarily because an inspectable and controllable recommender system is easier to understand.",
+   "page": 6
+  },
+  {
+   "claim": "Found 2: seeing the lines raised satisfaction by 0.409. Page 5: 'Factors are scaled to have an SD of 1' (standard deviation). The page calls one standard deviation 'a step'. On such a scale, about two in three people sit within 1 of the average",
+   "quote": "the total effect of inspectability on system satisfaction is however still statistically significant: β = 0.409, p = .001.",
+   "page": 6
+  },
+  {
+   "claim": "Found 3: average stars for the suggested bands on 'a 5-star scale' (page 4): 3.384 with friend sliders, 3.267 with none, 3.146 with band sliders. Small gaps: page 7 says 'the difference is again very small' for the two kinds of slider",
+   "quote": "the ratings in the item control condition are somewhat lower (mean: 3.146) than the no control condition (mean: 3.267), whereas the ratings in the friend control condition are somewhat higher (mean: 3.384).",
+   "page": 5
+  },
+  {
+   "claim": "Actually: the view did not change the picks. Page 7: the graph 'increases the understandability, perceived control, perceived recommendation quality, and system satisfaction'",
+   "quote": "the inspectability conditions do not influence the actual recommendations.",
+   "page": 6
+  },
+  {
+   "claim": "Left open: moving the sliders and seeing the lines at the same time. In the test these were 'a control stage and an inspection stage' (page 4), with the sliders first. Computer used: no hardware is named anywhere in the paper",
+   "quote": "the best user experience may arise when users can control items and friends simultaneously and directly in the recommendation graph.",
+   "page": 7
+  }
+ ]
+}

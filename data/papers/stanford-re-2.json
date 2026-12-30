@@ -1,0 +1,90 @@
+{
+ "key": "stanford-re-2",
+ "headline": "Remember 16,000 steps without looking back",
+ "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+ "authors_html": "Albert Gu, Karan Goel and **Christopher Ré**",
+ "venue": "ICLR",
+ "year": 2022,
+ "citations": 5681,
+ "url": "https://arxiv.org/abs/2111.00396",
+ "problem": "Does a path join two marks in a picture? You can trace it with a finger. Now look at one dot at a time, 16,384 in all. At the end, you must still know how the picture began. Earlier AIs could only guess. One design could remember far back in theory, but it needed too much computing to be of use.",
+ "idea": "The team's AI, S4, reads step by step and keeps notes of a fixed size. At each step, a special rule updates the notes so that they sum up everything so far. The trick was to rewrite the math of that rule. S4 ran up to 30 times faster than the earlier design and used up to 400 times less memory.",
+ "steps": [
+  "Take in one small piece, such as one dot of a picture.",
+  "Blend it into the notes with the special rule.",
+  "Answer from the notes. In training, work out all steps at once, which suits a GPU."
+ ],
+ "found": [
+  {
+   "big": "88%",
+   "text": "right on the path puzzle in the first version. Guessing gets 50%, and no earlier AI beat that."
+  },
+  {
+   "big": "98.3%",
+   "text": "right at hearing which of ten words was said. A rival almost 90 times as big got 96.25%."
+  },
+  {
+   "big": "60×",
+   "text": "as fast at writing as the usual chatbot design, with slightly worse word guesses."
+  }
+ ],
+ "assume": "To know how a story began, an AI must look back at it.",
+ "actually": "When S4 writes, it never looks back. Its notes stay the same size, so every word takes the same amount of work. The usual design, a Transformer, looks back over the whole text for each new word.",
+ "unknown": "whether fixed-size notes can win at language. S4 came close to a Transformer but stayed a little behind.",
+ "compute": "One NVIDIA A100 GPU for the path puzzle, eight for the AI that writes. Training times are not given.",
+ "word": {
+  "term": "state space model",
+  "def": "an AI that updates fixed-size notes, its state, by one simple rule at every step."
+ },
+ "caption": "The slope is the puzzle. You see it all at once, but Chip skis row by row and sees one lit patch at a time, 16,384 in all. To tell if a trail joins the huts, Chip has just one page of notes.",
+ "alt": "A violet ski slope on a starry night. Trails of footprints wind between a small hut at the top left and a big hut at the bottom right. Chip skis across it with a headlamp that lights one small patch of snow, and draws the slope so far on a one-page notepad.",
+ "topic": "systems",
+ "scene": "Place: a wide ski slope on a starry winter night, seen from the front. The ONE big thing: the deep blue slope itself, which fills the frame like a page. Dashed trails of footprints wind all over it. Two small huts with glowing windows stand far apart, one near the top left, one low on the right. One trail joins them, with a long detour. The other trails just stop. Chip skis down row by row, in a tight zigzag. A headlamp lights only one small patch of snow. Chip holds a small notepad with a rough sketch of the slope so far. Must be true: one lit patch, huts far apart, notepad no bigger than Chip's hand. Labels: One patch at a time, Notes: always one page, Joined?",
+ "evidence": [
+  {
+   "claim": "Headline, problem and picture: Path-X is a picture of 128 by 128 = 16,384 dots, fed in one after another. Earlier models only guessed. Page 8 describes the puzzle: 'deducing if the markers are connected by a path'. The 16,000 in the headline also fits the speech test (page 2: 'length-16000 sequences')",
+   "quote": "Notably, S4 solves the Path-X task, an extremely challenging task that involves reasoning about LRDs over sequences of length 128 × 128 = 16384. All previous models have failed (i.e. random guessing) due to memory or computation bottlenecks, or simply being unable to learn such long dependencies.",
+   "page": 9
+  },
+  {
+   "claim": "Problem and idea: the earlier design (LSSL) worked in principle, but page 2 calls it 'infeasible to use in practice because of prohibitive computation and memory requirements'. S4 is up to 30 times faster with up to 400 times less GPU memory (Table 2: 29.6 and 392)",
+   "quote": "Compared to the LSSL, S4 is up to 30× faster with 400× less memory usage, while exceeding the LSSL’s performance empirically.",
+   "page": 2
+  },
+  {
+   "claim": "Idea, step 2 and new word: a special rule (the HiPPO matrix) lets the state, our notes, keep a trace of all the input so far. Equation 3 on page 4 uses the same rule at every step. Page 26: 'The S4 state size was always fixed'",
+   "quote": "allows the state x(t) to memorize the history of the input u(t)",
+   "page": 4
+  },
+  {
+   "claim": "Step 3: going step by step is too slow for training, so S4 works out all steps at once (a convolution). Page 7: convolutions are efficient for training while recurrence is efficient for inference",
+   "quote": "The recurrent SSM (3) is not practical for training on modern hardware due to its sequentiality.",
+   "page": 4
+  },
+  {
+   "claim": "Found: 88% on the path puzzle against 50% for guessing and for all earlier models. Table 10 on page 26 lists 88.10 for the original S4 and 96.35 for an updated one. The page leaves the 96 out: page 31 sends readers to a follow-up paper for the changes, and that paper (arXiv 2206.11893, page 21) says the original S4 reads one way only, while the updated runs read the sequence from both ends",
+   "quote": "S4 is the first model to solve the difficult LRA Path-X task (length-16384), achieving 88% accuracy compared to 50% random guessing for all prior work.",
+   "page": 2
+  },
+  {
+   "claim": "Found: 98.3% on ten spoken words from raw sound (page 31: a 10-class subset of spoken English words). The rival, a network made for raw speech (WaveGAN-D), got 96.25 in Table 5. Page 27: 'Almost 90× as many parameters as the S4 model (26.3M vs. 0.3M)'",
+   "quote": "we include a baseline CNN specifically designed for raw speech, the discriminator from the WaveGAN model [11], which performs worse than S4 while having 90× more parameters",
+   "page": 9
+  },
+  {
+   "claim": "Found and Actually: the cost of each step stays the same, so S4 writes about 60 times faster (Table 8: 48K against 0.8K tokens a second). Transformers 'require a pass over the full context for every new sample'. S4's word guesses were slightly worse (error score 20.95 against 20.51)",
+   "quote": "S4 requires constant memory and computation per time step – in contrast to standard autoregressive models which scale in the context length. On both CIFAR-10 and WikiText-103, we report the throughput of various models at generation time, with S4 around 60× faster than a vanilla Transformer on both tasks",
+   "page": 10
+  },
+  {
+   "claim": "Left open: S4 stayed behind Transformers at language",
+   "quote": "it may not necessarily be the most suitable model for all types of data. For example, Table 8 still found a gap compared to Transformers for language modeling.",
+   "page": 16
+  },
+  {
+   "claim": "Computer used: one A100 GPU for the path puzzle. Page 28, language model: 'We used 8 A100 GPUs'. The paper gives the time of one training step (Table 2) but no full training times for S4",
+   "quote": "All models were run on single GPU. Some tasks used an A100 GPU (notably, the Path-X experiments)",
+   "page": 26
+  }
+ ]
+}

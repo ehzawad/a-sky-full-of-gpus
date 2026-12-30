@@ -1,0 +1,90 @@
+{
+ "key": "cornell-weinberger-1",
+ "headline": "Keep every clue, and a small AI can match a giant",
+ "title": "Densely Connected Convolutional Networks",
+ "authors_html": "Gao Huang, Zhuang Liu, Laurens van der Maaten and **Kilian Q. Weinberger**",
+ "venue": "CVPR (Best Paper Award)",
+ "year": 2017,
+ "citations": 61006,
+ "url": "https://arxiv.org/abs/1608.06993",
+ "problem": "An AI that says what is in a photo works in layers, like canal locks that a boat passes one by one. Each layer looks for clues. In older designs, a layer saw only what the one before it passed on. With 100 layers, early clues could wash out, and later layers had to learn them again.",
+ "idea": "Keep everything on board. The team's DenseNet links each layer to all the layers before it. Old clues stay side by side, not blended as in ResNet, an earlier design. Nothing has to be learned twice, so the AI can stay small.",
+ "steps": [
+  "Show the first layer a photo. It finds a few clues.",
+  "Give each later layer the photo and all clues so far. It adds a few more, sometimes only 12.",
+  "Let the last layer use every clue to say what it sees."
+ ],
+ "found": [
+  {
+   "big": "90%",
+   "text": "fewer adjustable numbers than a 1,001-layer ResNet. A small DenseNet did about as well."
+  },
+  {
+   "big": "3.46%",
+   "text": "of tiny photos named wrong by a far bigger DenseNet. The best rival listed: 4.17%."
+  },
+  {
+   "big": "20M",
+   "text": "adjustable numbers did the job of over 40 million in a ResNet, on larger photos."
+  }
+ ],
+ "assume": "More links between layers must make an AI bigger.",
+ "actually": "Here the links made it smaller. Late layers did reuse very early clues, so each had less to learn. Squeezing the pile of clues now and then helped too.",
+ "unknown": "how much it helps beyond saying what is in a photo. The team planned to study that next.",
+ "compute": "No GPU type or training time is given. The paper warns that a simple version can waste GPU memory.",
+ "word": {
+  "term": "feature map",
+  "def": "one clue, saved as a grid that shows where in the photo it was found."
+ },
+ "caption": "Each lock is a layer. Keeper Chip checks the photo and all the clue crates on board, then adds a small one. Nothing is thrown out on this stretch. The last keeper sees every clue and says: horse!",
+ "alt": "On a staircase of canal locks between red maple trees, Chip the lock keeper sets a small green crate on a boat that already carries a horse photo and a red, a yellow and a blue crate. At the last lock a keeper with a telescope says: Horse!",
+ "topic": "vision",
+ "scene": "PLACE: a staircase of canal locks on an autumn hillside with red maple trees, seen from the side. BIG THING: a flat canal boat in lock 4, filling over half of the frame. On deck stand a big photo of a horse and three small open crates of clue cards: red from lock 1, yellow from lock 2, blue from lock 3. Chip, the keeper of lock 4, looks at them all and sets down one small green crate. MUST BE TRUE: the three upper locks rise behind, each with a hut in the color of its crate. All crates are equally small. None is taken off or mixed. Below waits the last keeper with the answer. LABELS: Photo, Lock 1, Lock 2, Lock 3, 12 new clues, Horse!",
+ "evidence": [
+  {
+   "claim": "Problem: with 100 layers or more, early information can wash out. Older designs link each layer only to the next one: the abstract on the same page says that traditional networks have one connection 'between each layer and its subsequent layer'",
+   "quote": "surpassed the 100-layer barrier. As CNNs become increasingly deep, a new research problem emerges: as information about the input or gradient passes through many layers, it can vanish and “wash out” by the time it reaches the end (or beginning) of the network.",
+   "page": 1
+  },
+  {
+   "claim": "Idea, steps and caption: each layer adds a few clues (feature maps), sometimes only 12, the old ones stay, and the last layer uses them all. Same page: 'in contrast to ResNets, we never combine features through summation before they are passed into a layer; instead, we combine features by concatenating them'. Page 3: a layer 'receives the feature-maps of all preceding layers'. The caption limits this to one stretch of the canal because it holds inside a block of layers. Page 4: 'the DenseNet used in our experiments has three dense blocks', and for the larger photos 'structure with 4 dense blocks'. Page 8: layers reach older clues 'although sometimes through transition layers', which squeeze the pile between blocks",
+   "quote": "DenseNet layers are very narrow (e.g., 12 filters per layer), adding only a small set of feature-maps to the “collective knowledge” of the network and keep the remaining featuremaps unchanged—and the final classifier makes a decision based on all feature-maps in the network.",
+   "page": 2
+  },
+  {
+   "claim": "Headline and found: a small DenseNet with 100 layers and 90% fewer adjustable numbers (parameters) scored about the same as a ResNet with 1,001 layers. Table 2 on page 5: 0.8M against 10.2M parameters, 4.51% against 4.62% mistakes on CIFAR-10",
+   "quote": "achieves comparable performance (e.g., 4.51% vs 4.62% error on C10+, 22.27% vs 22.71% error on C100+) as the 1001-layer pre-activation ResNet using 90% fewer parameters.",
+   "page": 6
+  },
+  {
+   "claim": "Found: the best DenseNet got 3.46% wrong, the best rival in Table 2 (Wide ResNet, 28 layers) 4.17%. This is not the small DenseNet of the 90% line: it has 25.6M parameters, 32 times as many (Table 2, last row, against 0.8M). The rival has 36.5M. The test is CIFAR-10 with data augmentation: 10 kinds of things, 10,000 test photos of 32 by 32 dots. The quote is the end of the C10+ column, from the 1,202-layer ResNet down to the last DenseNet. Page 6 repeats the 3.46%",
+   "quote": "4.91 4.81 4.17 5.46 4.62 5.24 4.10 3.74 4.51 3.62 3.46",
+   "page": 5
+  },
+  {
+   "claim": "Headline and found: 20 million adjustable numbers matched a ResNet with over 40 million on larger photos (ImageNet, 1,000 kinds of things, 224 by 224 dots)",
+   "quote": "DenseNet-201 with 20M parameters model yields similar validation error as a 101-layer ResNet with more than 40M parameters.",
+   "page": 7
+  },
+  {
+   "claim": "Actually, first and last sentence, and the end of problem and idea: more links, yet a smaller AI, because the same clues need not be learned again. Squeezing helped too, page 7: 'DenseNet-BC is consistently the most parameter efficient variant of DenseNet'. BC is the version that squeezes, page 4: 'To further improve model compactness, we can reduce the number of feature-maps at transition layers'",
+   "quote": "A possibly counter-intuitive effect of this dense connectivity pattern is that it requires fewer parameters than traditional convolutional networks, as there is no need to relearn redundant feature-maps.",
+   "page": 2
+  },
+  {
+   "claim": "Actually, second sentence: the team checked which clues each layer of a trained 40-layer DenseNet really uses (Figure 5)",
+   "quote": "features extracted by very early layers are, indeed, directly used by deep layers throughout the same dense block.",
+   "page": 8
+  },
+  {
+   "claim": "Left open: all four tests (CIFAR-10, CIFAR-100, SVHN, ImageNet) ask what is in a picture. The sentence before says that DenseNets 'may be good feature extractors for various computer vision tasks'",
+   "quote": "We plan to study such feature transfer with DenseNets in future work.",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: the only mention of GPUs in the paper. It names no GPU type, no number of GPUs and no training time",
+   "quote": "Note that a naive implementation of DenseNet may contain memory inefficiencies. To reduce the memory consumption on GPUs, please refer to our technical report on the memory-efficient implementation of DenseNets",
+   "page": 5
+  }
+ ]
+}

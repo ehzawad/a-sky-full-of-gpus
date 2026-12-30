@@ -1,0 +1,90 @@
+{
+ "key": "central-florida-shang-1",
+ "headline": "Ship only the pieces of a photo that matter",
+ "title": "LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models",
+ "authors_html": "**Yuzhang Shang**, Mu Cai, Bingxin Xu, Yong Jae Lee and Yan Yan",
+ "venue": "ICCV",
+ "year": 2025,
+ "citations": 788,
+ "url": "https://arxiv.org/abs/2403.15388",
+ "problem": "Show a chatbot a photo and ask: what is this? First, the photo is cut into small squares, 576 in the main AI tested here. Then the huge language part compares every square with every other. The work piles up fast, even if most squares show only blue sky.",
+ "idea": "Ship less. A small part of the AI scans the whole photo and sums it up. That summary leans on only a few squares. The method, PruMerge, keeps those few. Then it mixes in their closest look-alikes, so that less is lost.",
+ "steps": [
+  "Score how much the summary leans on each square.",
+  "Keep the few that stand out: fewer in a plain photo, more in a busy one.",
+  "Mix in look-alikes. Ship the few to the language part."
+ ],
+ "found": [
+  {
+   "big": "5.5%",
+   "text": "of squares kept on average, about 32 of 576."
+  },
+  {
+   "big": "0.91",
+   "text": "trillion calculations to take in a question and 40 kept squares. With all 576: 9.3 trillion."
+  },
+  {
+   "big": "76.3",
+   "text": "points on a test of not making things up. With all squares: 85.9. With a quarter: 84.0."
+  }
+ ],
+ "assume": "A chatbot needs every part of a photo to answer well.",
+ "actually": "Most parts add only a little. With few squares, one AI did better on a science quiz, 68.5 to 66.8, but worse on five other tests. A larger one did worse on all six.",
+ "unknown": "would it help to hear the question first? PruMerge picks its squares without it.",
+ "compute": "A Tesla V100 GPU. Savings were worked out in theory, not timed. No training time is given.",
+ "word": {
+  "term": "visual token",
+  "def": "one small square of a photo, turned into numbers that an AI can read."
+ },
+ "caption": "The 576 boxes form one photo, a parrot in a wide blue sky. Most show only sky. Chip fishes out just the 32 gold ones, and the chatbot can still name the bird.",
+ "alt": "In a harbor at sunset, a giant wall of 576 square boxes shows one photo of a red parrot in a blue sky. Chip stands in a small pink boat and fishes gold-edged boxes out of the wall. A child asks, \"What is this?\" A lighthouse robot marked Chatbot holds one box and answers, \"A parrot!\"",
+ "topic": "vision",
+ "scene": "Place: a sunny harbor with tall cranes and deep blue water. The ONE big thing: a giant wall of square boxes on the dock, 24 across and 24 high, 576 in all. Each box carries one piece of the same photo, so the wall shows a red parrot in a wide blue sky. Exactly 32 boxes in all have thick gold edges, most of them on the parrot, a few scattered. Chip sits in a crane cab and swings one gold box toward a small ship that already holds some, so the wall has gaps. A child on the pier asks, the robot captain answers. Must be true: hundreds of plain boxes stay on the dock. Labels: \"576 squares\", \"Keep 32\", \"To the chatbot\", \"What is this?\", \"A parrot!\"",
+ "evidence": [
+  {
+   "claim": "Problem, headline and 5.5%: the photo becomes 576 squares in LLaVA-1.5, the main AI tested, and about 32 are kept on average over six tests. (A video AI was tested too, with 2,048 squares for 8 video frames, page 6)",
+   "quote": "with just 5.5% of visual tokens, which is around 32 tokens for an image on average, LLaVA-PruMerge can maintain comparable performance with that of retaining all 576 tokens across diverse benchmarks",
+   "page": 2
+  },
+  {
+   "claim": "Problem: the language part compares every square with every other. Page 1 gives its size: 7 billion adjustable numbers or more, against 0.3 billion for the part that looks at the photo",
+   "quote": "if there are N tokens in the input, the self-attention mechanism computes a N × N matrix of attention scores, where each entry in this matrix represents the attention score between a pair of tokens",
+   "page": 3
+  },
+  {
+   "claim": "Idea and step 1: the one summary of the photo (the class token) leans on only a few squares. Page 3: 'a class token (i.e., [CLS] token) is computed to aggregate global image information'. The part that looks at the photo is small and still looks at all of it: the squares are dropped only after it is done (page 1: 'the visual encoder is usually quite small relative to the LLM'; page 12: 'implemented at the end of the visual encoder')",
+   "quote": "between the class token and spatial patches are sparse, indicating that only a small number of visual tokens are related to key visual information in the visual samples",
+   "page": 2
+  },
+  {
+   "claim": "Step 2: only squares that stand out are kept (outlier detection), so a plain photo keeps fewer than a busy one. A sign under a blue sky is the paper's own example of a plain photo",
+   "quote": "Simpler images such as “Billboard among blue sky” owns fewer tokens while images with rich information such as a screen with dense texts own more tokens.",
+   "page": 4
+  },
+  {
+   "claim": "Idea and step 3: the closest look-alikes are mixed into each kept square, with a weighted average",
+   "quote": "we simply find the k-nearest neighbors for each unpruned token, which act as the cluster centers",
+   "page": 5
+  },
+  {
+   "claim": "0.91 trillion calculations against 9.3 trillion. Table 2, FLOPs column, smaller AI (Vicuna-7B, FP16). Worked out in theory for a question of 40 word pieces plus a photo cut down to about 40 squares, against all 576 (page 6: '576/14.4 ≈ 40'). The count is for the language part taking in the question and the photo, before it answers",
+   "quote": "LLaVA-1.5 Vicuna-7B FP16 9.3 88.6 23.3 4.60 | LLaVA-1.5 w/ PruMerge Vicuna-7B FP16 0.91 15.3 13.7 0.28",
+   "page": 7
+  },
+  {
+   "claim": "76.3, 85.9 and 84.0 (column POPE, a test for made-up objects) and Actually. Table 1, columns VQAv2, SQA-I (science quiz), VQA-T, POPE, MME, MMB. Smaller AI (Vicuna-7B): better on the science quiz, worse on the five others. Larger AI (Vicuna-13B): from 80.0 71.6 61.3 85.9 1531.3 67.7 to 72.8 71.0 58.4 78.5 1428.2 62.3, so worse on all six. That most parts add little is on page 2: 'most of the visual tokens can be pruned with little sacrifice in performance'. The score for a quarter comes from a second version, PruMerge+ (25% of the squares), which also keeps squares spread evenly over the photo. The text on this page says that POPE improved too, but the table shows that it fell",
+   "quote": "LLaVA-1.5 78.5 66.8 58.2 85.9 1510.7 64.3 | + PruMerge 72.0 68.5 56.0 76.3 1350.3 60.9 | + PruMerge+ 76.8 68.3 57.1 84.0 1462.4 64.9",
+   "page": 6
+  },
+  {
+   "claim": "Left open: the squares are picked right after the part that looks at the photo. Figure 1 shows the question joining only later, at the language part. The paper tests no version that looks at the question first",
+   "quote": "We prune and merge visual tokens produced by the vision encoder, while keeping all other procedures of the LMM the same.",
+   "page": 1
+  },
+  {
+   "claim": "Computer used: one GPU type is named, for an estimate in theory. No training hardware or time appears in the paper. Page 6 only says that the AI was trained for one more round: 'We further finetune LLaVA-1.5 using LoRA [19] for 1 epoch'. The scores in Table 1 come from that version (pages 7 and 8)",
+   "quote": "The development device is Tesla V100 GPU, and time estimated by the roofline model represents the theoretical performance that the hardware can achieve.",
+   "page": 7
+  }
+ ]
+}

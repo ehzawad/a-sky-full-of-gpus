@@ -1,0 +1,90 @@
+{
+ "key": "carnegie-mellon-watanabe-1",
+ "headline": "Turn speech into text with far fewer parts",
+ "title": "ESPnet: End-to-End Speech Processing Toolkit",
+ "authors_html": "**Shinji Watanabe**, Takaaki Hori, Shigeki Karita and 9 others",
+ "venue": "Interspeech",
+ "year": 2018,
+ "citations": 1972,
+ "url": "https://www.isca-archive.org/interspeech_2018/watanabe18_interspeech.html",
+ "problem": "When you talk to your phone, a computer must turn sound into written words. This is speech recognition. The usual tools were like a clock full of gears, each made on its own. One gear was a dictionary of how words sound.",
+ "idea": "A newer way swaps most of the gears for one big one: a neural network. It learns to spell from recordings and their text. Others had tried this too. The team shared theirs as ESPnet, an open kit with recipes for other teams.",
+ "steps": [
+  "Use an older kit, Kaldi, to turn each sliver of sound into 83 numbers.",
+  "Train the network to turn those numbers into letters.",
+  "On new speech, score each possible next letter in two ways, so text and sound stay in step."
+ ],
+ "found": [
+  {
+   "big": "5.4K",
+   "text": "lines of main code. ESPnet borrows from Kaldi, which does more and has 330K."
+  },
+  {
+   "big": "5 hours",
+   "text": "to train the main network on one GPU. An earlier team used ten for 120 hours."
+  },
+  {
+   "big": "28.3%",
+   "text": "of characters wrong in Mandarin phone calls. Best many-part system: 28.2%."
+  }
+ ],
+ "assume": "The computer needs a dictionary of how words sound.",
+ "actually": "ESPnet has none. On three Japanese tests it made fewer mistakes than two systems that need one.",
+ "unknown": "how to catch up in English without huge amounts of speech and computing. ESPnet got 8.9% of words wrong on one test. The best many-part systems got under 5%.",
+ "compute": "For English, one GTX 1080 Ti GPU for 5 hours, or 20 in another version. For Japanese, five GPUs for 26 hours.",
+ "word": {
+  "term": "end-to-end",
+  "def": "one network learns the whole path, here from sound to text."
+ },
+ "caption": "The old speech machine, on the shelf, is full of small gears. The new one has one big gear: a neural network. Speech goes in, text comes out. It needs no sound dictionary, so Chip stands on it.",
+ "alt": "In a clockmaker's shop, a child calls into the horn of a big round machine. Chip stands on an old dictionary and tightens the machine's one huge golden gear, and a paper strip with the child's question rolls out. An old machine crammed with small gears sits on a shelf.",
+ "topic": "speech and sound",
+ "scene": "Place: a cozy clockmaker's shop, with clocks on every wall. The ONE big thing: a listening machine on the workbench, like an open clock case with one huge shiny gear inside, filling half of the frame. On its left, a customer talks into a brass horn. The voice is a wavy ribbon, not letters. On its right, a paper strip rolls out with the words: what time is it? Chip, in an apron, tightens the big gear with a wrench. An open toolbox with a numbered plan stands beside it. Behind hangs the old machine, crammed with a dozen small gears. Its horn is the same, because ESPnet borrows that part. True: the old machine works too. Labels: Old way: many parts. One network. Sound in. Text out. Open kit.",
+ "evidence": [
+  {
+   "claim": "Problem and idea: the usual systems are a chain of separate parts (speech features, sound states, sounds in context, sound dictionary, words), and one neural network takes their place. ESPnet did not invent this: Section 2 on page 1 compares it with 'publicly available toolkits within an end-to-end ASR framework', such as EESEN. That is why the page says 'Others had tried this too'",
+   "quote": "it does not have to explicitly represent a complicated speech recognition hierarchy from speech features, HMM states, context dependent phonemes, lexicons, to words. This hierarchy is represented by a single neural network",
+   "page": 3
+  },
+  {
+   "claim": "Idea (recipes for each stage that other teams can run; the abstract on page 1 calls ESPnet open source) and step 1 (Kaldi prepares the sound, 83 numbers per slice in most recipes)",
+   "quote": "The standard recipe includes the following 6 stages in run.sh2 : Stage 0 Data preparation: We adopt the Kaldi data directory format, and we can simply use the Kaldi data preparation script (e.g., data_prep.sh). Stage 1 Feature extraction: Again, we use the Kaldi feature extraction. Most of recipes use the 80-dimensional log Mel feature with the pitch feature (totally 83 dimensions).",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: when new speech is turned into text, two scores, one from attention and one from CTC, are added up for each possible next letter, so that text and sound stay lined up",
+   "quote": "During decoding, we perform joint decoding by combining both attention-based and CTC scores in a one-pass beam search algorithm to further eliminate irregular alignments.",
+   "page": 2
+  },
+  {
+   "claim": "5.4K and 330K (K means thousand) lines of main code: Table 1, first the three names, then their line counts. Footnote 3 on the same page says that Kaldi and Julius do more, so the counts cannot be compared directly. The text above the table says that ESPnet is short partly because it uses 'Kaldi for data preparation and feature extraction' and Chainer or PyTorch for the network. The page says that Kaldi does more and that ESPnet borrows from it",
+   "quote": "Kaldi Julius ESPnet 330K 60K 5.4K c++ c python",
+   "page": 3
+  },
+  {
+   "claim": "5 hours, one GPU, 120 hours and ten: Table 2, lower part, time to train the main network for the same English test (Wall Street Journal). Rows in order: ESPnet (Chainer) 20 hours, ESPnet (PyTorch) 5 hours, seq2seq + CNN [33] 120 hours. Computer used: ESPnet comes in these two versions, so the page gives both times. The paper does not say which version made the 8.9% score. Left open: 8.9 at the start of this quote is ESPnet's word error rate on that test (upper part, row WER, column eval92)",
+   "quote": "3.6 8.9 seq2seq + CNN (no LM) [33] seq2seq + FST word LM [35] WER CER WER WER N/A N/A N/A N/A 10.5 3.9 9.3 7.3 CTC + FST word LM [11] Method Wall Clock Time # GPUs 20 hours 5 hours 120 hours 1 1 10 ESPnet (Chainer) ESPnet (PyTorch) seq2seq + CNN [33]",
+   "page": 4
+  },
+  {
+   "claim": "28.3% and 28.2%: Table 4, character error rate on Mandarin telephone speech. Rows in order; the best many-part system is the last one, HMM/TDNN, LF MMI. The text says that ESPnet 'almost reached the latest best performance'. That system was not old at the time, so the page calls it many-part, not older",
+   "quote": "ESPnet HMM/LSTM (Kaldi nnet3) CTC with language model [11] HMM/TDNN, LF MMI [27] 28.3 33.5 34.8 28.2",
+   "page": 4
+  },
+  {
+   "claim": "Actually: ESPnet uses no pronunciation dictionary, but both rival systems need one. Table 3 on the same page, character errors on three Japanese tests: ESPnet 8.7, 6.2, 6.9; HMM/DNN (Kaldi nnet1) 9.0, 7.2, 9.6; CTC-syllable 9.4, 7.3, 7.5",
+   "quote": "Note that ESPnet does not use lexical information (pronunciation dictionary and morphological analyzer), which are essential components in the HMM/DNN and CTCsyllable systems.",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: the single GPU for the English test was a GTX 1080 Ti. Left open: on this English test the best many-part systems were below 5%, and ESPnet had 8.9% (Table 2). The same passage says that two other one-network systems, [12] and [16], did catch up, but only 'in very large English tasks' that most teams lack the computers for. So the open question is how to do it with less speech and computing",
+   "quote": "even with a single GPU (gtx1080ti), compared with [33] for the same WSJ task. However, one of the issues of these end-to-end ASR systems is that their performance does not reach that of the stateof-the-art hybrid HMM/DNN systems. For example, the WER of the hybrid HMM/DNN systems for the WSJ task is below 5%, and this degradation probably comes from the lack of the amount of training data. Actually, [12] and [16] report comparable or superior performance to the state-of-the-art hybrid HMM/DNN systems in very large English tasks, although these results are not usually accomplished by many of research communities due to the lack of computational resources. Therefore, scaling up the English task with keeping low computational resources or improving the performance by mitigating the data sparseness issue is one of our important future studies.",
+   "page": 4
+  },
+  {
+   "claim": "Computer used: five GPUs for 26 hours to train on 581 hours of Japanese speech",
+   "quote": "Especially with the multi-GPU function (5 GPUs), ESPnet finished the training of 581 hours of the CSJ task only with 26 hours.",
+   "page": 4
+  }
+ ]
+}

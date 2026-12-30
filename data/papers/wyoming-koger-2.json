@@ -1,0 +1,90 @@
+{
+ "key": "wyoming-koger-2",
+ "headline": "Learn in the light, count bats at dusk",
+ "title": "An automated approach for counting groups of flying animals applied to one of the world's largest bat colonies",
+ "authors_html": "**Benjamin Koger**, Edward Hurme, Blair R. Costelloe and 4 others",
+ "venue": "Ecosphere",
+ "year": 2023,
+ "citations": 25,
+ "url": "https://doi.org/10.1002/ecs2.4590",
+ "problem": "How many bats leave a forest in Zambia on a November evening? Past counts by eye ran from 1 to 13 million. Heat cameras see in the dark, but often cost thousands of dollars. Cheap cameras get dark, grainy video at dusk.",
+ "idea": "Turn easy pictures into hard ones. In early evening the sky is bright, so a simple rule works: if it moves, mark it as a bat. Then darken and blur the pictures, but keep the marks. From these, an AI learns to find bats in the near dark.",
+ "steps": [
+  "Point ten cameras straight up around the forest. Film from before the first bat until full darkness.",
+  "Let the AI mark the bats. Link the marks into tracks. Count bats flying out, minus those flying back.",
+  "Ten cameras see only part of the sky. Scale up the count to cover the full circle around the forest."
+ ],
+ "found": [
+  {
+   "big": "850,000",
+   "text": "bats, roughly: the colony's average size over five evenings in November 2019."
+  },
+  {
+   "big": "94%",
+   "text": "count accuracy in clips spread evenly over two evenings, checked by a person."
+  },
+  {
+   "big": "88%",
+   "text": "count accuracy in the darkest part of the videos. The simple rule alone got 70%."
+  }
+ ],
+ "assume": "One good camera is enough to count a colony.",
+ "actually": "Bats stream out thickly on some sides of the forest and thinly on others. Using one camera at a time, the team got totals from 36,000 to 3.7 million.",
+ "unknown": "whether the colony shrank. The team suspects old counts were too high. The method still needs some light.",
+ "compute": "The team thanks NVIDIA for one donated TITAN Xp GPU. The main text gives no training time.",
+ "word": {
+  "term": "data augmentation",
+  "def": "making new training pictures by changing the ones you have."
+ },
+ "caption": "Chip dips copies of one bright picture in darker and darker dye. The yellow rings around the bats stay put. From copies like these, an AI learns to find bats when the real sky is nearly dark.",
+ "alt": "In a dye workshop, three huge cloths show the same nine bats in the sky, each inside a yellow ring. The cloths go from bright to blurred and darker to almost black. Chip pulls the darkest one out of a vat with a rope. Through an arch, real bats leave a forest at dusk.",
+ "topic": "health and biology",
+ "scene": "Place: a photo darkroom under a glowing red lamp, with trays, brown bottles and a tall enlarger. The ONE big thing: three huge wet prints, clipped side by side on a line, filling more than half of the frame. All show the same evening sky with the same nine bats, seen from below, wings wide. The left print is bright. The middle one is darker and blurred. The right one is almost black and grainy. In all three, a yellow ring sits around every bat, in the same places. Chip, in a rubber apron, stands on a stool and clips up the darkest print. Must be true: same bats, same rings, same spots in every print. Labels: Bright and easy, Made darker, Nearly night, Same bats, same rings.",
+ "evidence": [
+  {
+   "claim": "Problem: counts by eye at this forest in Zambia. (Same page: 'Every evening, almost the entire colony leaves to forage', and the data are from November 16 to 20, 2019.)",
+   "quote": "manual count estimates have ranged from 1 to 13 million bats",
+   "page": 3
+  },
+  {
+   "claim": "Problem: cameras that sense heat are the usual tool in low light, but expensive. For ordinary cameras, the same page says 'Footage quality deteriorates, however, in darker conditions', and page 5 says 'darkness, and therefore camera sensor noise, increases' over the evening (dark and grainy).",
+   "quote": "thermal cameras often cost many thousands of dollars",
+   "page": 2
+  },
+  {
+   "claim": "Idea: a simple rule (background subtraction) marks the bats in the easy, bright pictures, then those pictures are changed to look harder. The rule, page 2: 'static background pixels are removed from all frames, leaving only the moving animals'. Why early evening, page 4: 'each bat contrasted strongly with the bright sky'. Page 6 lists the changes: 'decreasing brightness and contrast, and adding Gaussian blur and Poisson noise'. Page 1: the training set was built 'without human labeling'.",
+   "quote": "we used background subtraction to label pixels in well-suited subsets of our videos, and then used image augmentation to simulate the conditions under which background subtraction fails",
+   "page": 4
+  },
+  {
+   "claim": "Step 1: ten cameras around the forest, pointed 'directly up' (same page), filming 'before any bats were flying' until 'after complete darkness' (same page). Step 2 (Figure 2 caption, page 5): 'Bats were counted as they crossed the centerline of each camera frame.' Page 6: bats going away from the colony 'were added', bats coming back 'were subtracted from this sum'. Step 3 (page 6): 'Since our 10 cameras did not cover this entire area, we instead calculated what fraction of this imaginary cylinder our cameras monitored and then extrapolated the total population.' Page 7: the total comes from 'summing these densities around the entire circle'. How much a count is scaled up depends on how high each bat flies, worked out from how wide it looks.",
+   "quote": "We surrounded the colony with 10 video cameras",
+   "page": 3
+  },
+  {
+   "claim": "About 850,000 bats. The paper's own round number. Page 9 gives the mean over five days as 857,932; the abstract gives 857,233. The daily averages ran from 728,831 to 987,114 (page 9).",
+   "quote": "our present estimate of around 850,000 bats for the days we recorded in 2019",
+   "page": 12
+  },
+  {
+   "claim": "94% over evenly spread clips (page 8: five clips per camera over the first two days, watched by a person), 88% in clips 'covering the darkest part of our videos', and 70% on the same dark clips for the simple rule that made the training marks. Figure 6 (page 12) shows that accuracy falls steeply in the very darkest pictures, and the team corrected the count for that (page 6).",
+   "quote": "we achieved an overall accuracy of 88%. This compared to an overall accuracy of 70% on the same 7 s validation clips for the non-deep learning-based model, which was the actual model that annotated our training data.",
+   "page": 9
+  },
+  {
+   "claim": "Actually: estimates from one camera alone went from 36,000 to 3.7 million (3,732,964). Same page: 'We found large variation in the density of bats that emerged around the roost'.",
+   "quote": "Total population estimates using data from just a single camera range from 36,000 to 3,732,964 bats",
+   "page": 9
+  },
+  {
+   "claim": "Left open: whether the colony has shrunk. Same page: the team suggests that its number 'differs from prior estimates largely because of previous methodological limitations', then adds the quoted warning. Needs some light, page 11: 'our method does not work in complete darkness'.",
+   "quote": "the available evidence does not allow us to rigorously estimate how the true bat population may have changed over the previous two decades",
+   "page": 12
+  },
+  {
+   "claim": "Computer used: the only machine named is in the thanks, and the main text gives no training time. Our tools could not open the publisher's copy of the appendix. The training section as printed in Koger's 2022 thesis (https://kops.uni-konstanz.de/handle/123456789/59875, PDF pages 102 to 105) gives 91 passes over the training pictures, but no machine and no hours.",
+   "quote": "the NVIDIA Corporation for the donation of a TITAN Xp GPU",
+   "page": 13
+  }
+ ]
+}

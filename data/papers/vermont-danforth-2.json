@@ -1,0 +1,90 @@
+{
+ "key": "vermont-danforth-2",
+ "headline": "43,950 photos hide a faint hint of depression",
+ "title": "Instagram photos reveal predictive markers of depression",
+ "authors_html": "Andrew G. Reece and **Christopher M. Danforth**",
+ "venue": "EPJ Data Science",
+ "year": 2017,
+ "citations": 713,
+ "url": "https://doi.org/10.1140/epjds/s13688-017-0110-z",
+ "problem": "Depression is an illness, not just a bad day. Family doctors often miss it when they do not use a checklist. Computers had already searched social media for signs of illness, but only by reading words. Could photos help too?",
+ "idea": "Turn every photo into numbers: how blue, how gray, how dark. Then compare two groups of people. Their thousands of photos are like two giant stained glass windows. At first both look the same, but one has a faint tint.",
+ "steps": [
+  "With permission, collect the Instagram photos of 71 people with depression and 95 without.",
+  "Bundle each person's photos by day. Turn each bundle into numbers: color, light, faces, likes.",
+  "Let a *random forest* study most bundles, then guess which group the others came from."
+ ],
+ "found": [
+  {
+   "big": "70%",
+   "text": "of bundles from the group with depression were spotted by the program."
+  },
+  {
+   "big": "23",
+   "text": "in 100 guesses were false alarms. That is about half of the healthy group's bundles."
+  },
+  {
+   "big": "a third",
+   "text": "or so of the depression group's bundles from before the diagnosis were spotted."
+  }
+ ],
+ "assume": "Dark, blue photos mean that a person is depressed.",
+ "actually": "The depression group's photos were barely bluer, grayer and darker. Average brightness was 0.535 out of 1, against 0.547. A group pattern is not a diagnosis.",
+ "unknown": "whether it works beyond these 166 people, or for those who never saw a doctor. Of 509 who began the survey, 221 refused to share their photos.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "random forest",
+  "def": "a program in which many trees of yes-or-no questions vote on the answer."
+ },
+ "caption": "Each pane is a photo. Both windows hold every color, but the depression group's is a touch bluer, grayer and darker. Chip has one day of photos and must guess which window they came from.",
+ "alt": "Chip, in a purple beret, stands in a corner between two tall arched windows that look almost alike. Each one is built from more than a hundred small photos: pets, faces, food, streets, beaches. A sign under the left one says 71 people with depression. A sign under the right one says 95 people without depression. Chip holds a strip of three photos, a breakfast, a duck and a tent, with the tag One day of photos, and wonders: which window?",
+ "topic": "health and biology",
+ "scene": "PLACE: a stained glass workshop, with colored light on the floor and shelves of glass. BIG THING: two giant arched windows side by side, filling most of the frame. Each is built from hundreds of small square panes, and every pane is a photo: a dog, a beach, a cake, a street. Both hold the same mix of warm, cool, light and dark panes, and both are beautiful. The left one, for the group with depression, is only a touch bluer, grayer and darker. Chip stands between them, holds a strip of three panes and looks from one window to the other, puzzled. TRUE: the windows look almost alike. No sad faces, tears or storm clouds. LABELS: 71 people with depression, 95 people without, One day of photos, Which window?",
+ "evidence": [
+  {
+   "claim": "Problem: doctors who worked without a checklist (the paper says 'scales, questionnaires') often missed depression. This page says they were right about depressed patients 42% of the time; Table 1 (page 10) lists a recall of .510. Page 2: earlier computer studies 'relied on text analysis'",
+   "quote": "The authors analyzed 118 studies that evaluated general practitioners’ abilities to correctly diagnose depression in their patients, without assistance from scales, questionnaires, or other measurement instruments.",
+   "page": 3
+  },
+  {
+   "claim": "Headline and step 1: 43,950 photos, 71 people with depression. Same page: '95 participants' in the healthy group. Page 5: photos were collected 'Upon securing consent'",
+   "quote": "43,950 Instagram posts (24,811 depressed) over 166 individuals (71 depressed)",
+   "page": 18
+  },
+  {
+   "claim": "Idea and step 2: photos become numbers for color and light. The same page lists faces, comments, likes and filters. Page 7: all of one person's posts from one day form one unit, a 'user-day', called a bundle here",
+   "quote": "averages were computed for Hue, Saturation, and Value (HSV), three color properties commonly used in image analysis",
+   "page": 6
+  },
+  {
+   "claim": "Step 3: the program studies most bundles and is tested on the rest. Page 7 names it: a 1200-tree Random Forests classifier. New word: the trees were not small, since the best max_depth was None (no limit, page 21)",
+   "quote": "70% of total observations, and tested on the remaining 30%",
+   "page": 20
+  },
+  {
+   "claim": "Found 1 and 2: 70% spotted, 23 false alarms per 100. Table 1 (page 10) gives a specificity of .478, so about half of the healthy group's bundles were wrongly flagged",
+   "quote": "Given 100 observations, our model correctly identified 70% of all depressed cases (n=37), with a relatively low number of false alarms (n=23) and misses (n=17).",
+   "page": 9
+  },
+  {
+   "claim": "Found 3: with photos from before the first diagnosis only, about a third were spotted (recall .318 in Table 1, page 10)",
+   "quote": "found only about a third of actual depressed observations",
+   "page": 9
+  },
+  {
+   "claim": "Actually and caption: average brightness .535 (depression) and .547 (healthy), Table S2. Hue is .345 and .338, saturation .338 and .347, so the gaps are tiny. The paper does not print the scale, but brightness in HSV runs from 0 to 1. Page 8: 'photos posted by depressed individuals tended to be bluer, darker, and grayer'. Not a diagnosis: page 12 'suggests caution in making broad inferences about depression, based on our findings'",
+   "quote": "Brightness .535 (.138) .547 (.145)",
+   "page": 29
+  },
+  {
+   "claim": "Left open: 221 people refused. Same page: 'it is possible that our results are specific to individuals who received clinical diagnoses'. All training and test photos came from the same '166 Instagram users' (page 18)",
+   "quote": "of the 509 individuals who began our survey, 221 (43%) refused to share their Instagram data",
+   "page": 12
+  },
+  {
+   "claim": "Computer used: no hardware or running time is given anywhere; the paper names only the programming languages",
+   "quote": "Analyses were conducted using the Python and R programming languages.",
+   "page": 16
+  }
+ ]
+}

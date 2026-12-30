@@ -1,0 +1,90 @@
+{
+ "key": "harvard-du-2",
+ "headline": "Plan the whole trip at once, like a photo developing",
+ "title": "Planning with Diffusion for Flexible Behavior Synthesis",
+ "authors_html": "Michael Janner, **Yilun Du**, Joshua B. Tenenbaum and Sergey Levine",
+ "venue": "International Conference on Machine Learning (ICML)",
+ "year": 2022,
+ "citations": 1225,
+ "url": "https://proceedings.mlr.press/v162/janner22a.html",
+ "problem": "Crossing a virtual maze can take hundreds of moves. In one common recipe, an AI guessed the result of each move, one by one, while another program searched for the best plan. Small errors piled up. Worse, the plan it chose often looked good only because a guess was wrong.",
+ "idea": "Treat a plan like a picture that gets clearer. The team's AI, called Diffuser, starts with all the steps of a trip scattered at random. Then it nudges every step a little, again and again, until they line up as one sensible route. It can even join pieces of trips it has seen into a new one.",
+ "steps": [
+  "Scramble recorded trips with noise. Learn to undo it.",
+  "To plan, start with noise. Pin the start and goal.",
+  "Clean up all the steps at once, again and again."
+ ],
+ "found": [
+  {
+   "big": "119.5",
+   "text": "was Diffuser's average maze score. An expert program gets 100. The best rival got 47."
+  },
+  {
+   "big": "129.4",
+   "text": "was its average with a new goal every run and no new training. The best rival got 21.5."
+  },
+  {
+   "big": "54.4",
+   "text": "out of 100, on average, when a virtual robot arm stacked blocks. The best rival got 8.1."
+  }
+ ],
+ "assume": "You have to plan a trip one step after another.",
+ "actually": "Diffuser works on all the steps together, 384 in the largest maze. So the goal shapes even the first move.",
+ "unknown": "how to plan fast without losing skill, as each plan takes many rounds of cleaning. On robot walking tests, the best one-task methods did a bit better.",
+ "compute": "The paper names no hardware. Microsoft donated some of the computing.",
+ "word": {
+  "term": "planning horizon",
+  "def": "how many steps ahead a plan looks. For stacking blocks it was 128."
+ },
+ "caption": "The same print takes three baths. The start ring and the goal star never move. In each bath all the dots between them shift at once, until they form one clear route.",
+ "alt": "In a red-lit darkroom, a maze print passes through three trays linked by falling water. Colored dots lie scattered in the first, gather in the second and form one clear path in the big tray, where Chip lifts the print with tongs.",
+ "topic": "robots",
+ "scene": "Place: a photo darkroom under a red lamp. The ONE big thing: a wide developing tray in front, with a large print of a maze seen from above. Chip, in an apron, lifts the print with tongs. On it a smooth line of dots runs from a start ring to a star. Above, two smaller prints hang on a line: the same maze with dots scattered everywhere, then with the dots half gathered. Must be true: ring and star sit in the same spots on all three prints. The whole route sharpens at once and is never drawn from one end. The finished route uses the openings and never crosses a wall. Labels: Noise, Clearer, Plan, Start, Goal.",
+ "evidence": [
+  {
+   "claim": "Average score in the virtual mazes (Maze2D) with a fixed goal: Diffuser 119.5, best rival (IQL) 47.0 (Table 1, Single-task Average; columns in order: MPPI, CQL, IQL, Diffuser)",
+   "quote": "Single-task Average 16.2 7.7 47.0 119.5",
+   "page": 6
+  },
+  {
+   "claim": "An expert program gets 100 on this maze score. The expert is a program, not a person: the paper that made the maze test (Fu et al., 2020) calls it 'the hand-designed controller used to collect data'",
+   "quote": "Diffuser achieves scores over 100 in all maze sizes, indicating that it outperforms a reference expert policy.",
+   "page": 6
+  },
+  {
+   "claim": "A new goal for every run: Diffuser 129.4, best rival (MPPI) 21.5 (Table 1, Multi-task Average, same column order). No new training: the same page says 'we do not need to retrain the model from the single-task experiments'",
+   "quote": "21.5 - 16.9 129.4",
+   "page": 6
+  },
+  {
+   "claim": "Block stacking with a robot arm: Diffuser 54.4 on average, best rival (CQL) 8.1; 100 is a perfect stack (Table 3; columns in order: BCQ, CQL, Diffuser). The arm is virtual: Figure 5 is a computer drawing, and the test script that the team released runs in PyBullet, a physics simulator",
+   "quote": "Average 0.0 8.1 54.4",
+   "page": 7
+  },
+  {
+   "claim": "Actually: every step of the plan is worked out together, and the goal can shape the first move",
+   "quote": "decisions in the present are conditional on the future.1 Because we cannot use a temporal autoregressive ordering, we design Diffuser to predict all timesteps of a plan concurrently.",
+   "page": 3
+  },
+  {
+   "claim": "Actually: the plan for the largest maze had 384 steps. New word: the planning horizon for block stacking was 128 steps (both numbers are the same in the published ICML version)",
+   "quote": "128 for block-stacking, 128 in Maze2D / Multi2D U-Maze, 265 in Maze2D / Multi2D Medium, and 384 in Maze2D / Multi2D Large.",
+   "page": 14
+  },
+  {
+   "claim": "Left open: planning is slow. The same page adds that starting from the last plan cuts the planning time 'markedly with only modest drop in performance'",
+   "quote": "A limitation of Diffuser is that individual plans are slow to generate (due to iterative generation).",
+   "page": 8
+  },
+  {
+   "claim": "Left open: on the walking tests (section 5.3, starts on page 7 with 'but worse than') the best specialist methods scored higher. The gap is small: the Table 2 averages are 78.9 and 77.6 for the two best rivals and 77.5 for Diffuser (75.3 in the published ICML version)",
+   "quote": "the best offline techniques designed specifically for singletask performance",
+   "page": 8
+  },
+  {
+   "claim": "Computer used: no GPU or training time is reported; only donated computing is mentioned",
+   "quote": "This work was partially supported by computational resource donations from Microsoft.",
+   "page": 9
+  }
+ ]
+}

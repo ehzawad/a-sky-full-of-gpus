@@ -1,0 +1,90 @@
+{
+ "key": "yale-cohan-2",
+ "headline": "Same AI, new reading list, better at science papers",
+ "title": "SciBERT: A Pretrained Language Model for Scientific Text",
+ "authors_html": "Iz Beltagy, Kyle Lo and **Arman Cohan**",
+ "venue": "EMNLP-IJCNLP",
+ "year": 2019,
+ "citations": 4586,
+ "url": "https://aclanthology.org/D19-1371/",
+ "problem": "Science papers pile up faster every year. AI could help dig out facts, but it learns from examples that experts must first mark with the right answers. That is hard and costly. BERT, an earlier AI reader, got a head start from heaps of plain text. But that was everyday text such as Wikipedia, not science papers.",
+ "idea": "SciBERT keeps BERT's design and size, but changes what it reads. The training is a guessing game. Some words on a page are hidden, like missing patches in a quilt, and the AI must find the ones that fit. It trained on 1.14 million science papers. Even its box of patches was cut from science text.",
+ "steps": [
+  "List the 30,000 word pieces science uses most.",
+  "Hide words in papers and let the AI guess them.",
+  "Practice a little on marked examples for each job."
+ ],
+ "found": [
+  {
+   "big": "79.27",
+   "text": "average score out of 100 on 11 science reading tests. BERT, the same size, got 77.16."
+  },
+  {
+   "big": "70.98",
+   "text": "out of 100 at telling why one paper mentions another. Its biggest win: BERT got 63.91."
+  },
+  {
+   "big": "42%",
+   "text": "of its word pieces were also on BERT's list. Science often uses other words."
+  }
+ ],
+ "assume": "A better AI has to be bigger or read more.",
+ "actually": "SciBERT was as big as BERT and read about as much, but it read science. When both got extra practice, it beat BERT on all 11 tests, though barely on some.",
+ "unknown": "whether a bigger model or another mix of fields would do better. Its reading was 82% medicine and biology. On three tests, other systems stayed slightly ahead.",
+ "compute": "One Google TPU v3, an AI machine that is not a GPU. The main model took one week.",
+ "word": {
+  "term": "word piece",
+  "def": "a common word, or a chunk of a rarer one. AI reads text in such pieces."
+ },
+ "caption": "The quilt is a page of a science paper, and the holes are hidden words. The patches around a hole show Chip what fits. Behind, BERT plays the same game with everyday cloth.",
+ "alt": "In a sunny quilt workshop, Chip stands on a ladder in front of a giant quilt of science pictures, set in rows like words on a page. Four patches are missing, and Chip lifts the one with the missing piece of a DNA strand up to its hole. Behind, BERT, a green twin, does the same with the middle of a long dog on a quilt of everyday pictures.",
+ "topic": "language",
+ "scene": "PLACE: a sunny quilt workshop with spools, folded cloth and a sewing machine. BIG THING: a giant quilt that hangs like a page and fills over half of the frame. Its patches run in rows, like words in lines of text, with science pictures: atoms, pills, cells, beakers. Four patches are missing at random places. One long DNA strand runs across several patches and breaks off at a hole. CHIP, on a ladder, holds up the patch with the missing bit of DNA. TRUE: the patches around a hole show what fits. Behind, BERT, a twin of Chip in another color, plays the same game on a quilt with houses, cats and balls. Same twin, same game, only the cloth differs. LABELS: A science paper. Hidden word. BERT: everyday text.",
+ "evidence": [
+  {
+   "claim": "Problem: BERT had practiced on general text. Same page: 'The exponential increase in the volume of scientific publications in the past decades', and 'annotated data is difficult and expensive to collect due to the expertise required for quality annotation'. The page names only Wikipedia, because the paper's 'news articles' covers a second model, ELMo",
+   "quote": "they are still trained on general domain corpora such as news articles and Wikipedia",
+   "page": 1
+  },
+  {
+   "claim": "Idea, step 2 and picture: the AI learns by guessing hidden words, called masked tokens. Its other exercise, whether two sentences follow each other, is left out of the page",
+   "quote": "predicting randomly masked tokens and predicting whether two sentences follow each other",
+   "page": 1
+  },
+  {
+   "claim": "Idea, found and Actually: SciBERT keeps BERT's design and size. All BERT scores on the page are from BERT-Base, the version of the same size. Page 1: SciBERT 'follows the same architecture'",
+   "quote": "on our corpus with the same configuration and size as",
+   "page": 2
+  },
+  {
+   "claim": "Idea, Actually and Left open: 1.14 million papers, 82% medicine and biology. Read about as much: 3.17 billion tokens against 3.3 billion for BERT. The paper does not say if its tokens are whole words or word pieces, and BERT's own paper counts 3.3 billion words, so the page gives no unit",
+   "quote": "of 1.14M papers from Semantic Scholar (Ammar et al., 2018). This corpus consists of 18% papers from the computer science domain and 82% from the broad biomedical domain. We use the full text of the papers, not just the abstracts. The average paper length is 154 sentences (2,769 tokens) resulting in a corpus size of 3.17B tokens, similar to the 3.3B tokens on which",
+   "page": 2
+  },
+  {
+   "claim": "Idea, step 1, new word and found: the list (vocabulary) was built from the science papers, with 30,000 pieces like BERT's (same page: 'set the vocabulary size to 30K'). Page 1: such a list holds 'the most frequently used words or subword units', so common words stay whole and rarer ones are split. The two lists share 42%",
+   "quote": "is 42%, illustrating a substantial difference in frequently used words between scientific and general domain texts.",
+   "page": 2
+  },
+  {
+   "claim": "Step 3, found and Actually: Table 1, last row, average over the 11 tests: BERT 77.16, SciBERT 79.27, both after a little extra practice (page 3: 'We finetune for 2 to 5 epochs'). SciBERT is then higher in every row, by only 0.10 on GENIA and 0.34 on Paper Field. Without extra practice (frozen) it lost one test, ACL-ARC, by 60.74 to 62.04. The four cells are BERT frozen, BERT fine-tuned, SciBERT frozen, SciBERT fine-tuned",
+   "quote": "73.58 77.16 76.01 79.27",
+   "page": 4
+  },
+  {
+   "claim": "Found: the test asks why one paper mentions another. Table 1 on page 4, row ACL-ARC, last cell of each three (SciERC, SciERC, ACL-ARC): BERT '65.24 78.71 63.91', SciBERT '67.57 79.97 70.98'. That is the biggest gain of the 11 rows (7.07 points)",
+   "quote": "assign intent labels (e.g. Comparison, Extension, etc.) to sentences from scientific papers that cite other papers.",
+   "page": 2
+  },
+  {
+   "claim": "Left open: the authors planned a bigger model, like BERT-Large, and other mixes of fields. Page 3: SciBERT 'performs slightly worse than SOTA on 3 datasets', which means slightly below the best published results",
+   "quote": "as well as experiment with different proportions of papers from each domain.",
+   "page": 5
+  },
+  {
+   "claim": "Computer used: one Google TPU v3 for one week. Same page: training the main version, with its own word list, from scratch 'takes 1 week' (5 days on short stretches of text, then 2 days on longer ones). Versions that kept BERT's word list took 2 days less",
+   "quote": "We use a single TPU v3 with 8 cores.",
+   "page": 2
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "key": "ut-austin-liu-1",
+ "headline": "Straighten the path, and one step makes a picture",
+ "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+ "authors_html": "Xingchao Liu, Chengyue Gong and **Qiang Liu**",
+ "venue": "ICLR",
+ "year": 2023,
+ "citations": 5616,
+ "url": "https://arxiv.org/abs/2209.03003",
+ "problem": "Many AI picture makers turn random noise, like fuzz on an old TV, into a picture bit by bit. In the paper's comparison, older ones took 140 to 2,000 small steps at full quality. A big network ran at every step, so it was slow.",
+ "idea": "Turning noise into a picture is like following a path. If it bends, you must stop often to check the way. If it is straight, one big step will do. The team straightens the paths by training the network again on its own results.",
+ "steps": [
+  "Pair random noise with real pictures, and join each pair by a straight line.",
+  "Train a network to follow the lines. Where they cross, it can point only one way, so its paths bend.",
+  "Train again on pairs it made itself. Those lines hardly cross, so the new paths are nearly straight."
+ ],
+ "found": [
+  {
+   "big": "12.21",
+   "text": "one-step error after straightening, down from 378. Lower is closer to real photos."
+  },
+  {
+   "big": "4.85",
+   "text": "error after more practice. The best similar AI had 8.91, but one of another kind had 1.85."
+  }
+ ],
+ "assume": "Good AI pictures always need hundreds of tiny steps.",
+ "actually": "Tiny steps are needed when the path bends. On a perfectly straight path, one step lands exactly right. The new paths were nearly straight.",
+ "unknown": "how to straighten the paths without adding mistakes. With many small steps, the bent paths still did better. Only tiny pictures, 32 by 32 dots, were scored.",
+ "compute": "The paper names no hardware or training time. The second training used 4 million self-made pairs.",
+ "word": {
+  "term": "rectified flow",
+  "def": "a way to turn noise into pictures along paths made as straight as possible."
+ },
+ "caption": "Both balls start as random noise, and each gets one push, or step. On the winding lane the ball runs off course and gives a blur. On Chip's straight lane it stays on course and gives a clear cat.",
+ "alt": "A neon bowling alley with two lanes. On the winding lane a ball of colored TV fuzz has rolled straight into the gutter, below a blurry cat picture. On the straight lane Chip's ball, made of the same fuzz, rolls toward a sharp cat picture.",
+ "topic": "generative",
+ "scene": "Place: a bowling alley at night in neon light, seen from low behind the players. The ONE big thing: two long lanes rushing away from us side by side, each ending at a big screen where the pins would stand. The left lane winds like a river. A ball made of TV fuzz got one straight push, missed the bend and lies in the gutter. Its screen shows a blurry cat face. The right lane is perfectly straight and bright. Chip has just let go of an identical fuzzy ball, which rolls toward a screen with a sharp cat face. Must be true: same fuzz at both starts, one push each, lanes never cross. Labels: Random noise, Bent path, One step: a blur, Straightened path, One step: a cat.",
+ "evidence": [
+  {
+   "claim": "Problem and Left open: steps at full quality. Table 1(a), first number in each row: first rectified flow (the bent paths) 127 steps with error 2.58, second 110 with 3.36, third 104 with 3.96. Then the older picture makers: VP ODE 140, sub-VP ODE 146, VP SDE 2000. Table 1(b) adds 176, 1000 and 2000.",
+   "quote": "127 9.60 2.58 0.57 110 9.24 3.36 0.54 104 9.01 3.96 0.53 140 9.37 3.93 0.51 146 9.46 3.16 0.55 Full Simulation (Euler solver, N=2000) 2000 9.58 2.55 0.58",
+   "page": 24
+  },
+  {
+   "claim": "Found: one-step error score (FID) was 378 for the first flow and 12.21 for the straightened second flow. The number in brackets, 4.85, is the second flow after extra one-step training (distillation). Table 1(a), rows 1-Rectified Flow and 2-Rectified Flow, N=1.",
+   "quote": "1.13 (9.08) 378 (6.18) 0.0 (0.45) 1 8.08 (9.01) 12.21 (4.85) 0.34 (0.50)",
+   "page": 24
+  },
+  {
+   "claim": "Found: 4.85 against 8.91 for the best earlier one-step model with a similar (U-net) network.",
+   "quote": "the distilled 2-rectified flow achieves an FID of 4.85, beating the best known one-step generative model with U-net architecture, 8.91 (TDPM, Table 1 (b))",
+   "page": 25
+  },
+  {
+   "claim": "Found: one-step picture makers of another kind, GANs with a different network, scored lower still. The lowest was StyleGAN-XL with 1.85. Table 1(b), rows StyleGAN2, StyleGAN-XL and StyleGAN2 + ADA: steps, IS (missing for StyleGAN-XL), FID, recall.",
+   "quote": "1 9.18 8.32 0.41 1 1.85 0.47 1 9.40 2.92 0.49",
+   "page": 24
+  },
+  {
+   "claim": "Step 2: where straight lines cross, the learned paths turn away instead of crossing, so they bend (Figure 2b).",
+   "quote": "the rectified flow rewires the individual trajectories passing through the intersection points to avoid crossing",
+   "page": 5
+  },
+  {
+   "claim": "Actually: on a perfectly straight path one step lands exactly right.",
+   "quote": "perfectly straight paths can be simulated exactly with a single Euler step",
+   "page": 5
+  },
+  {
+   "claim": "Actually, headline, step 3 and picture: after one more training the paths are nearly straight and one step gives a good picture. Figure 1 shows a blurry cat for the first flow in one step and a clear cat for the second, and page 38 says the same in words (blurry images before, clear images after). Page 15 says that the lines joining the new pairs become increasingly non-intersecting.",
+   "quote": "the straightened reflow induced from 1-rectified flow (denoted as 2-rectified flow) has nearly straight line trajectories and yield good results even with one discretization step",
+   "page": 3
+  },
+  {
+   "claim": "Left open: straightening adds small errors, so with many steps the first, bent paths do better. Page 8 also advises against too many rounds.",
+   "quote": "even though it worsens the results in the large step regime due to the accumulation of error on estimating",
+   "page": 24
+  },
+  {
+   "claim": "Left open: the error scores come from CIFAR10 pictures of 32 by 32 dots. Bigger pictures are shown only as examples, without scores. Computer used: no GPU, machine or training time is named anywhere in the 41 pages, and the second training used 4 million pairs made by the first model.",
+   "quote": "The resolution of the images are set to 32 × 32. For rectified flow, we adopt the same network structure as DDPM++ in [73]. The training of the network is smoothed by exponential moving average as in [73], with a ratio of 0.999999. We adopt Adam [31] optimizer with a learning rate of 2e − 4 and a dropout rate of 0.15. For reflow, we first generate 4 million pairs of (z0 , z1 ) to get a new dataset D",
+   "page": 37
+  }
+ ]
+}

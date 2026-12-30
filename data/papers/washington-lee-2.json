@@ -1,0 +1,86 @@
+{
+ "key": "washington-lee-2",
+ "headline": "Explain one person at a time, then see the big picture",
+ "title": "From local explanations to global understanding with explainable AI for trees",
+ "authors_html": "Scott M. Lundberg, Gabriel Erion, Hugh Chen, **Su-In Lee** and 6 others",
+ "venue": "Nature Machine Intelligence",
+ "year": 2020,
+ "citations": 15701,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7326367/",
+ "problem": "Medicine and finance often use tree models, which ask yes or no questions like a guessing game. One model here adds up 6,765 such trees to predict the risk of dying. But why is one person's risk high? Older tools split the credit unfairly, or were slow and varied a little each time.",
+ "idea": "SHAP, an earlier tool by two of the authors, gives each fact a fair share of credit. But exact shares usually take too long. For trees, the team found a shortcut: follow every mix of facts down the branches at once. It is exact, and thousands of times faster than the slow tools.",
+ "steps": [
+  "Send every mix of one person's facts down the trees.",
+  "Note how far each fact pushed the risk up or down.",
+  "Repeat for everyone, and look for patterns."
+ ],
+ "found": [
+  {
+   "big": "3.3 years",
+   "text": "of computer time is what older tools would need to credit every pair of facts in one kidney study."
+  },
+  {
+   "big": "Room 6",
+   "text": "was mislabeled on purpose in hospital data. The AI's overall error hid the mix-up. SHAP showed it."
+  }
+ ],
+ "assume": "A fact that matters little on average can be ignored.",
+ "actually": "Blood protein counted little on average. Yet for some people, a high level raised the predicted risk of death a lot. Explaining one person at a time shows that.",
+ "unknown": "whether such explanations lead to better care. The hospital test here only replayed old records.",
+ "compute": "No chip is named. The paper says that one rival neural network took hours to train on a GPU server.",
+ "word": {
+  "term": "decision tree",
+  "def": "a model that asks yes or no questions, one after another, to reach an answer."
+ },
+ "caption": "Each petal of this glass flower is one fact, each pane one person. Red raised that person's predicted risk of dying, blue lowered it. Blood protein is mostly pale, but a few panes blaze.",
+ "alt": "In a sunny stained glass workshop, Chip stands on a ladder and fits a blazing red pane into a huge flower-shaped window made of hundreds of red, blue and pale panes, each with a small person in it.",
+ "topic": "health and biology",
+ "scene": "PLACE: a stained glass workshop in golden light, with sheets of colored glass and tools around. BIG THING: one huge round window in the shape of a flower. It glows and throws colored light on the floor. Hundreds of small panes fill its petals. Each petal is one fact, each pane is one person. Three petals carry tags. CHIP stands on a ladder and fits the last pane, a blazing red one, into the Blood protein petal. TRUE: the Age petal is strong, full of deep red and deep blue panes. Blood pressure is mostly pale blue, with a patch of red. Blood protein is nearly all pale, with only three or four blazing red panes. LABELS: Age. Blood pressure. Blood protein. Risk up. Risk down. One pane, one person.",
+ "evidence": [
+  {
+   "claim": "problem: one model adds up 6,765 question trees to predict the risk of dying",
+   "quote": "6, 765 trees of max depth 4 chosen using early stopping",
+   "page": 15
+  },
+  {
+   "claim": "problem: older tools split the credit unfairly, or were slow and gave slightly different answers each time",
+   "quote": "it is strongly biased to alter the impact of features based on their tree depth. 3) Since model-agnostic methods rely on post-hoc modeling of an arbitrary function, they can be slow and suffer from sampling variability",
+   "page": 3
+  },
+  {
+   "claim": "idea: follow every mix of facts down the branches at once",
+   "quote": "recursively keep track of what proportion of all possible subsets flow down into each of the leaves of the tree.",
+   "page": 22
+  },
+  {
+   "claim": "idea: exact, and thousands of times faster than the slow tools (the ones that estimate shares by sampling), which vary from run to run",
+   "quote": "TreeExplainer’s Tree SHAP algorithm runs thousands of times faster, and has no sampling variability since it is exact.",
+   "page": 36
+  },
+  {
+   "claim": "3.3 years of computer time for older sampling tools to give credit to every pair of facts (SHAP interaction values) in the kidney study; credit for single facts alone would take them 1.8 days",
+   "quote": "it takes 1.8 CPU days to explain the chronic kidney disease dataset with SHAP values. With SHAP interaction values it would take 3.3 CPU years.",
+   "page": 36
+  },
+  {
+   "claim": "Room 6: the team swapped the labels of operating rooms 6 and 13 on purpose; the total error showed nothing, the SHAP chart for room 6 did (Figure 5A and 5B)",
+   "quote": "We intentionally swapped the labels of operating rooms 6 and 13 two-thirds of the way through the dataset to mimic a typical feature pipeline bug. The overall loss of the model’s predictions gives no indication that a problem has occurred (Figure 5A), whereas the SHAP monitoring plot for the room 6 feature clearly shows when the labeling error begins (Figure 5B).",
+   "page": 10
+  },
+  {
+   "claim": "actually: blood protein counts little on average but a lot for some people",
+   "quote": "Blood protein, for example, has a low global impact on mortality, as indicated by its small global importance (Figure 4A left). However, for some individuals, high blood protein has a very large impact on their mortality risk",
+   "page": 30
+  },
+  {
+   "claim": "Room 6 and unknown: the AI predicts how long hospital procedures take; the hospital test was a replay of old records, not live care",
+   "quote": "We simulated a model deployment with the hospital procedure duration dataset using the first year of data for training and the next three years for deployment.",
+   "page": 10
+  },
+  {
+   "claim": "compute: one rival neural network took hours on a GPU server; no chip is named",
+   "quote": "Running DeepSurv to convergence for mortality data took hours on a modern GPU server",
+   "page": 15
+  }
+ ]
+}

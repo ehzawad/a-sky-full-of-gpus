@@ -1,0 +1,90 @@
+{
+ "key": "wyoming-katariya-2",
+ "headline": "One AI design guesses where cars and people go next",
+ "title": "Pishgu: Universal Path Prediction Network Architecture for Real-time Cyber-physical Edge Systems",
+ "authors_html": "Ghazal Alinezhad Noghre, **Vinit Katariya**, Armin Danesh Pazho, Christopher Neff and Hamed Tabkhi",
+ "venue": "ACM/IEEE International Conference on Cyber-Physical Systems (ICCPS)",
+ "year": 2023,
+ "citations": 31,
+ "url": "https://arxiv.org/abs/2210.08057",
+ "problem": "A highway car covers about 30 meters in a second. A person on foot covers about 1.4. Most AIs that guess paths were built for just one of the two, seen from one camera angle. Many were also too big for small computers by the road.",
+ "idea": "Turn each car or walker in view into a dot, and join each dot to all the others. Now every path is guessed with the whole crowd in mind. This one design, called Pishgu, can be trained for cars or for walkers without being rebuilt.",
+ "steps": [
+  "Watch everyone in view for about three seconds.",
+  "Join everyone to everyone, and pass clues along.",
+  "Weigh the clues, then draw one path for each, about five seconds long."
+ ],
+ "found": [
+  {
+   "big": "0.88 m",
+   "text": "average miss for cars seen from above. The best earlier model missed by 1.52 meters."
+  },
+  {
+   "big": "23%",
+   "text": "smaller average miss than the best earlier model, for walkers filmed at a slant."
+  },
+  {
+   "big": "0.75 m",
+   "text": "average miss for walkers seen from above. Pishgu lost: the best rival had 0.19 m."
+  }
+ ],
+ "assume": "Cars and walkers each need their own kind of AI.",
+ "actually": "The same design won the car job and one of two walker jobs. It lost where it had the least to learn from.",
+ "unknown": "how it does with cars seen at a slant, or with cars that merge or take an exit. Neither was tested.",
+ "compute": "An NVIDIA V100 GPU. Small Jetson computers did about 2 highway or over 50 walker scenes a second.",
+ "word": {
+  "term": "graph",
+  "def": "a web of dots joined by lines. Here each dot is a car or a walker."
+ },
+ "caption": "Chip's one plan makes three kites, one per job: cars, and walkers from two angles. On each sail, lines link everyone. The wind is made of example pictures. The sad, sagging kite got only a few.",
+ "alt": "Three giant kites with the same frame are tied to one plan that Chip holds: two, showing cars and walkers at a slant, fly high on wind full of example pictures, while the third, showing walkers from above, gets only three pictures and sags to the ground.",
+ "topic": "vision",
+ "scene": "PLACE: a breezy kite festival on a desert hill, with streamers. BIG THING: three giant kites with exactly the same frame and tail, filling the sky. Each sail is a window onto one job. The highest shows cars from straight above. The next, also high, shows walkers at a slant, as from a lamp post. The third hangs low and limp in weak wind and shows walkers from straight above. On every sail, thin lines join each mover to all the others, and one dotted path runs ahead of each. Chip, on the hill, holds up one paper plan of the frame. MUST BE TRUE: same frame three times, one path per mover. LABELS: \"One plan\", \"Cars from above\", \"Walkers at a slant\", \"Walkers from above\", \"Few examples\".",
+ "evidence": [
+  {
+   "claim": "Problem: cars move at around 30 meters a second, walkers at around 1.4 (same page: \"people who move much slower, around 1.4 meters per second\")",
+   "quote": "a busy highway has hundreds of vehicles in a scene, and their speeds will be around 30 meters per second",
+   "page": 2
+  },
+  {
+   "claim": "Problem: most AIs were built for one kind of mover and one camera angle. Many were too big for small street computers (same page: \"huge model sizes with millions of parameters, making their deployment on edge devices almost impossible\")",
+   "quote": "However, most existing algorithms are tailor-made for a unique subject with a specific camera perspective and scenario.",
+   "page": 1
+  },
+  {
+   "claim": "Big idea, step 2, new word and picture: everyone in view is a dot (node) in a graph, joined to all the others. The same page says that a subject can be a \"vehicle or pedestrian\" and that the model predicts a single path for each",
+   "quote": "The fully connected structure assures that all the possible interactions between subjects are considered",
+   "page": 4
+  },
+  {
+   "claim": "Big idea and picture: one design, trained separately for each of the three jobs (page 9: \"without any changes in the architecture\")",
+   "quote": "We separately train and evaluate the efficacy of our architecture on three different CPS domains",
+   "page": 1
+  },
+  {
+   "claim": "Steps 1 and 3: 3 seconds in and 5 seconds out for cars. For walkers, same page, 3.2 seconds in and 4.8 seconds out, hence \"about\". Weighing the clues is the attention module on page 5",
+   "quote": "observes the input for 15-time steps (3 seconds) and predicts the path of all the vehicles in a scene for 25-time steps (5 seconds)",
+   "page": 7
+  },
+  {
+   "claim": "Found: cars from above, Table 2 on page 6, ADE in meters: Pishgu 0.88, GSTCN 1.52 (second best). Walkers at a slant, Table 4 on page 8, ADE in pixels: Pishgu 14.11, ST-Attention 18.39 (second best), which is 23% less. ADE is the average distance between guess and truth. The 61% in this quote is not used: 1.96 against 3.16 meters is 38% less",
+   "quote": "in the vehicle bird’s-eye view domain by 42% and 61% and pedestrian high-angle view domain by 23% and 22% in terms of ADE and FDE, respectively",
+   "page": 1
+  },
+  {
+   "claim": "Found, Actually and picture: walkers from straight above, Table 3, average ADE in meters: Pishgu 0.75, ScePT 0.19 (best). Table 1 on page 5 counts the examples (samples): 12,035 and 62,393 for this job, 130,289 for walkers at a slant, 13.3 million for cars",
+   "quote": "Table 3 shows that Pishgu struggles with path prediction in this domain. This is due to the fact that ETH[49] and UCY [32] are relatively small datasets",
+   "page": 7
+  },
+  {
+   "claim": "Left open: no test with cars seen at a slant. (The highway cameras stood on buildings, but the data were turned into a view from above, page 5.) Cars that merge or take an exit were left out too, page 5: \"we exclude the trajectories of vehicles going for exits and merging lanes\"",
+   "quote": "We do not evaluate Pishgu for the vehicle high-angle domain due to the lack of high-angle vehicle trajectory datasets.",
+   "page": 2
+  },
+  {
+   "claim": "Computer used: a server with a V100 GPU. The speed tests ran on two small boards (same page: \"NVIDIA Jetson Xavier NX and Jetson Nano embedded platforms\"). Table 5 on page 8, snapshots a second: \"2.35 FPS\" and \"1.81 FPS\" for the highway, with 158 cars in view on average, and 51.81 to 190.48 for walkers. No training time is given, only the number of rounds (page 7: \"40 epochs\" for cars, \"80 epochs\" for walkers)",
+   "quote": "All of the evaluations in this article have been conducted on a server containing an NVIDIA Tesla V100 GPU, 2x AMD EPYC 7513 CPUs, and 256GB of RAM.",
+   "page": 6
+  }
+ ]
+}

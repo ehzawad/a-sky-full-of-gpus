@@ -1,0 +1,90 @@
+{
+ "key": "cornell-shmatikov-1",
+ "headline": "How sure an AI sounds can reveal whose data it saw",
+ "title": "Membership Inference Attacks Against Machine Learning Models",
+ "authors_html": "Reza Shokri, Marco Stronati, Congzheng Song and **Vitaly Shmatikov**",
+ "venue": "IEEE Symposium on Security and Privacy",
+ "year": 2017,
+ "citations": 8338,
+ "url": "https://arxiv.org/abs/1610.05820",
+ "problem": "An AI may learn from private records, such as purchases or hospital stays. Strangers see only its answers. Can those show that your record was used? If it learned from people with one illness, a \"yes\" could show you have it.",
+ "idea": "Ask an origami robot for paper animals. Practiced ones come out crisp, new ones wobbly. An AI that memorizes is like that: surer about records it trained on. So the team taught a second AI to spot those from the answers alone.",
+ "steps": [
+  "Train look-alike AIs on public data the team picked.",
+  "Show a second AI their answers, marked \"seen\" or \"new,\" so it learns the difference.",
+  "Give the real AI a record the team already has. The second AI judges its answer: seen or new?"
+ ],
+ "found": [
+  {
+   "big": "94%",
+   "text": "of \"seen\" guesses right for a shopper-sorting AI made with a Google tool. Luck gets 50%."
+  },
+  {
+   "big": "70%+",
+   "text": "of \"seen\" guesses right for half of 100 hospital treatments. No one was identified."
+  },
+  {
+   "big": "60%",
+   "text": "of \"seen\" guesses right once an AI hid how sure it was, down from 87%. Some still leaks."
+  }
+ ],
+ "assume": "Protecting privacy always makes an AI worse.",
+ "actually": "Not always. A brake on memorizing made a shopping AI leak less and sort shoppers better: 72% right instead of 66%. A stronger shield, where no single record can change the AI much, may cost accuracy.",
+ "unknown": "whether AIs with just two possible answers leak too. On those, this test did no better than luck.",
+ "compute": "The paper does not say.",
+ "word": {
+  "term": "overfitting",
+  "def": "memorizing the practice examples instead of learning the pattern."
+ },
+ "caption": "The robot behind the screen is the AI. Each animal is its answer about one record. The crisp crane was practiced. The wobbly frog is new. Chip can tell without seeing the locked list.",
+ "alt": "At a long origami table, Chip studies a giant, crisp paper crane through a magnifying glass, next to a crooked paper frog, while the robot that folded both sits behind a paper screen beside a padlocked box with its practice list.",
+ "topic": "safety and fairness",
+ "scene": "Place: a long origami table by a wide window, red maple leaves outside, strings of small paper birds above. The ONE big thing: a giant paper crane, folded perfectly, with knife-sharp edges, in the middle. Beside it squats a big paper frog of the same orange paper, lopsided, with soft, puffy folds. One folding robot, the AI, made both. It sits half hidden behind a paper screen, next to a padlocked box with its practice list. Chip stands on our side of the screen and checks the crane's edge with a magnifying glass. Must be true: same robot, same paper; the box stays locked; Chip cannot see behind the screen. Labels: 'The AI', 'Crisp: practiced', 'Wobbly: new', 'Practice list'.",
+ "evidence": [
+  {
+   "claim": "Problem: AIs learn from private records (page 1: 'activities of individual users—their purchases and preferences, health data' and more 'are used as the training data'). Strangers see only its answers: page 3, 'the adversary can only supply inputs to the model and receive the model’s output(s)'. Being in the training data can reveal an illness. The quoted sentence runs over two columns and ends: 'can reveal that the patient has this disease'",
+   "quote": "knowing that a certain patient’s clinical record was used to train a model associated with a disease",
+   "page": 3
+  },
+  {
+   "claim": "Headline and Idea: an AI is surer about records it trained on. Figure 12 on this page shows lower 'Prediction Uncertainty' for members of the training data than for others. An AI that memorizes: page 4, 'Overfitting is a common reason but not the only one'. From the answers alone: page 4, 'based solely on the target model’s output'",
+   "quote": "there is an observable difference between the output (both accuracy and uncertainty) of the model on the member inputs versus the non-member inputs in the cases where our attack is successful",
+   "page": 12
+  },
+  {
+   "claim": "Steps 1 to 3: the look-alike AIs are the paper's 'shadow models', the second AI is its 'attack model'. Public data the team picked: page 7, shopping records from a Kaggle challenge and hospital records from the 'Hospital Discharge Data public use files'. The look-alikes never share training records with the real AI (page 8: 'There is no overlap between the datasets of the target model and those of the shadow models'). The marks 'seen' and 'new' are the paper's 'in' and 'out' (page 6: 'The outputs on the training dataset are labeled “in,” the rest are labeled “out.”'). A record the team already has: page 3, 'The attacker is given a data record and black-box query access to the target model'",
+   "quote": "we create multiple “shadow models” that imitate the behavior of the target model, but for which we know the training datasets and thus the ground truth about membership in these datasets. We then train the attack model on the labeled inputs and outputs of the shadow models.",
+   "page": 1
+  },
+  {
+   "claim": "Found 1: 94% for an AI made with Google's online service on shopping records (74% with Amazon's). It sorts shoppers into 100 purchase styles. The 94% is the median over the styles; over all of them together it is 0.935 (Table II, page 11). The score is precision, 'the fraction of the records inferred as members of the training dataset that are indeed members' (page 9), so it is the share of right 'seen' guesses. Luck gets 50%: page 9, 'thus the baseline accuracy is 0.5'",
+   "quote": "our membership inference achieves median accuracy of 94% and 74%, respectively",
+   "page": 2
+  },
+  {
+   "claim": "Found 2: above 70% for half of the treatments, on an AI made with Google's online service (page 2: 'over 70% accuracy'). It is again the share of right 'seen' guesses. Over all treatments together it is 0.657 (Table II, page 11). Page 7: 'We focus on the 100 most frequent procedures'. No one was identified: page 7, 'our experiments do not involve re-identification of known individuals'",
+   "quote": "Precision is mostly above 0.6, and for half of the classes, it is above 0.7.",
+   "page": 9
+  },
+  {
+   "claim": "Found 3: Table III, purchase dataset, column Attack Precision, rows from 'No Mitigation' (0.87) down. This is not the Google-made AI of Found 1 but the team's own neural network. The fourth row, 'Top k = 1 label' (0.60), gives only the most likely class without its probability. Some still leaks: luck gets 0.5, and page 14 says this 'is not enough to fully prevent membership inference'",
+   "quote": "0.87 0.87 0.83 0.60 0.87 0.83 0.86 0.83 0.81 0.73 0.54",
+   "page": 13
+  },
+  {
+   "claim": "Actually: the brake on memorizing is L2 regularization. Table III (page 13), purchase dataset: at λ = 1e − 3 the AI is right on 0.72 of new records instead of 0.66, and 'seen' guesses drop from 0.87 to 0.73 right. Too strong a brake hurts (0.63). Page 12 says privacy and quality 'have similar objectives in this case'. The stronger shield is differential privacy, which the paper names but does not test. Page 13: the chance of getting a given AI 'is close to the probability of producing the same model when this record is not included', and such AIs 'may significantly reduce the model’s prediction accuracy'. It limits leaks and is not a full shield: page 15, such models 'limit the success probability of membership inference attacks'",
+   "quote": "in the case of regularization, the target model’s prediction accuracy increased as expected",
+   "page": 14
+  },
+  {
+   "claim": "Left open: with two possible answers the test was no better than luck. Table II, attack precision: Adult 0.503 and Purchase (2) 0.505, where luck gives 0.5. The paper gives two likely reasons and does not test whether another method would find leaks there",
+   "quote": "This is not enough for our attack to extract useful membership information from the model.",
+   "page": 11
+  },
+  {
+   "claim": "Computer used: no hardware and no training time are named anywhere in the paper. It only says where the AIs were trained: with Google's and Amazon's online services, and by the team itself",
+   "quote": "two constructed by cloud-based “machine learning as a service” platforms and one we implemented locally",
+   "page": 7
+  }
+ ]
+}

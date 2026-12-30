@@ -1,0 +1,90 @@
+{
+ "key": "ut-austin-stone-2",
+ "headline": "An AI that remembers the ball when screens go blank",
+ "title": "Deep Recurrent Q-Learning for Partially Observable MDPs",
+ "authors_html": "Matthew Hausknecht and **Peter Stone**",
+ "venue": "AAAI Fall Symposium",
+ "year": 2015,
+ "citations": 2384,
+ "url": "https://arxiv.org/abs/1507.06527",
+ "problem": "Look at one screen of Pong, an old ping pong video game. You can see the ball, but not which way it is flying. In 2015, an AI player called DQN got around this by looking at its last four screens at once. Anything older was lost, and missing screens hurt its play.",
+ "idea": "Give the player a memory. The new version, DRQN, sees one screen at a time. A memory layer inside keeps a running note of what came before. To test this, the team made games blink: each screen had a 50% chance of going blank.",
+ "steps": [
+  "Mix each screen, even a blank one, into a memory.",
+  "Use it to guess how many points each move will win.",
+  "Play the best move. Then study replays to improve."
+ ],
+ "found": [
+  {
+   "big": "12.1",
+   "text": "average score at blinking Pong for DRQN, the player with a memory."
+  },
+  {
+   "big": "-9.9",
+   "text": "average score at the same game for DQN, the older player. Below zero means it was losing."
+  },
+  {
+   "big": "9",
+   "text": "games learned on clear screens. When they blinked, DRQN's scores fell less on average."
+  }
+ ],
+ "assume": "An AI with a memory should play every game better.",
+ "actually": "In ten blinking games, memory clearly helped at Pong and clearly hurt at Beam Rider, a shooting game. The other eight had no clear winner.",
+ "unknown": "what makes a game suit this kind of memory. The authors left that question to later work.",
+ "compute": "One NVIDIA GTX Titan Black GPU in speed tests. The slowest design would take over 56 days to train.",
+ "word": {
+  "term": "recurrent network",
+  "def": "a network that passes a memory from each step to the next."
+ },
+ "caption": "Each picture frame is one moment of a ball game, and about half are covered. Chip sees one frame at a time. The notepad keeps the ball's path, so Chip can tell where the hidden ball should be.",
+ "alt": "In a museum gallery at dusk, Chip stands under the only lit lamp, holds a notepad that shows the path of the ball, and points a stick at the spot on a covered picture frame where the hidden ball should be, while a cat reaches for the ball in an uncovered frame.",
+ "topic": "games and decisions",
+ "scene": "A grand museum gallery in the evening, with deep red walls. The ONE big thing is a row of large golden picture frames. Each frame shows one moment of the same ball game: two paddles and one ball. About half of the frames, in no regular order, are covered with dark cloth. Chip stands in front of a covered frame and looks into a small open notebook, where a dotted line with an arrow shows the path of the ball. Must be true: a lamp lights only the ONE frame Chip is looking at, the ball moves a little from frame to frame, and Chip carries one small notebook, not a pile of pictures. Labels: One frame at a time, Covered, Chip's memory, The ball should be here now",
+ "evidence": [
+  {
+   "claim": "Problem: one screen does not show everything, so DQN looks at its last four. Page 1: one screen shows where the ball is but not its velocity, DQN cannot master games that need events more than four screens old, and its play declines with incomplete observations. Pong is a classic video game (page 3), and its one screen shows where the ball is but not which way it moves (page 1).",
+   "quote": "For many games, a single game screen is insufficient to determine the state of the system. DQN infers the full state of an Atari game by expanding the state representation to encompass the last four game screens.",
+   "page": 3
+  },
+  {
+   "claim": "Idea and steps 1 to 3: DRQN sees one screen at a time and gathers information over time. Page 1 also says that the network learns to estimate the long-term points of each possible move, and that the move with the highest value is played. Page 2: one layer of DQN is replaced by a recurrent LSTM layer of the same size.",
+   "quote": "although capable of seeing only a single frame at each timestep, successfully integrates information through time",
+   "page": 1
+  },
+  {
+   "claim": "Idea: each screen had a 50% chance of going blank.",
+   "quote": "the screen is either fully revealed or fully obscured with probability p = 0.5.",
+   "page": 3
+  },
+  {
+   "claim": "Step 3: the network improves by going back over short, randomly chosen stretches of its own stored games. The stretches are ten screens long (page 4).",
+   "quote": "Episodes are selected randomly from the replay memory and updates begin at random points in the episode and proceed for only unroll iterations timesteps",
+   "page": 3
+  },
+  {
+   "claim": "12.1: Table 3, row Pong, column DRQN. Average score (spread in brackets) when each screen is hidden with probability 0.5.",
+   "quote": "12.1 (±2.2)",
+   "page": 7
+  },
+  {
+   "claim": "-9.9: Table 3, row Pong, column DQN. Same blinking game. A Pong score is points won minus points lost, so below zero means losing. This version of the paper prints the minus sign without explaining it. The 2015 version (arXiv version 3, pages 3 and 4) says that DQN struggles to achieve positive scores and that the maximum is 21.",
+   "quote": "-9.9 (±3.3)",
+   "page": 7
+  },
+  {
+   "claim": "9: both players learned on normal games and were then tested on blinking versions of all 9 games in Table 1. Figure 5 shows the average share of the original score that each one kept. DRQN kept a bigger share at every level of blinking.",
+   "quote": "DRQN captures more of its previous performance than DQN across all levels of flickering.",
+   "page": 5
+  },
+  {
+   "claim": "Actually: Table 3 (page 7) lists ten blinking games. Only Pong (for DRQN) and Beam Rider (for DQN) are in bold, which marks a statistically significant difference. So the other eight have no clear winner. Left open: what makes Pong and Frostbite suit a network with memory is named as future work. Page 4 lists Beam Rider among the shooters.",
+   "quote": "Across a set of ten Flickering MDPs we observe no systematic improvement when employing recurrency. Similarly, across non-flickering Atari games, there are few significant differences between the recurrent and non-recurrent player. This observation leads us to conclude that while recurrency is a viable method for handling state observations, it confers no systematic benefit compared to stacking the observations in the input layer of a convolutional network. One avenue for future is identifying the relevant characteristics of the Pong and Frostbite that lead to better performance by recurrent networks.",
+   "page": 6
+  },
+  {
+   "claim": "Computer used: speed tests on one GTX Titan Black. The version with 10 stacked frames, unrolled for 30 steps, is the slowest in Table 2 and would need over 56 days. The paper does not name the hardware used for the full training runs.",
+   "quote": "Experiments used a single Nvidia GTX Titan Black using CuDNN and a fully optimized version of Caffe. Results indicate that computation scales sub-linearly in both the number of frames stacked in the input layer and the number of iterations unrolled. Even so, models trained on a large number of stacked frames and unrolled for many iterations are often computationally intractable. For example a model unrolled for 30 iterations with 10 stacked frames would require over 56 days to reach 10 million iterations.",
+   "page": 7
+  }
+ ]
+}
