@@ -68,6 +68,15 @@ Installed by December 2026. The last count leaves out the H100, and the GH200, w
 
 The scripts expect the project at `/home/user/sky-book`. They need Python 3 with `pikepdf`, `fonttools` and `numpy`, and Node with Playwright.
 
-## Licenses of others' work
+## License
 
-Gabarito and Atkinson Hyperlegible Next (here also in a modified version called Skybook Sans) are under the SIL Open Font License 1.1. Some small props come from Fluent Emoji by Microsoft, under the MIT license. The texts are in [`licenses`](licenses).
+- **The book** (texts, pictures, data, the PDF and the web pages) is under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may share and change it, also commercially, if you give credit, link the license and say what you changed. For example: "A Sky Full of GPUs" by ehzawad, https://github.com/ehzawad/a-sky-full-of-gpus, CC BY 4.0.
+- **The code** (the scripts and styles in `build`, `web`, `kit` and `art/src`, and `docs/app.js`) is under the [MIT license](LICENSE-MIT).
+
+These parts belong to others and keep their own terms:
+
+- Fonts: Gabarito and Atkinson Hyperlegible Next (here also in a modified version called Skybook Sans), SIL Open Font License 1.1.
+- Some small props in the pictures and in `kit/props.json`: Fluent Emoji by Microsoft, MIT license.
+- Short quotes from the papers in `data/papers`: their authors and publishers.
+
+The texts of these font and icon licenses are in [`licenses`](licenses). Names and trademarks of universities, companies and people are not covered.
