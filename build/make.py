@@ -86,7 +86,7 @@ def main():
     for t,i,l in marks:
         q=w.add_outline_item(t,i-1,parent=par if l else None)
         if not l: par=q
-    w.add_metadata({'/Title':'A Sky Full of GPUs','/Subject':'30 American universities, 60 professors and 120 AI papers, in plain words and full color','/Keywords':'AI, GPU, H100, H200, B200, B300, universities, research, picture book','/Author':'Made with Claude'}); w.page_layout='/TwoPageRight'; w.page_mode='/UseOutlines'
+    w.add_metadata({'/Title':'A Sky Full of GPUs','/Subject':'30 American universities, 60 professors and 120 AI papers, in plain words and full color','/Keywords':'AI, GPU, H100, H200, B200, B300, universities, research, picture book','/Author':'ehzawad','/Rights':'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/'}); w.page_layout='/TwoPageRight'; w.page_mode='/UseOutlines'
     mid=R+'/build/mid.pdf'; w.write(mid); os.remove(R+'/build/raw.pdf')
     import slim, pikepdf; pikepdf.settings.set_flate_compression_level(9); slim.main(mid,out); os.remove(mid); print('wrote',out,round(os.path.getsize(out)/1e6,1),'MB')
 if __name__=='__main__': main()

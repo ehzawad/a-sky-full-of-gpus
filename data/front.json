@@ -78,7 +78,8 @@
  "colophon": [
   "**A Sky Full of GPUs** was made in December 2026 by Claude, an AI made by Anthropic, for a person who asked for it. AI agents read the papers, checked the pages and drew the pictures. No human expert has checked every page. If something matters to you, open the paper: every page links to it.",
   "Citations were counted by OpenAlex on December 29, 2026. GPU counts were read from public pages the same week. Professors were checked on official pages, but not all of them could be checked against the news, so a very recent move may be missing.",
-  "The pictures are original drawings. Some small props come from the Fluent Emoji set by Microsoft (MIT license). Lettering: Gabarito, and Skybook Sans, a version of Atkinson Hyperlegible Next with a plain zero (SIL Open Font License). None of the people, universities or companies named here took part in this book or approved it."
+  "The pictures are original drawings. Some small props come from the Fluent Emoji set by Microsoft (MIT license). Lettering: Gabarito, and Skybook Sans, a version of Atkinson Hyperlegible Next with a plain zero (SIL Open Font License). None of the people, universities or companies named here took part in this book or approved it.",
+  "**License.** © 2026 ehzawad. This book is free to share and to change, also for business, under the Creative Commons Attribution 4.0 license (creativecommons.org/licenses/by/4.0). Please give credit: “A Sky Full of GPUs” by ehzawad, github.com/ehzawad/a-sky-full-of-gpus. The code is under the MIT license. Fonts, Microsoft props and other people's names and trademarks are not covered."
  ],
  "patterns": {
   "caption": "Each patch stands for one paper, 120 in all. Threads tie far-apart patches that share an idea. Pink: learn from points and votes. Yellow: tidy up a mess. Blue: read anything that comes in a row.",
@@ -918,6 +919,12 @@
     "Names and letters",
     [
      "No person, university or company named here took part in this book or approved it. Headings are set in Gabarito. The text is set in Skybook Sans, a version of Atkinson Hyperlegible Next with a plain zero. Both are free under the SIL Open Font License."
+    ]
+   ],
+   [
+    "License",
+    [
+     "© 2026 ehzawad. This book is free to share and to change, also for business, under the Creative Commons Attribution 4.0 license (creativecommons.org/licenses/by/4.0). Please give credit: “A Sky Full of GPUs” by ehzawad, github.com/ehzawad/a-sky-full-of-gpus. Fonts, Microsoft props and other people's names and trademarks are not covered."
     ]
    ]
   ]

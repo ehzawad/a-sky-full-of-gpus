@@ -119,6 +119,7 @@ def ask(n, K, where):
 def pictures(n, U, N):
     it = ''.join(f'<div class="pn" style="--c:{PALETTES[u["palette"]]["land3"]}"><span class="num">{u["rank"]}</span><p><b>{E(u["short"])}.</b> {rich(N.get(u["slug"], ""))}</p></div>' for u in U)
     return page(n, 'pics', vars_('sunflower') + ';--paper:#fff', f'<div class="pad" data-fit><h1>What the chapter pictures show</h1><p class="lead">The places are real, but these are storybook views: landmarks stand closer together than in life. In every sky, one star is one GPU.</p><div class="pnl">{it}</div></div>', '')
+LINKS = r'(?<![\w/])((?:creativecommons\.org/licenses/by/4\.0)|(?:github\.com/ehzawad/a-sky-full-of-gpus))'
 def colophon(n, C):
-    sec = ''.join(f'<div><h2>{E(h)}</h2>{"".join(f"<p>{rich(t)}</p>" for t in T)}</div>' for h, T in C['sections'])
+    sec = ''.join(f'<div{" class=lic" if h == "License" else ""}><h2>{E(h)}</h2>{"".join("<p>" + re.sub(LINKS, r'<a href="https://\1" style="color:inherit">\1</a>', rich(t)) + "</p>" for t in T)}</div>' for h, T in C['sections'])
     return page(n, 'colo', vars_('plum-night'), f'<div class="art">{art("back-end", pal="plum-night")}</div><div class="pad" data-fit><h1>{E(C["head"])}</h1><div class="four cc">{sec}</div></div>', '')
